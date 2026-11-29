@@ -115,6 +115,10 @@ body:not(.upopen) .up{display:none}
 .pk .mt{font:700 11px var(--body);color:#ff9ab8;margin-left:6px;font-style:normal}
 .pk small.gh,.ut .gh{grid-column:1/-1;font-size:11px;color:var(--mute);line-height:1.4;margin-top:3px;border-top:1px dashed var(--line);padding-top:3px}
 .gh i{font-style:normal;font-weight:700}.gh i.h{color:#ff9ab8}.gh i.x{color:#ff7a70}
+.rws{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.rw{display:grid;gap:4px;align-content:center;justify-items:center;padding:14px 8px;min-height:92px;font-weight:400;border-width:2px}
+.rw b{font:400 22px/1.15 var(--disp);color:var(--gold)}.rw small{font-size:12.5px;line-height:1.4;color:var(--mute);word-break:keep-all}
+.rw.on{border-color:var(--gold);background:#3a2a14}.rw.on small{color:var(--ink)}
 .psyn{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:0 0 12px}
 .psyn span,.syn span{font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--c,var(--line));color:var(--mute);background:#0004}
 .psyn b,.syn b{color:var(--c,var(--ink))}
@@ -339,10 +343,10 @@ const STAGES=[
   {n:'달빛 고개',boss:'fox',T:[19,28],
    floor:[34,26,46],path:['#0d0a12','#4e4458','#605470'],decor:['pine','rock','pine','lantern'],
    text:'흑묘의 성으로 가는 마지막 고개예요. 날쌘 고양이 무리와, 경주 날 길을 잃고 떠돌던 <b>여우 대장</b>이 개와 돼지의 신패를 지키고 있어요. 여우는 아주 빨라요.',
-   win:'여우 대장이 꼬리를 감추고 사라지며 마지막 신패 꾸러미를 남겼어요. 흑묘의 성 앞에서 함께할 마지막 동료를 고르세요.'},
+   win:'여우 대장이 꼬리를 감추고 사라지며 마지막 신패 꾸러미를 남겼어요. 흑묘의 성으로 가기 전 마지막 보상이에요.'},
   {n:'흑묘의 성',boss:'catK',T:[19,27],
    floor:[40,20,28],path:['#0e070a','#5a3a36','#6e4843'],decor:['pillar','brazier','pillar','lantern'],
-   text:'열두 띠가 모두 모였어요. 이제 <b>흑묘 대왕</b>의 성으로 갑니다. 마지막 신패, 시간의 신패를 되찾으면 멈춘 열두 시진이 다시 흐를 거예요. 흑묘 대왕이 신단에 닿으면 결계가 한 번에 무너져요.',
+   text:'빼앗긴 신패가 거의 다 모였어요. 이제 <b>흑묘 대왕</b>의 성으로 갑니다. 마지막 신패, 시간의 신패를 되찾으면 멈춘 열두 시진이 다시 흐를 거예요. 흑묘 대왕이 신단에 닿으면 결계가 한 번에 무너져요.',
    win:''}];
 const ENDLESS={n:'무한 수련',boss:null,T:[19,30],floor:[30,22,40],path:['#0d0a12','#4e4458','#605470'],decor:['pillar','lantern','pine','rock']};
 const PROLOGUE='옥황상제의 달리기 경주로 열두 띠가 정해진 지 천 년. 경주 날 쥐에게 속아 늦잠을 잔 고양이는 그 원한을 잊지 않았어요. <b>흑묘 대왕</b>이 된 고양이는 경주에서 떨어진 동물들을 모아 <b>십이지 신패</b>를 훔쳐 곳곳에 숨겼어요. 신패가 사라지면 열두 시진이 멈춰요. 남은 신패는 네 개뿐. <b>어떤 띠 넷을 깨워 함께 떠날지</b> 골라 주세요. 서로 궁합이 맞는 띠끼리는 더 큰 힘을 내요. 보스를 물리칠 때마다 신패를 되찾아 동료를 한 명씩 더 깨울 수 있어요.';
@@ -617,11 +621,23 @@ function clearCard(){
       <div class="row"><button class="primary" id="endless">무한 수련 계속하기</button><button id="again">새 모험</button></div>`);return;
   }
   card(`<div class="ch">${g.stage+1}장 클리어 · ${s.n}</div><h2>${BOSS[s.boss].n} 격파!</h2><p class="story">${s.win}</p>
-    <p>결계 회복 +${heal} · 보상 +${bonus}냥 · 제단의 동물과 강화는 그대로 이어져요</p>
-    <p style="margin-bottom:6px"><b>깨울 띠 하나를 고르세요</b> · 분홍 테두리는 지금 동료와 궁합이 맞는 띠예요</p><div id="pickBox"></div><div class="psyn" id="pickSyn"></div>
-    <button class="primary" id="nextSt" disabled>띠를 골라 주세요</button>`);
+    <p>결계 회복 +${heal} · 기본 보상 +${bonus}냥 · 제단의 동물과 강화는 그대로 이어져요</p>
+    <p style="margin-bottom:6px"><b>보상을 하나 고르세요</b></p>
+    <div class="rws"><button class="rw" data-rw="gold" aria-pressed="false"><b>엽전 ${won(stageGold())}냥</b><small>소환과 강화에 바로 쓸 수 있어요</small></button>
+    <button class="rw" data-rw="pick" aria-pressed="false"><b>새 띠 1종</b><small>잠든 띠 하나가 동료로 합류해요</small></button></div>
+    <div id="rwPick" hidden><p style="margin-bottom:6px"><b>깨울 띠 하나를 고르세요</b> · 분홍 테두리는 지금 동료와 궁합이 맞는 띠예요</p><div id="pickBox"></div><div class="psyn" id="pickSyn"></div></div>
+    <div class="stick"><button class="primary" id="nextSt" disabled>보상을 골라 주세요</button></div>`);
   openPick(1,'reward');
 }
+/* chapter reward: gold (1000 x chapter number) or one new animal, never both */
+const stageGold=()=>1000*(g.stage+1),won=n=>n.toLocaleString('ko-KR');
+function chooseReward(k){
+  picking.rw=k;document.querySelectorAll('.rw').forEach(b=>{const on=b.dataset.rw===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  $('rwPick').hidden=k!=='pick';if(k==='gold')SFX.play('coin');rewardBtn();
+}
+const rewardReady=()=>picking.rw==='gold'||(picking.rw==='pick'&&picking.sel.length===1);
+function rewardBtn(){const b=$('nextSt');b.disabled=!rewardReady();
+  b.textContent=picking.rw==='gold'?`${won(stageGold())}냥 받고 다음 장으로`:picking.rw!=='pick'?'보상을 골라 주세요':picking.sel.length?`${TYPES[picking.sel[0]].n} 깨우고 다음 장으로`:'띠를 골라 주세요'}
 /* animal picker: 4 at the start, 1 after each boss — each card shows its 궁합 */
 const START_PICK=4;
 let picking=null;
@@ -648,16 +664,17 @@ function togglePick(t){
   const p=picking,i=p.sel.indexOf(t);
   if(i>=0)p.sel.splice(i,1);else{if(p.max===1)p.sel=[t];else if(p.sel.length<p.max)p.sel.push(t);else{SFX.play('no');return toast(`${p.max}마리까지 고를 수 있어요`)}SFX.play('voice',t,1)}
   pickHints();
-  const ok=p.sel.length===p.max,btn=$(p.mode==='start'?'pickGo':'nextSt');btn.disabled=!ok;
-  btn.textContent=ok?(p.mode==='start'?'이 넷으로 모험 떠나기':`${TYPES[p.sel[0]].n} 깨우고 다음 장으로`):(p.mode==='start'?`${p.sel.length}/${START_PICK} 골랐어요`:'띠를 골라 주세요');
+  if(p.mode==='reward')return rewardBtn();
+  const ok=p.sel.length===p.max,btn=$('pickGo');btn.disabled=!ok;
+  btn.textContent=ok?'이 넷으로 모험 떠나기':`${p.sel.length}/${START_PICK} 골랐어요`;
 }
-function commitPick(){picking.sel.forEach(t=>{if(!g.unlocked.includes(t))g.unlocked.push(t)});g.unlocked.sort((a,b)=>a-b);picking=null;renderUps()}
+function commitPick(){if(picking.rw==='gold'){g.gold+=stageGold();picking.sel=[]}picking.sel.forEach(t=>{if(!g.unlocked.includes(t))g.unlocked.push(t)});g.unlocked.sort((a,b)=>a-b);picking=null;renderUps()}
 function pickStart(){
   card(`<div class="ch">출정 준비</div><h2>함께 떠날 띠 넷</h2>
     <ul class="rules">
      <li><b>소환</b> · 엽전을 내면 고른 띠 중 한 마리가 제단(25칸)에 무작위로 나와요.</li>
      <li><b>합성</b> · 같은 띠·같은 등급끼리 끌어다 겹치면 성장해요. 등급마다 모습과 공격이 바뀌어요.<div id="evoBox" style="margin-top:6px;text-align:center"></div></li>
-     <li><b>모험</b> · 5개의 장, 장마다 웨이브 6개와 보스. 보스를 물리칠 때마다 새 띠 하나를 더 깨워요.</li>
+     <li><b>모험</b> · 5개의 장, 장마다 웨이브 6개와 보스. 1~4장의 보스를 물리치면 엽전(1장 1,000냥, 2장 2,000냥…)이나 새 띠 1종 중 하나를 보상으로 골라요.</li>
      <li><b>궁합</b> · <b>삼합</b>(예: 호랑이·말·개) 세 띠가 제단에 모이면 특수 효과. <b>육합</b> 단짝(예: 쥐·소)은 상하좌우로 붙이면 피해 +25%, <b>상충</b>(예: 쥐·말)은 붙여 두면 -20%.</li>
     </ul>
     <p style="margin-bottom:6px"><b>띠 넷을 골라 주세요</b> · 분홍 테두리는 고른 띠와 궁합이 맞는 띠예요</p>
@@ -1236,14 +1253,15 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow()})
 addEventListener('pagehide',saveNow);
 $('cardIn').addEventListener('click',e=>{
   const id=e.target.id;
-  if(e.target.closest('button')&&!e.target.closest('.pk'))SFX.play('tap');
+  if(e.target.closest('button')&&!e.target.closest('.pk,.rw'))SFX.play('tap');
   const pk=e.target.closest('.pk');if(pk&&picking)return togglePick(+pk.dataset.t);
+  const rw=e.target.closest('.rw');if(rw&&picking)return chooseReward(rw.dataset.rw);
   if(id==='toPro')prologue();
   if(id==='toSt')pickStart();
   if(id==='cont')continueGame();
   if(id==='pickGo'){commitPick();stageIntro();saveGame('intro')}
   if(id==='goSt'){closeCard();takeSnap();g.state='wait';g.timer=g.stage===0?10:8;banner(`${g.stage+1}장 · ${STAGES[g.stage].n}`);if(g.stage===0)toast('띠 소환 버튼(또는 스페이스바)으로 첫 동물을 뽑아 보세요');hud(true);saveGame('play')}
-  if(id==='nextSt'){if(picking){if(picking.sel.length!==1)return;commitPick()}g.stage++;g.sw=0;g.clr=null;enterStage();stageIntro();saveGame('intro')}
+  if(id==='nextSt'){if(!picking||!rewardReady())return;commitPick();g.stage++;g.sw=0;g.clr=null;enterStage();stageIntro();saveGame('intro')}
   if(id==='endless'){g.stage=STAGES.length;g.sw=0;enterStage();closeCard();g.state='wait';g.timer=8;banner('무한 수련');hud(true);saveGame('play')}
   if(id==='retry')retry();
   if(id==='again'||id==='yes'){clearSave();newGame();intro()}
