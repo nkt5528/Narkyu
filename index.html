@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&display=swap">
 <style>
-/* LAYOUT: 위 HUD, 가운데 장(章)마다 바뀌는 전장(16x15 타일. 가운데 제단 5x4, 아래 신단, 장마다 새 길), 아래 상태줄·소환·12띠 강화
+/* LAYOUT: 위 HUD, 가운데 장(章)마다 바뀌는 전장(14x17 타일. 가운데 제단 5x5, 아래 신단, 장마다 새 길), 아래 상태줄·소환·12띠 강화
    단일 다크 테마: 밤의 모험 — 짙은 자줏빛, 주칠 빨강, 금박, 비취 */
 :root{color-scheme:dark;
   --bg:#110e1a;--panel:#1b1626;--line:#33294a;--ink:#f3ede2;--mute:#aaa1bb;--gold:#f2c14e;--red:#c8372f;--jade:#2f8f74;
@@ -30,7 +30,7 @@ h1 span{color:var(--gold)}
 .hud b{display:block;font:400 22px/1.15 var(--disp);font-variant-numeric:tabular-nums}
 .hud small{font-size:12px;color:var(--mute);letter-spacing:.5px}
 .hud .g b{color:var(--gold)}.hud .l b{color:#ff7a70}
-.stage{position:relative;width:100%;max-width:min(100%,max(340px,calc(72vh * 16 / 15)));margin-inline:auto;aspect-ratio:16/15;border-radius:16px;overflow:hidden;background:#17121f;box-shadow:0 18px 40px -20px #000;border:1px solid #3a2a2a}
+.stage{position:relative;width:100%;max-width:min(100%,max(340px,calc(72vh * 14 / 17)));margin-inline:auto;aspect-ratio:14/17;border-radius:16px;overflow:hidden;background:#17121f;box-shadow:0 18px 40px -20px #000;border:1px solid #3a2a2a}
 .stage #c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .banner{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;font:400 clamp(30px,7.5vw,56px)/1 var(--disp);text-shadow:0 4px 0 #0009,0 0 24px #000;white-space:nowrap;transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
 .banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
@@ -74,7 +74,7 @@ body.storymode .hud,body.storymode .status,body.storymode .syn,body.storymode .c
 .map span{font-size:12.5px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
 .map span.done{background:#2f8f7433;color:#9fe3c8;border-color:#2f8f74}
 .map span.now{background:var(--gold);color:#2a1a00;border-color:var(--gold);font-weight:700}
-.status{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:10px auto 0;max-width:min(100%,max(340px,calc(72vh * 16 / 15)));padding:8px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.status{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:10px auto 0;max-width:min(100%,max(340px,calc(72vh * 14 / 17)));padding:8px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .status b{font:400 20px/1.2 var(--disp);color:var(--ink)}
 .status span{color:var(--mute);font-size:14px}
 .controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:stretch}
@@ -91,7 +91,7 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 .upn{position:absolute;top:-7px;right:-4px;min-width:22px;height:22px;border-radius:99px;background:#e0453a;color:#fff;font:700 12.5px/22px var(--body);padding:0 6px;box-shadow:0 0 0 2px var(--bg)}
 .upn:empty{display:none}
 /* the sheet only covers the lower part of the screen: the battlefield above it stays visible and playable */
-.up{position:fixed;left:0;right:0;bottom:0;z-index:41;margin:0 auto;max-width:780px;max-height:46vh;max-height:46dvh;overflow:auto;overscroll-behavior:contain;background:rgba(27,22,38,.97);border:1px solid #f2c14e66;border-bottom:0;border-radius:20px 20px 0 0;padding:0 clamp(12px,3vw,20px) max(16px,env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px #000a}
+.up{position:fixed;left:0;right:0;bottom:0;z-index:41;margin:0 auto;max-width:780px;max-height:43vh;max-height:43dvh;overflow:auto;overscroll-behavior:contain;background:rgba(27,22,38,.97);border:1px solid #f2c14e66;border-bottom:0;border-radius:20px 20px 0 0;padding:0 clamp(12px,3vw,20px) max(16px,env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px #000a}
 body.upopen .wrap{padding-bottom:50vh}
 body:not(.upopen) .up{display:none}
 .uphead{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;background:var(--panel);padding:14px 0 8px;border-bottom:1px solid var(--line);margin-bottom:8px}
@@ -118,11 +118,28 @@ body:not(.upopen) .up{display:none}
 .psyn{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:0 0 12px}
 .psyn span,.syn span{font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--c,var(--line));color:var(--mute);background:#0004}
 .psyn b,.syn b{color:var(--c,var(--ink))}
-.syn{display:flex;flex-wrap:wrap;gap:5px;margin:8px auto 0;max-width:min(100%,max(340px,calc(72vh * 16 / 15)));justify-content:center}
+.syn{display:flex;flex-wrap:wrap;gap:5px;margin:8px auto 0;max-width:min(100%,max(340px,calc(72vh * 14 / 17)));justify-content:center}
 .syn span.off{opacity:.42;border-style:dashed}
 .syn span.on{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink)}
 .help{color:var(--mute);font-size:13.5px;margin:12px 2px 0}
 .help b{color:var(--ink)}
+/* phones: the battlefield runs edge to edge, one-line HUD above it, summon button right below it */
+@media(max-width:600px){
+  .wrap{display:flex;flex-direction:column;padding-block:8px 20px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+  .top{margin-bottom:6px}
+  body:not(.storymode) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .hud{width:100%;flex-wrap:nowrap}
+  .hud div{flex:1;min-width:0;padding:1px 4px}
+  .hud b{font-size:20px}.hud small{font-size:11.5px;letter-spacing:0}
+  .stage:not(.cardmode){width:auto;max-width:none;margin-inline:-10px;border-radius:0;border-inline:0}
+  .controls{order:1;margin-top:8px}
+  .side{flex:1 1 100%}.side button{flex:1 1 auto;padding:0 8px}
+  .summon{flex:1 1 58%;min-height:56px}
+  .upbtn{flex:1 1 34%;order:-1;padding:0 8px}
+  .summon{order:-2}
+  .status{order:2}.syn{order:3}.help{order:4}
+  .status,.syn{max-width:none;margin-inline:0}
+}
 @media(prefers-reduced-motion:reduce){.banner,.toast{transition:none}}
 </style>
 <style>
@@ -182,21 +199,23 @@ button{touch-action:manipulation}
 (()=>{
 const $=id=>document.getElementById(id);
 const cv=$('c'),ctx=cv.getContext('2d');
-const TS=40,TW=16,TH=15,LW=TW*TS,LH=TH*TS,MAXG=7,WPS=6;
-/* ---------- map: altar 5x4 (tiles x3..12, y3..10) and shrine (x6..9, y12..14) ---------- */
-const inB=(x,y)=>x>=3&&x<13&&y>=3&&y<11;
-const inS=(x,y)=>x>=6&&x<10&&y>=12&&y<15;
+const TS=40,TW=14,TH=17,LW=TW*TS,LH=TH*TS,MAXG=7,WPS=6;
+/* ---------- map: altar 5x5 (tiles x2..11, y3..12) and shrine (x5..8, y14..16) ----------
+   side margins are only 2 tiles wide so the cells come out as large as possible on a phone */
+const COLS=5,ROWS=5,CELL=2*TS,BX=2,BY=3,BR=BX+COLS*2,BB=BY+ROWS*2,SX=5,SY=14;
+const inB=(x,y)=>x>=BX&&x<BR&&y>=BY&&y<BB;
+const inS=(x,y)=>x>=SX&&x<SX+4&&y>=SY&&y<TH;
 const inMap=(x,y)=>x>=0&&x<TW&&y>=0&&y<TH;
 const adjS=(x,y)=>inS(x+1,y)||inS(x-1,y)||inS(x,y+1)||inS(x,y-1);
-const COLS=5,ROWS=4,CELL=80,GX=3*TS,GY=3*TS,NC=COLS*ROWS;
+const GX=BX*TS,GY=BY*TS,NC=COLS*ROWS,MAP=TW+'x'+TH;
 const SELL={x:LW/2-110,y:14,w:220,h:62};
 const cellXY=i=>({x:GX+(i%COLS)*CELL+CELL/2,y:GY+Math.floor(i/COLS)*CELL+CELL/2});
 function cellAt(x,y){const c=Math.floor((x-GX)/CELL),r=Math.floor((y-GY)/CELL);return c>=0&&c<COLS&&r>=0&&r<ROWS?r*COLS+c:-1}
 
 /* ---------- route generation (one per chapter) ---------- */
-const PER=36,S_SHRINE=22.5,K=(x,y)=>x+','+y;
-function sOf(x,y){const px=x+.5,py=y+.5,qx=Math.min(Math.max(px,3),13),qy=Math.min(Math.max(py,3),11);
-  if(qy<=3)return qx-3;if(qx>=13)return 10+(qy-3);if(qy>=11)return 18+(13-qx);return 28+(11-qy)}
+const BW=BR-BX,BH=BB-BY,PER=2*(BW+BH),S_SHRINE=BW+BH+(BR-SX-2),K=(x,y)=>x+','+y;
+function sOf(x,y){const px=x+.5,py=y+.5,qx=Math.min(Math.max(px,BX),BR),qy=Math.min(Math.max(py,BY),BB);
+  if(qy<=BY)return qx-BX;if(qx>=BR)return BW+(qy-BY);if(qy>=BB)return BW+BH+(BR-qx);return 2*BW+BH+(BB-qy)}
 const wrap=d=>{d=((d%PER)+PER)%PER;return d>PER/2?d-PER:d};
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
 const BORDER=[];for(let y=0;y<TH;y++)for(let x=0;x<TW;x++)if((x===0||y===0||x===TW-1||y===TH-1)&&!inS(x,y)&&!adjS(x,y))BORDER.push([x,y]);
@@ -226,12 +245,12 @@ function genRoute(minT,maxT){
     const turns=tiles.reduce((n,t,i)=>i>1&&(t[0]-tiles[i-1][0])!==(tiles[i-1][0]-tiles[i-2][0])?n+1:n,0);
     if(ok&&tiles.length>=26&&turns>=4)return buildRoute(tiles);
   }
-  const f=[];for(let y=14;y>=1;y--)f.push([1,y]);for(let x=2;x<=14;x++)f.push([x,1]);for(let y=2;y<=13;y++)f.push([14,y]);for(let x=13;x>=10;x--)f.push([x,13]);
+  const f=[];for(let y=TH-1;y>=1;y--)f.push([1,y]);for(let x=2;x<=TW-2;x++)f.push([x,1]);for(let y=2;y<=SY+1;y++)f.push([TW-2,y]);for(let x=TW-3;x>=SX+4;x--)f.push([x,SY+1]);
   return buildRoute(f);
 }
 function buildRoute(tiles){
   const [fx,fy]=tiles[0],out=fx===0?[-1,fy]:fx===TW-1?[TW,fy]:fy===0?[fx,-1]:[fx,TH];
-  const [lx,ly]=tiles[tiles.length-1],end=[Math.min(Math.max(lx,6),9),Math.min(Math.max(ly,12),14)];
+  const [lx,ly]=tiles[tiles.length-1],end=[Math.min(Math.max(lx,SX),SX+3),Math.min(Math.max(ly,SY),TH-1)];
   const all=[out,...tiles,end].map(([x,y])=>[x*TS+TS/2,y*TS+TS/2]),pts=[all[0]];
   for(let i=1;i<all.length-1;i++){const a=pts[pts.length-1],b=all[i],c=all[i+1];if((b[0]-a[0])*(c[1]-b[1])!==(b[1]-a[1])*(c[0]-b[0]))pts.push(b)}
   pts.push(all[all.length-1]);
@@ -305,27 +324,27 @@ const BOSS={
 
 /* ---------- story chapters ---------- */
 const STAGES=[
-  {n:'개구리 연못',boss:'toad',T:[22,30],
+  {n:'개구리 연못',boss:'toad',T:[24,32],
    floor:[22,40,42],path:['#0b0f10','#4d4332','#5e523d'],decor:['lily','reed','lily','rock'],
    text:'첫 번째 신패의 기운은 안개 낀 연못에서 느껴져요. 개구리 떼가 밤새 울어대는 가운데, 연못의 주인 <b>두꺼비 대왕</b>이 용과 뱀의 신패를 깔고 앉아 있어요.',
    win:'두꺼비 대왕이 첨벙 연못 속으로 물러나며 깔고 앉아 있던 신패 꾸러미를 떨어뜨렸어요. 신패 하나에 입김을 불면 잠든 띠 하나가 깨어나요.'},
-  {n:'대나무 숲',boss:'raccoonK',T:[19,28],
+  {n:'대나무 숲',boss:'raccoonK',T:[21,30],
    floor:[20,34,26],path:['#0b0f0b','#5a4a32','#6c5a3e'],decor:['bamboo','bamboo','lantern','rock'],
    text:'바람 소리만 가득한 대나무 숲. 무엇으로든 둔갑하는 <b>너구리 둔갑왕</b>이 말과 양의 신패를 숨겼어요. 너구리들에게는 둔화도 독도 통하지 않으니 조심하세요.',
    win:'둔갑이 풀린 너구리가 머쓱하게 신패를 내려놓고 대숲으로 도망쳤어요. 이번엔 어떤 띠를 깨울까요?'},
-  {n:'천년 강가',boss:'tortoise',T:[18,27],
+  {n:'천년 강가',boss:'tortoise',T:[20,29],
    floor:[22,30,46],path:['#0a0c12','#55565e','#6a6b74'],decor:['rock','reed','rock','pine'],
    text:'넓은 강을 건너야 해요. 강가 바위마다 거북이들이 진을 쳤고, 천 년을 산 <b>천년 거북</b>이 원숭이와 닭의 신패를 등딱지에 품고 있어요. 단단한 적에게는 개가 강하다는 소문이 있어요.',
    win:'천년 거북이 느릿느릿 고개를 숙이며 등딱지에 품었던 신패를 돌려주었어요. 천 년 만에 처음 진 거래요.'},
-  {n:'달빛 고개',boss:'fox',T:[17,26],
+  {n:'달빛 고개',boss:'fox',T:[19,28],
    floor:[34,26,46],path:['#0d0a12','#4e4458','#605470'],decor:['pine','rock','pine','lantern'],
    text:'흑묘의 성으로 가는 마지막 고개예요. 날쌘 고양이 무리와, 경주 날 길을 잃고 떠돌던 <b>여우 대장</b>이 개와 돼지의 신패를 지키고 있어요. 여우는 아주 빨라요.',
    win:'여우 대장이 꼬리를 감추고 사라지며 마지막 신패 꾸러미를 남겼어요. 흑묘의 성 앞에서 함께할 마지막 동료를 고르세요.'},
-  {n:'흑묘의 성',boss:'catK',T:[17,25],
+  {n:'흑묘의 성',boss:'catK',T:[19,27],
    floor:[40,20,28],path:['#0e070a','#5a3a36','#6e4843'],decor:['pillar','brazier','pillar','lantern'],
    text:'열두 띠가 모두 모였어요. 이제 <b>흑묘 대왕</b>의 성으로 갑니다. 마지막 신패, 시간의 신패를 되찾으면 멈춘 열두 시진이 다시 흐를 거예요. 흑묘 대왕이 신단에 닿으면 결계가 한 번에 무너져요.',
    win:''}];
-const ENDLESS={n:'무한 수련',boss:null,T:[17,28],floor:[30,22,40],path:['#0d0a12','#4e4458','#605470'],decor:['pillar','lantern','pine','rock']};
+const ENDLESS={n:'무한 수련',boss:null,T:[19,30],floor:[30,22,40],path:['#0d0a12','#4e4458','#605470'],decor:['pillar','lantern','pine','rock']};
 const PROLOGUE='옥황상제의 달리기 경주로 열두 띠가 정해진 지 천 년. 경주 날 쥐에게 속아 늦잠을 잔 고양이는 그 원한을 잊지 않았어요. <b>흑묘 대왕</b>이 된 고양이는 경주에서 떨어진 동물들을 모아 <b>십이지 신패</b>를 훔쳐 곳곳에 숨겼어요. 신패가 사라지면 열두 시진이 멈춰요. 남은 신패는 네 개뿐. <b>어떤 띠 넷을 깨워 함께 떠날지</b> 골라 주세요. 서로 궁합이 맞는 띠끼리는 더 큰 힘을 내요. 보스를 물리칠 때마다 신패를 되찾아 동료를 한 명씩 더 깨울 수 있어요.';
 const ENDING='흑묘 대왕이 쓰러지자 시간의 신패가 빛나며 멈췄던 열두 시진이 다시 흐르기 시작했어요. 고양이는 눈물을 흘리며 그날의 원한을 털어놓았고, 열두 띠는 해마다 경주 날 잔치에 <b>고양이 자리를 하나 비워 두기로</b> 약속했어요.';
 
@@ -636,7 +655,7 @@ function commitPick(){picking.sel.forEach(t=>{if(!g.unlocked.includes(t))g.unloc
 function pickStart(){
   card(`<div class="ch">출정 준비</div><h2>함께 떠날 띠 넷</h2>
     <ul class="rules">
-     <li><b>소환</b> · 엽전을 내면 고른 띠 중 한 마리가 제단(20칸)에 무작위로 나와요.</li>
+     <li><b>소환</b> · 엽전을 내면 고른 띠 중 한 마리가 제단(25칸)에 무작위로 나와요.</li>
      <li><b>합성</b> · 같은 띠·같은 등급끼리 끌어다 겹치면 성장해요. 등급마다 모습과 공격이 바뀌어요.<div id="evoBox" style="margin-top:6px;text-align:center"></div></li>
      <li><b>모험</b> · 5개의 장, 장마다 웨이브 6개와 보스. 보스를 물리칠 때마다 새 띠 하나를 더 깨워요.</li>
      <li><b>궁합</b> · <b>삼합</b>(예: 호랑이·말·개) 세 띠가 제단에 모이면 특수 효과. <b>육합</b> 단짝(예: 쥐·소)은 상하좌우로 붙이면 피해 +25%, <b>상충</b>(예: 쥐·말)은 붙여 두면 -20%.</li>
@@ -925,7 +944,7 @@ function makeFloor(s){const c=document.createElement('canvas');c.width=LW;c.heig
   x.fillStyle=`rgb(${R-8},${G-8},${B-8})`;x.fillRect(0,0,LW,LH);
   for(let ty=0;ty<TH;ty++)for(let tx=0;tx<TW;tx++){const v=Math.random()*10;x.fillStyle=`rgb(${R+v},${G+v*.8},${B+v})`;rrect(x,tx*TS+1.5,ty*TS+1.5,TS-3,TS-3,5);x.fill();
     if(Math.random()<.2){x.strokeStyle='#ffffff0a';x.lineWidth=1;x.beginPath();x.moveTo(tx*TS+rnd(6,34),ty*TS+4);x.lineTo(tx*TS+rnd(6,34),ty*TS+36);x.stroke()}}
-  x.save();x.translate(LW/2,7*TS);x.strokeStyle='#f2c14e12';x.lineWidth=2;
+  x.save();x.translate(LW/2,(BY+ROWS)*TS);x.strokeStyle='#f2c14e12';x.lineWidth=2;
   for(const r of[180,156])x.beginPath(),x.arc(0,0,r,0,7),x.stroke();
   for(let i=0;i<12;i++){const a=i*Math.PI/6;x.beginPath();x.moveTo(Math.cos(a)*156,Math.sin(a)*156);x.lineTo(Math.cos(a)*180,Math.sin(a)*180);x.stroke()}
   x.restore();return c}
@@ -970,7 +989,7 @@ function drawAltar(){
   for(const [cx,cy] of [[x-10,y-10],[x+w+10,y-10],[x-10,y+h+10],[x+w+10,y+h+10]]){ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill();ctx.fillStyle='#8c2a24';ctx.beginPath();ctx.arc(cx,cy,2.5,0,7);ctx.fill()}
 }
 function drawShrine(){
-  const sh=g.shake>0?rnd(-3,3):0,x0=6*TS+sh,y0=12*TS,w=4*TS,cx=x0+w/2,hp=g.lives/20;
+  const sh=g.shake>0?rnd(-3,3):0,x0=SX*TS+sh,y0=SY*TS,w=4*TS,cx=x0+w/2,hp=g.lives/20;
   ctx.fillStyle='#3a3142';ctx.fillRect(x0-6,y0+82,w+12,38);ctx.fillStyle='#4a3f54';ctx.fillRect(x0+14,y0+96,w-28,10);ctx.fillRect(x0+24,y0+108,w-48,12);
   ctx.fillStyle='#2a1d26';ctx.fillRect(x0+8,y0+40,w-16,44);
   const dg=ctx.createLinearGradient(0,y0+44,0,y0+84);dg.addColorStop(0,`rgba(255,210,120,${.25+.6*hp})`);dg.addColorStop(1,`rgba(242,120,60,${.15+.4*hp})`);
@@ -1193,9 +1212,13 @@ const SAVE_KEY='zodiac_save';
 function saveGame(phase){
   try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,phase,at:Date.now(),snap,
     g:{gold:g.gold,lives:g.lives,wave:g.wave,sw:g.sw,stage:g.stage,board:g.board,summons:g.summons,lv:g.lv,unlocked:g.unlocked,kills:g.kills,clr:g.clr||null},
-    tiles:route.tiles}))}catch(e){}
+    map:MAP,tiles:route.tiles}))}catch(e){}
 }
-function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');return s&&s.v===1&&s.g?s:null}catch(e){return null}}
+/* saves from the older 20-cell map keep their animals (same cells, new row empty) and get a fresh road */
+const fitBoard=b=>Array.from({length:NC},(_,i)=>b[i]||null);
+function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!s||s.v!==1||!s.g)return null;
+  s.g.board=fitBoard(s.g.board);if(s.snap){const p=JSON.parse(s.snap);p.board=fitBoard(p.board);s.snap=JSON.stringify(p)}
+  if(s.map!==MAP)s.tiles=[];return s}catch(e){return null}}
 function clearSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
 function saveLabel(s){const G=s.g,end=G.stage>=STAGES.length;
   return(end?'무한 수련':`${G.stage+1}장 ${STAGES[G.stage].n}`)+(s.phase==='play'?(G.sw?` · 웨이브 ${G.sw}${end?'':'/'+WPS} 방어 후`:' · 시작'):s.phase==='clear'?' · 클리어':' · 시작 전')+` · 합류한 띠 ${G.unlocked.length}`}
