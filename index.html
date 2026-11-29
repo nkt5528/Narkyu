@@ -121,6 +121,8 @@ body:not(.upopen) .up{display:none}
 .nf input:focus-visible{outline:none;border-color:var(--gold)}.card p.err{color:#ff9a90;font-size:14px;margin:0;min-height:1.55em}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}.res div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .res dt{font-size:13px;color:var(--mute)}.res dd{margin:0;font:400 21px/1.3 var(--disp);color:var(--gold);font-variant-numeric:tabular-nums;word-break:keep-all}
+.tabs{margin:0 0 12px}.tabs button{flex:1}.tabs [aria-pressed=true]{border-color:var(--gold);background:#3a2a14;color:var(--gold)}
+.rline{margin:0 0 12px}.rline:empty,#champ:empty{display:none}.rline p:last-child{margin:0}
 .recs{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;text-align:left}
 .recs li{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 .recs li.mine{border-color:#f2c14e88}.recs .rk{font:400 24px var(--disp);color:var(--gold);text-align:center}
@@ -358,7 +360,7 @@ const STAGES=[
    floor:[40,20,28],path:['#0e070a','#5a3a36','#6e4843'],decor:['pillar','brazier','pillar','lantern'],
    text:'빼앗긴 신패가 거의 다 모였어요. 이제 <b>흑묘 대왕</b>의 성으로 갑니다. 마지막 신패, 시간의 신패를 되찾으면 멈춘 열두 시진이 다시 흐를 거예요. 흑묘 대왕이 신단에 닿으면 결계가 한 번에 무너져요.',
    win:''}];
-const ENDLESS={n:'무한엔딩',boss:null,T:[19,30],floor:[30,22,40],path:['#0d0a12','#4e4458','#605470'],decor:['pillar','lantern','pine','rock']};
+const ENDLESS={n:'무한수련',boss:null,T:[19,30],floor:[30,22,40],path:['#0d0a12','#4e4458','#605470'],decor:['pillar','lantern','pine','rock']};
 const PROLOGUE='옥황상제의 달리기 경주로 열두 띠가 정해진 지 천 년. 경주 날 쥐에게 속아 늦잠을 잔 고양이는 그 원한을 잊지 않았어요. <b>흑묘 대왕</b>이 된 고양이는 경주에서 떨어진 동물들을 모아 <b>십이지 신패</b>를 훔쳐 곳곳에 숨겼어요. 신패가 사라지면 열두 시진이 멈춰요. 남은 신패는 네 개뿐. <b>어떤 띠 넷을 깨워 함께 떠날지</b> 골라 주세요. 서로 궁합이 맞는 띠끼리는 더 큰 힘을 내요. 보스를 물리칠 때마다 신패를 되찾아 동료를 한 명씩 더 깨울 수 있어요.';
 const ENDING='흑묘 대왕이 쓰러지자 시간의 신패가 빛나며 멈췄던 열두 시진이 다시 흐르기 시작했어요. 고양이는 눈물을 흘리며 그날의 원한을 털어놓았고, 열두 띠는 해마다 경주 날 잔치에 <b>고양이 자리를 하나 비워 두기로</b> 약속했어요.';
 
@@ -626,7 +628,7 @@ function stageClear(){
 function clearCard(){
   const s=STAGES[g.stage],{heal,bonus}=g.clr||{heal:0,bonus:0};
   card(`${lastStage()?`<div class="ch">에필로그</div><h2>시간의 신패를 되찾았어요!</h2><p class="story">${ENDING}</p>
-    <p class="story">그런데 다시 흐르는 시간을 노리고 또 다른 무리가 몰려와요. 이제부터는 <b>끝없이 이어지는 무한엔딩</b>이에요. 결계가 깨질 때까지 버틴 기록이 남아요.</p>
+    <p class="story">그런데 다시 흐르는 시간을 노리고 또 다른 무리가 몰려와요. 이제부터는 <b>끝없이 이어지는 무한수련</b>이에요. 결계가 깨질 때까지 버틴 기록이 남아요.</p>
     <p>총 ${g.wave}웨이브 · 물리친 적 ${won(g.kills)}마리 · ${timeText(g.pt)}</p>`
     :`<div class="ch">${g.stage+1}장 클리어 · ${s.n}</div><h2>${BOSS[s.boss].n} 격파!</h2><p class="story">${s.win}</p>`}
     <p>결계 회복 +${heal} · 기본 보상 +${bonus}냥 · 제단의 동물과 강화는 그대로 이어져요</p>
@@ -638,7 +640,7 @@ function clearCard(){
   openPick(1,'reward');
 }
 /* chapter reward: gold (1000 x chapter number) or one new animal, never both */
-const lastStage=()=>g.stage===STAGES.length-1,nextName=()=>lastStage()?'무한엔딩으로':'다음 장으로';
+const lastStage=()=>g.stage===STAGES.length-1,nextName=()=>lastStage()?'무한수련으로':'다음 장으로';
 const stageGold=()=>1000*(g.stage+1),won=n=>n.toLocaleString('ko-KR');
 function chooseReward(k){
   picking.rw=k;document.querySelectorAll('.rw').forEach(b=>{const on=b.dataset.rw===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -677,14 +679,14 @@ function togglePick(t){
   const ok=p.sel.length===p.max,btn=$('pickGo');btn.disabled=!ok;
   btn.textContent=ok?'이 넷으로 모험 떠나기':`${p.sel.length}/${START_PICK} 골랐어요`;
 }
-function startEndless(){g.stage=STAGES.length;g.sw=0;g.clr=null;enterStage();closeCard();g.state='wait';g.timer=8;banner('무한엔딩');hud(true);saveGame('play')}
+function startEndless(){g.stage=STAGES.length;g.sw=0;g.clr=null;enterStage();closeCard();g.state='wait';g.timer=8;banner('무한수련');hud(true);saveGame('play')}
 function commitPick(){if(picking.rw==='gold'){g.gold+=stageGold();picking.sel=[]}picking.sel.forEach(t=>{if(!g.unlocked.includes(t))g.unlocked.push(t)});g.unlocked.sort((a,b)=>a-b);picking=null;renderUps()}
 function pickStart(){
   card(`<div class="ch">출정 준비</div><h2>함께 떠날 띠 넷</h2>
     <ul class="rules">
      <li><b>소환</b> · 엽전을 내면 고른 띠 중 한 마리가 제단(25칸)에 무작위로 나와요.</li>
      <li><b>합성</b> · 같은 띠·같은 등급끼리 끌어다 겹치면 성장해요. 등급마다 모습과 공격이 바뀌어요.<div id="evoBox" style="margin-top:6px;text-align:center"></div></li>
-     <li><b>모험</b> · 5개의 장, 장마다 웨이브 6개와 보스. 장의 보스를 물리칠 때마다 엽전(1장 1,000냥 … 5장 5,000냥)이나 새 띠 1종 중 하나를 보상으로 골라요. 5장을 깨면 끝없는 무한엔딩이 열리고, 끝났을 때 기록이 남아요.</li>
+     <li><b>모험</b> · 5개의 장, 장마다 웨이브 6개와 보스. 장의 보스를 물리칠 때마다 엽전(1장 1,000냥 … 5장 5,000냥)이나 새 띠 1종 중 하나를 보상으로 골라요. 5장을 깨면 끝없는 무한수련이 열리고, 끝났을 때 기록이 남아요.</li>
      <li><b>궁합</b> · <b>삼합</b>(예: 호랑이·말·개) 세 띠가 제단에 모이면 특수 효과. <b>육합</b> 단짝(예: 쥐·소)은 상하좌우로 붙이면 피해 +25%, <b>상충</b>(예: 쥐·말)은 붙여 두면 -20%.</li>
     </ul>
     <p style="margin-bottom:6px"><b>띠 넷을 골라 주세요</b> · 분홍 테두리는 고른 띠와 궁합이 맞는 띠예요</p>
@@ -1210,10 +1212,10 @@ function intro(){
   <p class="tag">달밤에 사라진 십이지 신패.<br>열두 띠가 다시 달린다!</p>
   ${me?`<p class="me">${who(me)}</p>`:''}
   ${sv?`<button class="primary big" id="cont">이어하기</button><p class="best">${saveLabel(sv)}</p>
-  <button id="toPro">처음부터 새 모험</button><p class="best">${sv.g.stage>=STAGES.length?'처음부터 하면 진행 중인 무한엔딩은 기록으로 남고 끝나요':'처음부터 하면 저장된 모험은 덮어써져요'}</p>`
-  :'<button class="primary big" id="toPro">모험 떠나기</button>'}${bt?`<p class="best">${bt}</p>`:''}
-  <div class="row" style="margin-top:14px"><button id="recs">기록 보기</button>${me?'<button id="rename">닉네임 변경</button>':''}</div>`);
-  $('titleBox').appendChild(titleScene());
+  <button id="toPro">처음부터 새 모험</button><p class="best">${sv.g.stage>=STAGES.length?'처음부터 하면 진행 중인 무한수련은 기록으로 남고 끝나요':'처음부터 하면 저장된 모험은 덮어써져요'}</p>`
+  :'<button class="primary big" id="toPro">모험 떠나기</button>'}${bt?`<p class="best">${bt}</p>`:''}<p class="best" id="champ"></p>
+  <div class="row" style="margin-top:14px"><button id="recs">${netOn?'랭킹 보기':'기록 보기'}</button>${me?'<button id="rename">닉네임 변경</button>':''}</div>`);
+  $('titleBox').appendChild(titleScene());champLine();
 }
 function prologue(){
   card(`<div class="ch">프롤로그</div><h2>천 년 묵은 원한</h2><p class="story">${PROLOGUE}</p><div id="bossBox"></div>
@@ -1253,12 +1255,12 @@ function askName(next){
     <form id="nameForm" class="nf"><label for="nick">닉네임 (한글·영문·숫자 2~10자)</label>
     <input id="nick" maxlength="10" autocomplete="off" enterkeyhint="done" value="${me?esc(me.name):''}" aria-describedby="nickErr">
     <p id="nickErr" class="err" role="alert"></p><button class="primary big">${me?'바꾸기':'등록하기'}</button>${me?'<button type="button" id="home">취소</button>':''}</form>
-    <p class="best">${me?`플레이어 번호 ${esc(tagOf(me.pid))}는 바뀌지 않아요`:'등록하면 나만의 플레이어 번호(예: #A3F9)가 만들어져요'}<br>닉네임과 기록은 이 기기에만 저장돼요</p>`);
+    <p class="best">${me?`플레이어 번호 ${esc(tagOf(me.pid))}는 바뀌지 않아요`:'등록하면 나만의 플레이어 번호(예: #A3F9)가 만들어져요'}<br>${netOn&&(!me||me.pub)?'닉네임과 무한수련 최고 기록은 전체 랭킹에서 모두에게 보여요. 실명이나 연락처는 쓰지 마세요':'닉네임과 기록은 이 기기에만 저장돼요'}</p>`);
 }
 function submitName(){
   const n=$('nick').value.normalize('NFC').trim().replace(/\s+/g,' ');
   if(!/^[가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9 ]{2,10}$/.test(n)){SFX.play('no');$('nickErr').textContent='한글, 영문, 숫자로 2~10자를 입력해 주세요';return $('nick').focus()}
-  me=me?{...me,name:n}:{pid:newId(),name:n,at:Date.now()};writeLS(ME_KEY,me);
+  me=me?{...me,name:n}:{pid:newId(),name:n,at:Date.now(),pub:netOn};writeLS(ME_KEY,me);syncRank();
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   SFX.play('ok');
   if(afterName==='pro')prologue();else if(afterName==='cont')continueGame();else intro();
@@ -1275,25 +1277,113 @@ function addRecord(G,inWave,how){
   const top=G.board.filter(Boolean).reduce((a,u)=>!a||u.g>a.g?u:a,null);
   const rec={rid:G.rid||newId(),pid:me?me.pid:'0000',name:me?me.name:'이름 없음',at:Date.now(),how,stage:stageNo(G),waves:inWave?G.wave-1:G.wave,
     kills:G.kills,sec:Math.floor(G.pt||0),top:top?{t:top.t,g:top.g}:null,team:[...G.unlocked]};
-  records=[...records,rec].sort(better).slice(0,REC_MAX);writeLS(REC_KEY,records);return rec;
+  records=[...records,rec].sort(better).slice(0,REC_MAX);writeLS(REC_KEY,records);syncRank();return rec;
 }
 function endRun(how){
   const rec=addRecord(g,g.state==='wave',how),rank=records.indexOf(rec)+1;g.over=true;drag=null;clearSave();
-  card(`<div class="ch">무한엔딩 종료</div><h2>${how==='fall'?'신단의 결계가 깨졌어요':'여기까지 지켜냈어요'}</h2>
+  card(`<div class="ch">무한수련 종료</div><h2>${how==='fall'?'신단의 결계가 깨졌어요':'여기까지 지켜냈어요'}</h2>
     <p class="me">${who(rec)} ${rank===1?'· <b>최고 기록!</b>':rank?`· 이 기기 기록 ${rank}위`:''}</p>
     <dl class="res"><div><dt>도달 스테이지</dt><dd>${rec.stage}장</dd></div><div><dt>막아낸 웨이브</dt><dd>${rec.waves}</dd></div>
     <div><dt>처치한 몬스터</dt><dd>${won(rec.kills)}마리</dd></div><div><dt>플레이 시간</dt><dd>${timeText(rec.sec)}</dd></div>
     <div><dt>최강 띠</dt><dd>${topText(rec)}</dd></div><div><dt>함께한 띠</dt><dd>${rec.team.length}종</dd></div></dl>
-    <div class="row"><button class="primary" id="again">새 모험</button><button id="recs">기록 보기</button></div>`);
-  hud();SFX.play(how==='fall'?'over':'clear');
+    <div id="rankLine" class="rline" aria-live="polite"></div>
+    <div class="row"><button class="primary" id="again">새 모험</button><button id="recs">${netOn?'랭킹 보기':'기록 보기'}</button></div>`);
+  rankLine();hud();SFX.play(how==='fall'?'over':'clear');
 }
-function showRecords(){
-  card(`<div class="ch">이 기기의 기록</div><h2>무한엔딩 기록</h2>
-    ${records.length?`<ol class="recs">${records.map((x,i)=>`<li${me&&x.pid===me.pid?' class="mine"':''}><span class="rk">${i+1}</span><div><p class="rn">${who(x)}<time>${dateText(x.at)}</time></p>
-      <p class="rm">${x.stage}장 · ${x.waves}웨이브 방어</p><p>처치 ${won(x.kills)}마리 · ${timeText(x.sec)} · 최강 ${topText(x)}</p></div></li>`).join('')}</ol><p class="best">막아낸 웨이브, 처치 수 순서로 ${REC_MAX}개까지 남아요</p>`
-    :'<p>아직 기록이 없어요. 5장을 깨고 무한엔딩에 도전해 보세요!</p>'}
+const recRow=(x,i,mine)=>`<li${mine?' class="mine"':''}><span class="rk">${i+1}</span><div><p class="rn">${who(x)}<time>${dateText(x.at)}</time></p>
+      <p class="rm">${x.stage}장 · ${x.waves}웨이브 방어</p><p>처치 ${won(x.kills)}마리 · ${timeText(x.sec)} · 최강 ${topText(x)}</p></div></li>`;
+function showRecords(tab=netOn?'all':'mine'){
+  const all=tab==='all';
+  card(`<div class="ch">${all?'모두 함께 겨루는':'이 기기의'}</div><h2>${all?'무한수련 랭킹':'무한수련 기록'}</h2>
+    ${netOn?`<div class="row tabs"><button id="tabAll" aria-pressed="${all}">전체 랭킹</button><button id="tabMine" aria-pressed="${!all}">이 기기 기록</button></div>`:''}
+    <div id="recBox">${all?'<p>랭킹을 불러오는 중이에요…</p>':records.length?`<ol class="recs">${records.map((x,i)=>recRow(x,i,me&&x.pid===me.pid)).join('')}</ol><p class="best">막아낸 웨이브, 처치 수 순서로 ${REC_MAX}개까지 남아요</p>`
+    :'<p>아직 기록이 없어요. 5장을 깨고 무한수련에 도전해 보세요!</p>'}</div>
     <div class="stick"><button class="primary" id="home">처음 화면으로</button></div>`);
+  if(all)fillRanking($('recBox'));
 }
+/* ---------- shared ranking (Firebase Realtime Database over plain REST) ----------
+   Each device signs in anonymously; the database rules let a signed-in player write only their own row, so one
+   player = one row (their best run). key/db are the public web-app settings. While they are empty everything here is off. */
+const NET={key:'',db:'',signUp:'https://identitytoolkit.googleapis.com/v1/accounts:signUp',token:'https://securetoken.googleapis.com/v1/token'};
+const netOn=!!(NET.key&&NET.db),NET_KEY='zodiac_net',RANK_MAX=100,WAVE_PT=1e7;
+let net=readLS(NET_KEY,{}),tok=null,netQ=Promise.resolve(),rankCache=null;
+async function call(url,opt={}){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);
+  try{const res=await fetch(url,{...opt,cache:'no-store',signal:c.signal}),j=await res.json().catch(()=>null);
+    if(!res.ok)throw Object.assign(new Error('HTTP '+res.status),{status:res.status});return j}
+  finally{clearTimeout(t)}
+}
+async function login(){
+  if(tok&&tok.exp>Date.now())return tok.id;
+  const keep=(id,refresh,uid,sec)=>{if(net.uid!==uid)net.sent='';net={...net,uid,refresh};writeLS(NET_KEY,net);tok={id,exp:Date.now()+(sec-120)*1000};return id};
+  if(net.refresh){
+    try{const j=await call(NET.token+'?key='+NET.key,{method:'POST',body:new URLSearchParams({grant_type:'refresh_token',refresh_token:net.refresh})});
+      return keep(j.id_token,j.refresh_token,j.user_id,+j.expires_in)}
+    catch(e){if(e.status!==400)throw e} // 400 = this sign-in no longer exists; anything else is temporary, so keep the identity
+  }
+  const j=await call(NET.signUp+'?key='+NET.key,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});
+  return keep(j.idToken,j.refreshToken,j.localId,+j.expiresIn);
+}
+/* this player's best run, in the shape the database rules accept */
+function myEntry(){
+  const x=me&&records.find(q=>q.pid===me.pid);if(!x)return null;
+  const e={name:me.name,tag:tagOf(me.pid).slice(1),score:x.waves*WAVE_PT+x.kills,stage:x.stage,waves:x.waves,kills:x.kills,sec:x.sec};
+  if(x.top){e.tt=x.top.t;e.tg=x.top.g}return e;
+}
+/* network jobs run one at a time, so an upload can never land after a removal */
+const queue=job=>{const p=netQ.then(job);netQ=p.catch(()=>{});return p};
+/* uploads the best run when it (or the nickname) changed; resolves true when the ranking is up to date. Failures are retried later */
+function syncRank(){
+  if(!netOn)return Promise.resolve(false);
+  return queue(async()=>{
+    if(!me||!me.pub)return false;const e=myEntry();if(!e)return false;
+    const sig=JSON.stringify(e);if(net.sent===sig&&net.uid)return true;
+    const id=await login();
+    await call(`${NET.db}/rank/${net.uid}.json?auth=${id}`,{method:'PUT',body:JSON.stringify({...e,at:{'.sv':'timestamp'}})});
+    net.sent=sig;writeLS(NET_KEY,net);rankCache=null;return true;
+  }).catch(()=>false);
+}
+const leaveRank=()=>queue(async()=>{
+  if(net.uid){const id=await login();await call(`${NET.db}/rank/${net.uid}.json?auth=${id}`,{method:'DELETE'})}
+  me={...me,pub:false};writeLS(ME_KEY,me);net.sent='';writeLS(NET_KEY,net);rankCache=null});
+/* rows come from other players' devices: keep only well-formed ones */
+function cleanRow(uid,x){
+  const int=(v,hi)=>Number.isInteger(v)&&v>=0&&v<=hi;
+  if(!x||typeof x.name!=='string'||typeof x.tag!=='string'||!int(x.stage,1e5)||!int(x.waves,1e5)||!int(x.kills,1e7)||!int(x.sec,1e9)||!int(x.at,1e14))return null;
+  return{uid,name:x.name.slice(0,10),pid:x.tag.slice(0,4),stage:x.stage,waves:x.waves,kills:x.kills,sec:x.sec,at:x.at,top:int(x.tt,11)&&int(x.tg,MAXG)&&x.tg>0?{t:x.tt,g:x.tg}:null};
+}
+async function loadRank(){
+  if(rankCache&&Date.now()-rankCache.t<15000)return rankCache.rows;
+  const j=await call(`${NET.db}/rank.json?orderBy=%22score%22&limitToLast=${RANK_MAX}`);
+  const rows=Object.entries(j||{}).map(([u,x])=>cleanRow(u,x)).filter(Boolean).sort(better);rankCache={t:Date.now(),rows};return rows;
+}
+const joinBox=()=>'<p>랭킹에 참여하면 닉네임, 플레이어 번호, 무한수련 최고 기록이 모두에게 보여요.</p><button id="join">랭킹 참여하기</button>';
+const OFFLINE='랭킹 서버에 연결하지 못했어요. 인터넷에 연결되면 기록이 자동으로 올라가요.';
+async function fillRanking(box){
+  try{
+    const synced=await syncRank(),rows=await loadRank();if(!box.isConnected)return;
+    const pub=me&&me.pub,at=rows.findIndex(x=>pub&&x.uid===net.uid),mine=pub&&myEntry();
+    const status=!me?'':!pub?joinBox():at>0?`<p>내 순위 <b>${at+1}위</b> · 바로 위: ${esc(rows[at-1].name)} ${rows[at-1].waves}웨이브</p>`:at===0?'<p><b>지금 1위예요!</b> 자리를 지켜 보세요</p>'
+      :!mine?'<p>5장을 깨고 무한수련을 끝내면 랭킹에 올라가요</p>':synced?`<p>아직 ${RANK_MAX}위 밖이에요. 다시 도전해 보세요!</p>`:'<p>내 기록은 아직 올라가지 않았어요. 잠시 뒤 다시 시도할게요.</p>';
+    box.innerHTML=`<div class="rline">${status}</div>${rows.length?`<ol class="recs">${rows.map((x,i)=>recRow(x,i,i===at)).join('')}</ol>`:'<p>아직 아무도 없어요. 첫 번째 1위가 되어 보세요!</p>'}
+      <p class="best">한 사람당 최고 기록 하나 · 막아낸 웨이브, 처치 수 순서로 ${RANK_MAX}위까지</p>${pub&&net.sent?'<button id="leave">랭킹에서 내 기록 지우기</button>':''}`;
+  }catch(e){if(box.isConnected)box.innerHTML=`<p>${OFFLINE}</p><button id="tabAll">다시 불러오기</button>`}
+}
+async function rankLine(){
+  const box=$('rankLine');if(!netOn||!box||!me)return;if(!me.pub){box.innerHTML=joinBox();return}
+  box.innerHTML='<p>전체 랭킹에 올리는 중이에요…</p>';
+  try{if(!await syncRank())throw 0;const i=(await loadRank()).findIndex(x=>x.uid===net.uid);
+    if(box.isConnected)box.innerHTML=i<0?`<p>내 최고 기록은 아직 전체 ${RANK_MAX}위 밖이에요</p>`:`<p>내 최고 기록은 <b>전체 랭킹 ${i+1}위</b>${i?'':' · 지금 1위예요!'}</p>`}
+  catch(e){if(box.isConnected)box.innerHTML=`<p>${OFFLINE}</p>`}
+}
+/* title screen: the score to beat */
+async function champLine(){
+  const el=$('champ');if(!netOn||!el)return;
+  try{const x=(await loadRank())[0];if(x&&el.isConnected)el.innerHTML=`전체 1위 · ${who(x)} · ${x.stage}장 ${x.waves}웨이브`}catch(e){}
+}
+function askLeave(){card('<h2>랭킹에서 내 기록 지우기</h2><p id="leaveMsg">전체 랭킹에서 내 닉네임과 기록을 지울까요? 이 기기의 기록은 그대로 남고, 나중에 다시 참여할 수 있어요.</p><div class="row"><button class="primary" id="leaveYes">지우기</button><button id="recs">취소</button></div>')}
+async function doLeave(b){b.disabled=true;try{await leaveRank();if(b.isConnected)showRecords()}catch(e){if(b.isConnected){b.disabled=false;$('leaveMsg').textContent='지우지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}}}
+addEventListener('online',()=>syncRank());
 /* ---------- save / continue (this device only) ----------
    saved between waves, at chapter start and at chapter clear; a game closed mid-wave continues from just before that wave */
 const SAVE_KEY='zodiac_save';
@@ -1309,14 +1399,14 @@ function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null
   if(s.map!==MAP)s.tiles=[];return s}catch(e){return null}}
 function clearSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
 function saveLabel(s){const G=s.g,end=G.stage>=STAGES.length;
-  return(end?`무한엔딩 ${stageNo(G)}장`:`${G.stage+1}장 ${STAGES[G.stage].n}`)+(s.phase==='play'?(G.sw?` · 웨이브 ${G.sw}/${WPS} 방어 후`:' · 시작'):s.phase==='clear'?' · 클리어':' · 시작 전')+` · 합류한 띠 ${G.unlocked.length}`}
+  return(end?`무한수련 ${stageNo(G)}장`:`${G.stage+1}장 ${STAGES[G.stage].n}`)+(s.phase==='play'?(G.sw?` · 웨이브 ${G.sw}/${WPS} 방어 후`:' · 시작'):s.phase==='clear'?' · 클리어':' · 시작 전')+` · 합류한 띠 ${G.unlocked.length}`}
 function continueGame(){
   const s=loadSave();if(!s)return;newGame();Object.assign(g,s.g);snap=s.snap;
   floorTex=makeFloor(stg());try{route=s.tiles&&s.tiles.length?buildRoute(s.tiles):genRoute(stg().T[0],stg().T[1])}catch(e){enterStage()}
   renderUps();hud(true);
   if(s.phase==='clear')return clearCard();
   if(s.phase==='intro')return stageIntro();
-  closeCard();g.state='wait';g.timer=8;banner(g.stage<STAGES.length?`${g.stage+1}장 · 이어하기`:'무한엔딩 · 이어하기');hud(true);
+  closeCard();g.state='wait';g.timer=8;banner(g.stage<STAGES.length?`${g.stage+1}장 · 이어하기`:'무한수련 · 이어하기');hud(true);
 }
 /* leaving the app between waves keeps the latest board, gold and upgrades */
 const saveNow=()=>{if(g&&g.state==='wait'&&!g.over)saveGame('play')};
@@ -1330,6 +1420,11 @@ $('cardIn').addEventListener('click',e=>{
   if(id==='toPro')me?prologue():askName('pro');
   if(id==='rename')askName('home');
   if(id==='recs')showRecords();
+  if(id==='tabAll')showRecords('all');
+  if(id==='tabMine')showRecords('mine');
+  if(id==='join'){me={...me,pub:true};writeLS(ME_KEY,me);showRecords('all')}
+  if(id==='leave')askLeave();
+  if(id==='leaveYes')doLeave(e.target);
   if(id==='home'){if(g.over)newGame();intro()}
   if(id==='toSt')pickStart();
   if(id==='cont')me?continueGame():askName('cont');
@@ -1346,7 +1441,7 @@ $('summon').addEventListener('click',summon);
 $('speed').addEventListener('click',()=>{speed=speed===1?2:speed===2?3:1;$('speed').textContent=`${speed}배속`});
 $('pause').addEventListener('click',()=>{if(g.state==='story'||g.over)return;g.paused=!g.paused;hud()});
 $('restart').addEventListener('click',()=>{if(g.state==='story'||g.over){newGame();intro();return}
-  g.paused=true;hud();const end=g.stage>=STAGES.length;card(`<h2>${end?'무한엔딩 끝내기':'새 모험'}</h2><p>${end?'여기서 끝내고 지금까지의 기록을 남길까요?':'지금 모험을 버리고 프롤로그부터 다시 시작할까요?'}</p><div class="row"><button class="primary" id="yes">${end?'끝내고 기록하기':'새로 시작'}</button><button id="no">계속하기</button></div>`)});
+  g.paused=true;hud();const end=g.stage>=STAGES.length;card(`<h2>${end?'무한수련 끝내기':'새 모험'}</h2><p>${end?'여기서 끝내고 지금까지의 기록을 남길까요?':'지금 모험을 버리고 프롤로그부터 다시 시작할까요?'}</p><div class="row"><button class="primary" id="yes">${end?'끝내고 기록하기':'새로 시작'}</button><button id="no">계속하기</button></div>`)});
 /* upgrade sheet: floats over the lower screen while the battle keeps running above it */
 function openUps(){if(g.state==='story'||g.over||document.body.classList.contains('upopen'))return;
   document.body.classList.add('upopen');$('upSheet').scrollTop=0;hud(true);
@@ -1368,7 +1463,7 @@ function loop(now){
   while(dt>0){const h=Math.min(dt,1/120);update(h);dt-=h}
   draw();hud();requestAnimationFrame(loop);
 }
-newGame();resize();intro();requestAnimationFrame(loop);
+newGame();resize();intro();syncRank();requestAnimationFrame(loop);
 })();
 </script>
 
