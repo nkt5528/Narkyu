@@ -1304,7 +1304,7 @@ function showRecords(tab=netOn?'all':'mine'){
 /* ---------- shared ranking (Firebase Realtime Database over plain REST) ----------
    Each device signs in anonymously; the database rules let a signed-in player write only their own row, so one
    player = one row (their best run). key/db are the public web-app settings. While they are empty everything here is off. */
-const NET={key:'',db:'',signUp:'https://identitytoolkit.googleapis.com/v1/accounts:signUp',token:'https://securetoken.googleapis.com/v1/token'};
+const NET={key:'AIzaSyB1adKERtL4GuonzHZI4wjcaBWUNZWFJY8',db:'https://zodiac-guardians-default-rtdb.asia-southeast1.firebasedatabase.app',signUp:'https://identitytoolkit.googleapis.com/v1/accounts:signUp',token:'https://securetoken.googleapis.com/v1/token'};
 const netOn=!!(NET.key&&NET.db),NET_KEY='zodiac_net',RANK_MAX=100,WAVE_PT=1e7;
 let net=readLS(NET_KEY,{}),tok=null,netQ=Promise.resolve(),rankCache=null;
 async function call(url,opt={}){
