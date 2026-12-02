@@ -21,7 +21,11 @@
   --disp:"Do Hyeon","Noto Sans KR",system-ui,sans-serif;--body:"Noto Sans KR",system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);overflow-x:clip}
-.wrap{max-width:780px;margin:0 auto;padding-block:14px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:root{--pad:16px}
+.wrap{max-width:780px;margin:0 auto;padding-top:14px;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+/* during play the HUD stays pinned to the top while the page scrolls */
+body:not(.storymode) .top{position:sticky;top:0;z-index:30;background:var(--bg);margin-inline:calc(-1 * var(--pad));padding:max(6px,env(safe-area-inset-top,0px)) var(--pad) 6px;box-shadow:0 8px 14px -10px #000}
+body:not(.storymode) .wrap{padding-top:0}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:10px}
 h1{font:400 clamp(28px,6vw,40px)/1 var(--disp);margin:0;letter-spacing:1px}
 h1 span{color:var(--gold)}
@@ -58,7 +62,11 @@ body.storymode .hud,body.storymode .status,body.storymode .syn,body.storymode .c
 .card .ch{color:var(--gold);font-weight:700;font-size:14px;letter-spacing:1px}
 .card h2{font:400 clamp(30px,7vw,46px)/1.05 var(--disp);margin:2px 0 10px;text-wrap:balance}
 .card p{margin:0 0 12px;color:var(--mute)}
-.card p.story{color:var(--ink);font-size:16px;line-height:1.7;text-align:left}
+.card p.story{color:var(--ink);font-size:17px;line-height:1.7;text-align:center;word-break:keep-all}
+.card p.tip{display:inline-block;background:#2f8f7426;border:1px solid #2f8f74;color:#bff0dc;border-radius:12px;padding:6px 12px;font-size:14.5px;margin:0 0 14px;word-break:keep-all}
+.how{list-style:none;counter-reset:how;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px;padding:0}
+.how li{counter-increment:how;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 4px;display:grid;gap:2px;word-break:keep-all}
+.how li::before{content:counter(how);font:400 20px/1 var(--disp);color:var(--gold)}.how b{font:400 19px/1.2 var(--disp)}.how span{font-size:12.5px;color:var(--mute);line-height:1.35}
 .card p b{color:var(--gold)}
 .boss{display:inline-flex;align-items:center;gap:10px;background:#2a1418;border:1px solid #6a2a2a;border-radius:12px;padding:6px 14px 6px 6px;margin:0 0 14px;font-weight:700}
 .boss canvas{width:44px;height:44px}
@@ -141,8 +149,9 @@ body:not(.upopen) .up{display:none}
 .help b{color:var(--ink)}
 /* phones: the battlefield runs edge to edge, one-line HUD above it, summon button right below it */
 @media(max-width:600px){
-  .wrap{display:flex;flex-direction:column;padding-block:8px 20px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
-  .top{margin-bottom:6px}
+  :root{--pad:10px}
+  .wrap{display:flex;flex-direction:column;padding-top:8px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  .top{margin-bottom:6px}body:not(.storymode) .top{margin-bottom:0}
   body:not(.storymode) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .hud{width:100%;flex-wrap:nowrap}
   .hud div{flex:1;min-width:0;padding:1px 4px}
@@ -156,20 +165,28 @@ body:not(.upopen) .up{display:none}
   .status{order:2}.syn{order:3}.help{order:4}
   .status,.syn{max-width:none;margin-inline:0}
 }
+.coach{position:fixed;left:50%;transform:translateX(-50%);width:min(calc(100vw - 20px),420px);z-index:45;background:#fffdf5;color:#2a1a10;border:3px solid var(--gold);border-radius:16px;padding:10px 14px 12px;box-shadow:0 10px 30px #000c}
+.coach[hidden]{display:none}.coach small{color:#9a7a3a;font-weight:700;font-size:12.5px}
+.coach p{margin:2px 0 10px;font-size:17px;line-height:1.5;word-break:keep-all}.coach p b{color:#b8352d}
+.coach .row{display:flex;justify-content:flex-end;gap:8px}.coach button{min-height:42px;font-size:14px;padding:0 14px}
+#coachNext{background:var(--gold);color:#2a1a00;border:0;font-size:16px}#coachSkip{background:transparent;color:#7a6a5a;border:1px solid #d8cbb5}
+.coachT{position:relative;z-index:36;animation:coachPulse .8s ease-in-out infinite alternate}
+@keyframes coachPulse{from{box-shadow:0 0 0 3px #f2c14e,0 0 8px #f2c14e88}to{box-shadow:0 0 0 6px #f2c14e,0 0 26px #f2c14e}}
+@media(prefers-reduced-motion:reduce){.coachT{animation:none;box-shadow:0 0 0 4px #f2c14e}}
 @media(prefers-reduced-motion:reduce){.banner,.toast{transition:none}}
 </style>
 <style>
 /* app only: no pull-to-refresh or double-tap zoom while playing */
 html,body{overscroll-behavior:none}
 button{touch-action:manipulation}
-.wrap{padding-top:max(14px,env(safe-area-inset-top,0px))}
+body.storymode .wrap{padding-top:max(14px,env(safe-area-inset-top,0px))}
 </style>
 </head>
 <body>
 
 
 <div class="wrap">
-  <header class="top">
+  <header class="top" id="top">
     <h1>열두간지 <span>수호대</span></h1>
     <div class="hud">
       <div><b id="hStage">1장</b><small>모험</small></div>
@@ -199,6 +216,7 @@ button{touch-action:manipulation}
     <button class="upbtn" id="upOpen" aria-haspopup="dialog">⬆ 띠 강화 <span class="upn" id="upN"></span></button>
   </div>
 
+  <div class="coach" id="coach" role="dialog" aria-live="polite" hidden><small id="coachN"></small><p id="coachTx"></p><div class="row"><button id="coachSkip">튜토리얼 건너뛰기</button><button id="coachNext" hidden></button></div></div>
   <section class="up" id="upSheet" role="dialog" aria-label="띠 강화">
     <div class="uphead">
       <h3>열두간지 · 강화</h3>
@@ -208,7 +226,7 @@ button{touch-action:manipulation}
     <p class="sub">강화하면 그 띠 전체가 영구히 강해져요 (레벨마다 피해 +20%). 창을 연 채로도 전투는 계속되고, 위쪽 전장에서 동물을 옮기거나 합성할 수 있어요.</p>
     <div class="ups" id="ups"></div>
   </section>
-  <p class="help">동물을 끌어서 <b>같은 띠·같은 등급</b> 위에 놓으면 합성돼요 (새끼 → 꼬마 → 청년 → 용사 → 장군 → 대장군 → 수호신). 빈 칸에 놓으면 이동, 다른 동물 위면 자리 바꾸기, 끄는 동안 위쪽에 나타나는 판매 칸에 놓으면 엽전으로 돌려받아요. 끄는 동안 놓을 자리 옆에 육합 단짝(♥)이나 상충(⚡)이 있으면 미리 표시돼요. 한 장(章)은 웨이브 6개이고, 마지막 웨이브에 보스가 나와요.</p>
+  <p class="help" hidden>동물을 끌어서 <b>같은 띠·같은 등급</b> 위에 놓으면 합성돼요 (새끼 → 꼬마 → 청년 → 용사 → 장군 → 대장군 → 수호신). 빈 칸에 놓으면 이동, 다른 동물 위면 자리 바꾸기, 끄는 동안 위쪽에 나타나는 판매 칸에 놓으면 엽전으로 돌려받아요. 끄는 동안 놓을 자리 옆에 육합 단짝(♥)이나 상충(⚡)이 있으면 미리 표시돼요. 한 장(章)은 웨이브 6개이고, 마지막 웨이브에 보스가 나와요.</p>
 </div>
 
 <script>
@@ -342,27 +360,27 @@ const BOSS={
 const STAGES=[
   {n:'개구리 연못',boss:'toad',T:[24,32],
    floor:[22,40,42],path:['#0b0f10','#4d4332','#5e523d'],decor:['lily','reed','lily','rock'],
-   text:'첫 번째 신패의 기운은 안개 낀 연못에서 느껴져요. 개구리 떼가 밤새 울어대는 가운데, 연못의 주인 <b>두꺼비 대왕</b>이 용과 뱀의 신패를 깔고 앉아 있어요.',
-   win:'두꺼비 대왕이 첨벙 연못 속으로 물러나며 깔고 앉아 있던 신패 꾸러미를 떨어뜨렸어요. 신패 하나에 입김을 불면 잠든 띠 하나가 깨어나요.'},
+   text:'연못의 주인 <b>두꺼비 대왕</b>이 신패를 깔고 앉아 있어요.',tip:'처음엔 소환하고 합성만 잘해도 충분해요',
+   win:'두꺼비 대왕이 연못으로 도망치며 신패를 떨어뜨렸어요!'},
   {n:'대나무 숲',boss:'raccoonK',T:[21,30],
    floor:[20,34,26],path:['#0b0f0b','#5a4a32','#6c5a3e'],decor:['bamboo','bamboo','lantern','rock'],
-   text:'바람 소리만 가득한 대나무 숲. 무엇으로든 둔갑하는 <b>너구리 둔갑왕</b>이 말과 양의 신패를 숨겼어요. 너구리들에게는 둔화도 독도 통하지 않으니 조심하세요.',
-   win:'둔갑이 풀린 너구리가 머쓱하게 신패를 내려놓고 대숲으로 도망쳤어요. 이번엔 어떤 띠를 깨울까요?'},
+   text:'<b>너구리 둔갑왕</b>이 대나무 숲에 신패를 숨겼어요.',tip:'너구리는 느려지지도, 독에 걸리지도 않아요',
+   win:'둔갑이 풀린 너구리가 신패를 두고 도망쳤어요!'},
   {n:'천년 강가',boss:'tortoise',T:[20,29],
    floor:[22,30,46],path:['#0a0c12','#55565e','#6a6b74'],decor:['rock','reed','rock','pine'],
-   text:'넓은 강을 건너야 해요. 강가 바위마다 거북이들이 진을 쳤고, 천 년을 산 <b>천년 거북</b>이 원숭이와 닭의 신패를 등딱지에 품고 있어요. 단단한 적에게는 개가 강하다는 소문이 있어요.',
-   win:'천년 거북이 느릿느릿 고개를 숙이며 등딱지에 품었던 신패를 돌려주었어요. 천 년 만에 처음 진 거래요.'},
+   text:'<b>천년 거북</b>이 등딱지에 신패를 품고 있어요.',tip:'단단한 거북이에게는 개가 2배로 강해요',
+   win:'천년 거북이 고개를 숙이고 신패를 돌려줬어요.'},
   {n:'달빛 고개',boss:'fox',T:[19,28],
    floor:[34,26,46],path:['#0d0a12','#4e4458','#605470'],decor:['pine','rock','pine','lantern'],
-   text:'흑묘의 성으로 가는 마지막 고개예요. 날쌘 고양이 무리와, 경주 날 길을 잃고 떠돌던 <b>여우 대장</b>이 개와 돼지의 신패를 지키고 있어요. 여우는 아주 빨라요.',
-   win:'여우 대장이 꼬리를 감추고 사라지며 마지막 신패 꾸러미를 남겼어요. 흑묘의 성으로 가기 전 마지막 보상이에요.'},
+   text:'날쌘 <b>여우 대장</b>이 마지막 고개를 지키고 있어요.',tip:'여우는 아주 빨라요. 양으로 느리게 만들어 보세요',
+   win:'여우 대장이 마지막 신패를 남기고 사라졌어요.'},
   {n:'흑묘의 성',boss:'catK',T:[19,27],
    floor:[40,20,28],path:['#0e070a','#5a3a36','#6e4843'],decor:['pillar','brazier','pillar','lantern'],
-   text:'빼앗긴 신패가 거의 다 모였어요. 이제 <b>흑묘 대왕</b>의 성으로 갑니다. 마지막 신패, 시간의 신패를 되찾으면 멈춘 열두 시진이 다시 흐를 거예요. 흑묘 대왕이 신단에 닿으면 결계가 한 번에 무너져요.',
+   text:'드디어 <b>흑묘 대왕</b>의 성이에요! 마지막 신패를 되찾아요.',tip:'흑묘 대왕이 신단에 닿으면 결계가 한 번에 크게 깎여요',
    win:''}];
 const ENDLESS={n:'무한수련',boss:null,T:[19,30],floor:[30,22,40],path:['#0d0a12','#4e4458','#605470'],decor:['pillar','lantern','pine','rock']};
-const PROLOGUE='옥황상제의 달리기 경주로 열두 띠가 정해진 지 천 년. 경주 날 쥐에게 속아 늦잠을 잔 고양이는 그 원한을 잊지 않았어요. <b>흑묘 대왕</b>이 된 고양이는 경주에서 떨어진 동물들을 모아 <b>십이지 신패</b>를 훔쳐 곳곳에 숨겼어요. 신패가 사라지면 열두 시진이 멈춰요. 남은 신패는 네 개뿐. <b>어떤 띠 넷을 깨워 함께 떠날지</b> 골라 주세요. 서로 궁합이 맞는 띠끼리는 더 큰 힘을 내요. 보스를 물리칠 때마다 신패를 되찾아 동료를 한 명씩 더 깨울 수 있어요.';
-const ENDING='흑묘 대왕이 쓰러지자 시간의 신패가 빛나며 멈췄던 열두 시진이 다시 흐르기 시작했어요. 고양이는 눈물을 흘리며 그날의 원한을 털어놓았고, 열두 띠는 해마다 경주 날 잔치에 <b>고양이 자리를 하나 비워 두기로</b> 약속했어요.';
+const PROLOGUE='천 년 전 달리기 경주에서 쥐에게 속은 고양이가 <b>흑묘 대왕</b>이 되어 돌아왔어요.<br>열두 띠의 <b>신패</b>를 훔쳐 가 버렸죠.<br><br>띠 넷을 깨워 신패를 되찾으러 가요!';
+const ENDING='시간의 신패가 빛나며 멈췄던 시간이 다시 흘러요.<br>열두 띠는 해마다 잔치에 <b>고양이 자리를 하나 비워 두기로</b> 했어요.';
 
 let g,speed=1,best={st:0,w:0},drag=null,sel=-1,hudCache={},floorTex=null;
 try{best=JSON.parse(localStorage.getItem('zodiac_adv')||'null')||best}catch(e){}
@@ -488,6 +506,7 @@ const sellOf=u=>5*Math.pow(2,u.g-1);
 const upCost=t=>50*g.lv[t];
 
 function newGame(){
+  tut=null;if(typeof coach==='function')coach();
   g={rid:newId(),pt:0,gold:100,lives:20,wave:0,sw:0,stage:0,state:'story',timer:0,queue:[],spawnT:0,enemies:[],proj:[],fx:[],buf:Array(NC).fill(0),
      board:Array(NC).fill(null),summons:0,lv:Array(12).fill(1),unlocked:[],paused:false,over:false,kills:0,t:0,shake:0,
      sd:Array(NC).fill(1),ss:Array(NC).fill(1),hp:Array(NC).fill(false),cl:Array(NC).fill(false),tri:[false,false,false,false],links:[]};
@@ -521,19 +540,20 @@ function startWave(){
 function banner(t,boss){const b=$('banner');b.textContent=t;b.className='banner show'+(boss?' boss':'');clearTimeout(banner.h);banner.h=setTimeout(()=>b.className='banner'+(boss?' boss':''),1600)}
 function toast(t){const el=$('toast');el.textContent=t;el.className='toast show';clearTimeout(toast.h);toast.h=setTimeout(()=>el.className='toast',2300)}
 function addFx(o){g.fx.push(Object.assign({t:0},o))}
-function saveBest(){const st=g.stage,w=g.sw;if(st>best.st||(st===best.st&&w>best.w)){best={st,w};try{localStorage.setItem('zodiac_adv',JSON.stringify(best))}catch(e){}}}
+function saveBest(){if(g.practice)return;const st=g.stage,w=g.sw;if(st>best.st||(st===best.st&&w>best.w)){best={st,w};try{localStorage.setItem('zodiac_adv',JSON.stringify(best))}catch(e){}}}
 
 function summon(){
   if(g.state==='story'||g.over)return;
   const c=costOf();if(g.gold<c){SFX.play('no');return toast(`엽전이 부족해요 (${c}냥 필요)`)}
   const empty=g.board.map((u,i)=>u?-1:i).filter(i=>i>=0);
   if(!empty.length){SFX.play('no');return toast('제단이 가득 찼어요. 합성하거나 판매하세요')}
-  const i=empty[Math.floor(Math.random()*empty.length)],t=g.unlocked[Math.floor(Math.random()*g.unlocked.length)],gr=Math.random()<.06?2:1;
+  const i=empty[Math.floor(Math.random()*empty.length)];let t=g.unlocked[Math.floor(Math.random()*g.unlocked.length)],gr=Math.random()<.06?2:1;
+  if(tut){gr=1;const first=g.board.find(Boolean);if(first&&TUT[tut.i].k==='summon2')t=first.t}
   SFX.play('summon',t,gr);
   g.board[i]={t,g:gr,cd:rnd(.1,.5),pulse:0,pop:1,ph:Math.random()*6};g.gold-=c;g.summons++;
   const p=cellXY(i);addFx({k:'ring',x:p.x,y:p.y,c:TYPES[t].c,life:.45,r0:10,r1:46});
   if(gr>1)toast(`행운! ${TYPES[t].n} 꼬마가 나왔어요`);
-  hud();
+  hud();tutEvent('summon');
 }
 function damage(e,a){if(e.dead)return;e.hp-=a;e.flash=.08;if(e.hp<=0)kill(e)}
 function kill(e){
@@ -616,6 +636,7 @@ function waveCleared(){
     if(g.stage<STAGES.length)return stageClear();
     g.sw=0;route=genRoute(ENDLESS.T[0],ENDLESS.T[1]);toast(`${Math.floor(g.wave/WPS)}장 방어 완료! 새 길이 열렸어요`);
   }else{toast(`웨이브 ${g.sw} 방어 성공! +${b}냥`);SFX.play('ok')}
+  tutEvent('wave');
   g.state='wait';g.timer=7;saveGame('play');
 }
 function stageClear(){
@@ -628,7 +649,7 @@ function stageClear(){
 function clearCard(){
   const s=STAGES[g.stage],{heal,bonus}=g.clr||{heal:0,bonus:0};
   card(`${lastStage()?`<div class="ch">에필로그</div><h2>시간의 신패를 되찾았어요!</h2><p class="story">${ENDING}</p>
-    <p class="story">그런데 다시 흐르는 시간을 노리고 또 다른 무리가 몰려와요. 이제부터는 <b>끝없이 이어지는 무한수련</b>이에요. 결계가 깨질 때까지 버틴 기록이 남아요.</p>
+    <p class="story">이제부터는 끝없이 몰려오는 <b>무한수련</b>! 오래 버틸수록 랭킹이 올라가요.</p>
     <p>총 ${g.wave}웨이브 · 물리친 적 ${won(g.kills)}마리 · ${timeText(g.pt)}</p>`
     :`<div class="ch">${g.stage+1}장 클리어 · ${s.n}</div><h2>${BOSS[s.boss].n} 격파!</h2><p class="story">${s.win}</p>`}
     <p>결계 회복 +${heal} · 기본 보상 +${bonus}냥 · 제단의 동물과 강화는 그대로 이어져요</p>
@@ -638,6 +659,63 @@ function clearCard(){
     <div id="rwPick" hidden><p style="margin-bottom:6px"><b>깨울 띠 하나를 고르세요</b> · 분홍 테두리는 지금 동료와 궁합이 맞는 띠예요</p><div id="pickBox"></div><div class="psyn" id="pickSyn"></div></div>
     <div class="stick"><button class="primary" id="nextSt" disabled>보상을 골라 주세요</button></div>`);
   openPick(1,'reward');
+}
+/* ---------- tutorial: coach bubbles over a practice game ----------
+   a practice game is never saved and never ranked, so it cannot touch the player's real adventure */
+const TUT_KEY='zodiac_tut',tutSeen=()=>!!readLS(TUT_KEY,null);
+let tut=null;
+const TUT=[
+  {k:'summon',at:'summon',tx:'<b>띠 소환</b> 버튼을 눌러 동물을 불러 보세요'},
+  {k:'summon2',at:'summon',tx:'좋아요! <b>한 번 더</b> 소환해 보세요'},
+  {k:'merge',at:'stage',pos:'low',tx:'<b>같은 동물</b>을 손가락으로 끌어서 다른 하나 위에 놓아 보세요. <b>합성</b>돼서 더 강해져요!'},
+  {k:'fight',at:'hLives',tx:'적이 길을 따라 <b>신단</b>으로 와요. 동물들이 알아서 공격해요. <b>결계</b>가 0이 되면 져요!',next:'전투 시작!'},
+  {k:'wave',at:'stage',pos:'low',tx:'동물들이 싸우는 걸 지켜보세요. 엽전이 모이면 <b>소환</b>을 더 해도 좋아요!'},
+  {k:'up',at:'upOpen',tx:'잘했어요! 엽전으로 <b>띠 강화</b>를 하면 그 띠가 모두 강해져요. 동물을 <b>위쪽 판매 칸</b>에 끌어다 놓으면 엽전으로 바꿀 수도 있어요',next:'알겠어요'}];
+function tutOffer(){
+  card(`<div class="ch">${esc(me.name)}님, 환영해요!</div><h2>처음이세요?</h2>
+    <p class="story">1분 튜토리얼로 <b>소환 · 합성 · 방어</b>를 배워 보세요.<br>연습 판이라 저장된 모험은 그대로예요.</p>
+    <div class="row"><button class="primary big" id="tutYes">튜토리얼 하기</button></div><p style="margin-top:12px"><button id="tutNo">건너뛰고 바로 모험</button></p>`);
+}
+function startTutorial(){
+  newGame();g.practice=true;g.unlocked=[0,1,4,8];renderUps();closeCard();
+  g.state='wait';g.timer=99;tut={i:0,hold:true};hud(true);banner('튜토리얼');coach();
+}
+function coachTarget(){const S=TUT[tut.i];return S.at==='hLives'?$('hLives').parentElement:$(S.at)}
+function coach(){
+  document.querySelectorAll('.coachT').forEach(e=>e.classList.remove('coachT'));
+  const box=$('coach');if(!tut){box.hidden=true;return}
+  const S=TUT[tut.i];$('coachN').textContent=`튜토리얼 ${tut.i+1}/${TUT.length}`;$('coachTx').innerHTML=S.tx;
+  const nx=$('coachNext');nx.hidden=!S.next;nx.textContent=S.next||'';box.hidden=false;
+  if(S.at!=='stage')coachTarget().classList.add('coachT');
+  placeCoach();
+}
+function placeCoach(){
+  if(!tut)return;const box=$('coach'),S=TUT[tut.i],r=coachTarget().getBoundingClientRect(),h=box.offsetHeight;
+  let top=S.pos==='low'?r.bottom+8:r.top>innerHeight/2?r.top-h-12:r.bottom+12;
+  box.style.top=Math.max(8,Math.min(innerHeight-h-8,top))+'px';
+}
+/* game events move the tutorial forward */
+function tutEvent(k){
+  if(!tut)return;const S=TUT[tut.i];
+  if(k==='summon'&&(S.k==='summon'||S.k==='summon2'))return tutStep();
+  if(k==='merge'&&S.k==='merge')return tutStep();
+  if(k==='wave'&&S.k==='wave')return tutStep();
+}
+function tutStep(){
+  tut.i++;if(TUT[tut.i]&&TUT[tut.i].k==='wave'&&!g.board.some(Boolean))tut.i--; // should not happen, but never fight with an empty altar
+  if(tut.i>=TUT.length)return tutDone(true);
+  SFX.play('ok');coach();
+}
+function tutNext(){
+  const S=TUT[tut.i];
+  if(S.k==='fight'){tut.hold=false;g.timer=3;return tutStep()}
+  tutStep();
+}
+function tutDone(finished){
+  tut=null;coach();writeLS(TUT_KEY,finished?'done':'skip');g.paused=true;
+  card(`<div class="ch">${finished?'튜토리얼 완료':'튜토리얼 건너뛰기'}</div><h2>${finished?'참 잘했어요!':'언제든 다시 볼 수 있어요'}</h2>
+    <p class="story">${finished?'이제 진짜 모험을 떠나 볼까요?':'처음 화면의 <b>튜토리얼</b> 버튼으로 다시 할 수 있어요.'}</p>
+    <div class="row"><button class="primary big" id="tutGo">모험 떠나기</button></div><p style="margin-top:12px"><button id="tutStay">연습 판 계속하기</button></p>`);
 }
 /* chapter reward: gold (1000 x chapter number) or one new animal, never both */
 const lastStage=()=>g.stage===STAGES.length-1,nextName=()=>lastStage()?'무한수련으로':'다음 장으로';
@@ -683,13 +761,10 @@ function startEndless(){g.stage=STAGES.length;g.sw=0;g.clr=null;enterStage();clo
 function commitPick(){if(picking.rw==='gold'){g.gold+=stageGold();picking.sel=[]}picking.sel.forEach(t=>{if(!g.unlocked.includes(t))g.unlocked.push(t)});g.unlocked.sort((a,b)=>a-b);picking=null;renderUps()}
 function pickStart(){
   card(`<div class="ch">출정 준비</div><h2>함께 떠날 띠 넷</h2>
-    <ul class="rules">
-     <li><b>소환</b> · 엽전을 내면 고른 띠 중 한 마리가 제단(25칸)에 무작위로 나와요.</li>
-     <li><b>합성</b> · 같은 띠·같은 등급끼리 끌어다 겹치면 성장해요. 등급마다 모습과 공격이 바뀌어요.<div id="evoBox" style="margin-top:6px;text-align:center"></div></li>
-     <li><b>모험</b> · 5개의 장, 장마다 웨이브 6개와 보스. 장의 보스를 물리칠 때마다 엽전(1장 1,000냥 … 5장 5,000냥)이나 새 띠 1종 중 하나를 보상으로 골라요. 5장을 깨면 끝없는 무한수련이 열리고, 끝났을 때 기록이 남아요.</li>
-     <li><b>궁합</b> · <b>삼합</b>(예: 호랑이·말·개) 세 띠가 제단에 모이면 특수 효과. <b>육합</b> 단짝(예: 쥐·소)은 상하좌우로 붙이면 피해 +25%, <b>상충</b>(예: 쥐·말)은 붙여 두면 -20%.</li>
-    </ul>
-    <p style="margin-bottom:6px"><b>띠 넷을 골라 주세요</b> · 분홍 테두리는 고른 띠와 궁합이 맞는 띠예요</p>
+    <ol class="how"><li><b>소환</b><span>엽전으로 동물을 불러요</span></li><li><b>합성</b><span>같은 동물을 겹치면 성장</span></li><li><b>방어</b><span>동물이 알아서 싸워요</span></li></ol>
+    <div id="evoBox" style="margin:0 0 12px;text-align:center"></div>
+    <button class="primary" id="pickRec">고민되면 추천 넷으로!</button>
+    <p style="margin:12px 0 6px"><b>또는 직접 넷을 골라요</b> · 분홍 테두리는 궁합이 좋은 띠</p>
     <div id="pickBox"></div><div class="psyn" id="pickSyn"></div><div class="stick"><button class="primary" id="pickGo" disabled>0/${START_PICK} 골랐어요</button></div>`);
   $('evoBox').appendChild(evoCanvas(2));
   openPick(START_PICK,'start');
@@ -697,13 +772,13 @@ function pickStart(){
 function stageIntro(){
   const s=STAGES[g.stage];
   card(`<div class="ch">${g.stage+1}장 / ${STAGES.length}장</div><h2>${s.n}</h2><div class="map">${STAGES.map((x,i)=>`<span class="${i<g.stage?'done':i===g.stage?'now':''}">${x.n}</span>`).join('')}</div>
-    <p class="story">${s.text}</p><div id="bossBox"></div><button class="primary" id="goSt">${g.stage===0?'모험 시작':'도전 시작'}</button>`);
+    <p class="story">${s.text}</p><p class="tip">💡 ${s.tip}</p><div id="bossBox"></div><button class="primary" id="goSt">${g.stage===0?'모험 시작':'도전 시작'}</button>`);
   const bb=document.createElement('div');bb.className='boss';bb.appendChild(bossCanvas(s.boss));bb.append(`보스 · ${BOSS[s.boss].n} (웨이브 ${WPS})`);$('bossBox').appendChild(bb);
 }
 function update(dt){
   if(g.state==='story'||g.paused||g.over)return;
   g.t+=dt;g.shake=Math.max(0,g.shake-dt);synergy();
-  if(g.state==='wait'){g.timer-=dt;if(g.timer<=0)startWave()}
+  if(g.state==='wait'){if(!(tut&&tut.hold))g.timer-=dt;if(g.timer<=0)startWave()}
   else if(g.queue.length){g.spawnT-=dt;if(g.spawnT<=0){const e=g.queue.shift();g.enemies.push(e);g.spawnT=e.gap}}
   else if(!g.enemies.length){waveCleared();if(g.state==='story')return}
   for(const e of g.enemies){
@@ -1092,6 +1167,11 @@ function draw(){
     ctx.fillStyle='#ffd0cb';ctx.font='400 21px "Do Hyeon",sans-serif';ctx.fillText(`여기에 놓으면 판매 +${sellOf(du)}냥`,LW/2,SELL.y+SELL.h/2);
     unitDraw(drag.x,drag.y,du,.95,1.1);
   }
+  if(tut&&TUT[tut.i].k==='merge'&&!dragging){let a=-1,b=-1;
+    for(let i=0;i<NC&&b<0;i++)for(let j=i+1;j<NC;j++){const u=g.board[i],v=g.board[j];if(u&&v&&u.t===v.t&&u.g===v.g&&u.g<MAXG){a=i;b=j;break}}
+    if(b>=0){const p=cellXY(a),q=cellXY(b),k=(performance.now()/1600)%1,m=Math.min(1,k*1.4),e=m<.5?2*m*m:1-Math.pow(-2*m+2,2)/2,x=p.x+(q.x-p.x)*e,y=p.y+(q.y-p.y)*e;
+      for(const c of[p,q]){ctx.strokeStyle='#f2c14e';ctx.lineWidth=3;ctx.setLineDash([6,5]);ctx.beginPath();ctx.arc(c.x,c.y,38,0,7);ctx.stroke();ctx.setLineDash([])}
+      ctx.globalAlpha=k>.85?(1-k)/.15:1;ctx.font='44px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('👆',x+8,y+22);ctx.globalAlpha=1}}
   ctx.restore();
   if(g.paused&&!g.over){ctx.fillStyle='#000a';ctx.fillRect(0,0,LW,LH);ctx.fillStyle='#fff';ctx.font='400 44px "Do Hyeon",sans-serif';ctx.fillText('일시정지',LW/2,LH/2)}
 }
@@ -1114,7 +1194,7 @@ cv.addEventListener('pointerup',()=>{
   const v=g.board[j];
   if(v&&v.t===u.t&&v.g===u.g&&u.g<MAXG){
     g.board[j]={t:u.t,g:u.g+1,cd:.2,pulse:0,pop:1,ph:v.ph};g.board[d.i]=null;sel=j;
-    SFX.play('merge',u.g+1);SFX.play('voice',u.t,u.g+1);
+    SFX.play('merge',u.g+1);SFX.play('voice',u.t,u.g+1);tutEvent('merge');
     const c=cellXY(j);addFx({k:'merge',x:c.x,y:c.y,life:.45});addFx({k:'ring',x:c.x,y:c.y,c:GCOL[u.g+1],life:.5,r0:20,r1:70});
     if(u.g+1>=5)banner(`${TYPES[u.t].n} ${GRADE[u.g+1]} 등장!`);else toast(`${TYPES[u.t].n} ${GRADE[u.g+1]}(${u.g+1}성)! 이제 «${ANIM[TYPES[u.t].k].names[u.g]}»`);
   }else{g.board[j]=u;g.board[d.i]=v}
@@ -1152,7 +1232,7 @@ function hud(force){
   set('pause',g.paused?'계속':'일시정지');
   set('upGold',Math.floor(g.gold));set('upN',blocked?'':String(g.unlocked.filter(t=>g.lv[t]<10&&g.gold>=upCost(t)).length||''));
   const s=stg(),nb=g.sw+1===WPS&&!end;
-  set('sMain',g.over?'신단 함락':g.state==='story'?`${s.n}`:g.state==='wait'?`${s.n} · 다음 웨이브까지 ${Math.ceil(g.timer)}초${nb?` · ${BOSS[s.boss].n} 출현 예정!`:''}`:`${s.n} · 웨이브 ${g.sw} · 남은 적 ${g.queue.length+g.enemies.length}`);
+  set('sMain',g.over?'신단 함락':g.state==='story'?`${s.n}`:g.state==='wait'&&tut&&tut.hold?'튜토리얼 · 천천히 따라 해 보세요':g.state==='wait'?`${s.n} · 다음 웨이브까지 ${Math.ceil(g.timer)}초${nb?` · ${BOSS[s.boss].n} 출현 예정!`:''}`:`${s.n} · 웨이브 ${g.sw} · 남은 적 ${g.queue.length+g.enemies.length}`);
   let info=`합류한 띠 ${g.unlocked.length}/12 · 이번 길 ${route.len}칸, 꺾임 ${route.turns}번`;
   if(sel>=0&&g.board[sel]){const u=g.board[sel],T=TYPES[u.t],k=trioOf(u.t),tags=[];
     if(g.hp[sel])tags.push(`♥ ${mateIn(PAIR,u.t,partner(PAIR,u.t))[2]} +25%`);if(g.cl[sel])tags.push(`⚡ ${mateIn(CLASH,u.t,partner(CLASH,u.t))[2]} -20%`);if(g.tri[k])tags.push(`${TRIO[k].h} ${TRIO[k].n}`);
@@ -1167,7 +1247,7 @@ function hud(force){
 function card(html){document.body.classList.remove('upopen');$('cardIn').innerHTML=html;$('card').hidden=false;const st=$('stage');st.classList.add('cardmode');document.body.classList.add('storymode');
   if(st.getBoundingClientRect().top<0)st.scrollIntoView({block:'start'})}
 function closeCard(){$('card').hidden=true;const st=$('stage');st.classList.remove('cardmode');document.body.classList.remove('storymode');resize();
-  if(st.getBoundingClientRect().top<0)st.scrollIntoView({block:'start'})}
+  const h=$('top').offsetHeight,t=st.getBoundingClientRect().top;if(t<h)scrollTo({top:scrollY+t-h})}
 /* ---------- title scene: moonlit night, the black cat on the moon juggling the stolen tablets, the twelve animals racing below ---------- */
 function titleScene(){
   const W=360,H=280,d=Math.min(2,window.devicePixelRatio||1),c=document.createElement('canvas');c.className='title';c.width=W*d;c.height=H*d;
@@ -1214,7 +1294,7 @@ function intro(){
   ${sv?`<button class="primary big" id="cont">이어하기</button><p class="best">${saveLabel(sv)}</p>
   <button id="toPro">처음부터 새 모험</button><p class="best">${sv.g.stage>=STAGES.length?'처음부터 하면 진행 중인 무한수련은 기록으로 남고 끝나요':'처음부터 하면 저장된 모험은 덮어써져요'}</p>`
   :'<button class="primary big" id="toPro">모험 떠나기</button>'}${bt?`<p class="best">${bt}</p>`:''}<p class="best" id="champ"></p>
-  <div class="row" style="margin-top:14px"><button id="recs">${netOn?'랭킹 보기':'기록 보기'}</button>${me?'<button id="rename">닉네임 변경</button>':''}</div>`);
+  <div class="row" style="margin-top:14px"><button id="tutYes">튜토리얼</button><button id="recs">${netOn?'랭킹 보기':'기록 보기'}</button>${me?'<button id="rename">닉네임 변경</button>':''}</div>`);
   $('titleBox').appendChild(titleScene());champLine();
 }
 function prologue(){
@@ -1223,14 +1303,14 @@ function prologue(){
   const bb=document.createElement('div');bb.className='boss';bb.appendChild(bossCanvas('catK'));bb.append('최종 보스 · 흑묘 대왕');$('bossBox').appendChild(bb);
 }
 function gameOver(){
-  saveBest();if(g.stage>=STAGES.length)return endRun('fall');
+  saveBest();if(g.stage>=STAGES.length&&!g.practice)return endRun('fall');
   g.over=true;drag=null;
   const top=g.board.filter(Boolean).reduce((a,u)=>!a||u.g>a.g?u:a,null),s=stg();
   card(`<div class="ch">${g.stage+1}장 · ${s.n}</div><h2>신단의 결계가 깨졌어요</h2><p>웨이브 ${g.sw}에서 쓰러졌어요 · 물리친 적 ${g.kills}마리${top?` · 최강 띠 ${TYPES[top.t].n} ${GRADE[top.g]}`:''}</p>
   <div class="row"><button class="primary" id="retry">이 장 다시 도전</button><button id="again">새 모험</button></div>`);
   hud();SFX.play('over');
   /* a defeat is saved as "this chapter, from the start" so closing the app here does not undo the loss */
-  if(snap&&g.stage<STAGES.length){const s=JSON.parse(snap);s.lives=Math.max(s.lives,10);
+  if(g.practice){}else if(snap&&g.stage<STAGES.length){const s=JSON.parse(snap);s.lives=Math.max(s.lives,10);
     try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,phase:'intro',at:Date.now(),snap,g:{...s,sw:0,stage:g.stage,clr:null,rid:g.rid,pt:g.pt},tiles:[]}))}catch(e){}}
   else clearSave();
 }
@@ -1263,7 +1343,7 @@ function submitName(){
   me=me?{...me,name:n}:{pid:newId(),name:n,at:Date.now(),pub:netOn};writeLS(ME_KEY,me);syncRank();
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   SFX.play('ok');
-  if(afterName==='pro')prologue();else if(afterName==='cont')continueGame();else intro();
+  if(afterName==='pro')tutSeen()?prologue():tutOffer();else if(afterName==='tut')startTutorial();else if(afterName==='cont')continueGame();else intro();
 }
 /* chapter number that keeps counting in the endless ending (6, 7, 8 ...) */
 const stageNo=G=>G.stage<STAGES.length?G.stage+1:Math.floor((G.wave-G.sw)/WPS)+1;
@@ -1388,6 +1468,7 @@ addEventListener('online',()=>syncRank());
    saved between waves, at chapter start and at chapter clear; a game closed mid-wave continues from just before that wave */
 const SAVE_KEY='zodiac_save';
 function saveGame(phase){
+  if(g.practice)return;
   try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,phase,at:Date.now(),snap,
     g:{gold:g.gold,lives:g.lives,wave:g.wave,sw:g.sw,stage:g.stage,board:g.board,summons:g.summons,lv:g.lv,unlocked:g.unlocked,kills:g.kills,clr:g.clr||null,rid:g.rid,pt:g.pt},
     map:MAP,tiles:route.tiles}))}catch(e){}
@@ -1417,7 +1498,12 @@ $('cardIn').addEventListener('click',e=>{
   if(e.target.closest('button')&&!e.target.closest('.pk,.rw'))SFX.play('tap');
   const pk=e.target.closest('.pk');if(pk&&picking)return togglePick(+pk.dataset.t);
   const rw=e.target.closest('.rw');if(rw&&picking)return chooseReward(rw.dataset.rw);
-  if(id==='toPro')me?prologue():askName('pro');
+  if(id==='toPro'){if(!me)askName('pro');else if(!tutSeen())tutOffer();else prologue()}
+  if(id==='tutYes'){if(me)startTutorial();else askName('tut')}
+  if(id==='tutNo'){writeLS(TUT_KEY,'skip');prologue()}
+  if(id==='tutGo'){newGame();prologue()}
+  if(id==='tutStay'){closeCard();g.paused=false;hud()}
+  if(id==='pickRec'&&picking){picking.sel=[0,1,4,8].filter(t=>!g.unlocked.includes(t)).slice(0,START_PICK);pickHints();const b=$('pickGo');b.disabled=picking.sel.length!==START_PICK;b.textContent='이 넷으로 모험 떠나기';SFX.play('ok');b.scrollIntoView({block:'nearest'})}
   if(id==='rename')askName('home');
   if(id==='recs')showRecords();
   if(id==='tabAll')showRecords('all');
@@ -1432,8 +1518,8 @@ $('cardIn').addEventListener('click',e=>{
   if(id==='goSt'){closeCard();takeSnap();g.state='wait';g.timer=g.stage===0?10:8;banner(`${g.stage+1}장 · ${STAGES[g.stage].n}`);if(g.stage===0)toast('띠 소환 버튼(또는 스페이스바)으로 첫 동물을 뽑아 보세요');hud(true);saveGame('play')}
   if(id==='nextSt'){if(!picking||!rewardReady())return;commitPick();if(lastStage())return startEndless();g.stage++;g.sw=0;g.clr=null;enterStage();stageIntro();saveGame('intro')}
   if(id==='retry')retry();
-  if(id==='yes'&&g.stage>=STAGES.length)return endRun('quit');
-  if(id==='again'||id==='yes'){clearSave();newGame();intro()}
+  if(id==='yes'&&g.stage>=STAGES.length&&!g.practice)return endRun('quit');
+  if(id==='again'||id==='yes'){if(!g.practice)clearSave();newGame();intro()}
   if(id==='no'){closeCard();g.paused=false;hud()}
 });
 $('cardIn').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='nameForm')submitName()});
@@ -1441,18 +1527,20 @@ $('summon').addEventListener('click',summon);
 $('speed').addEventListener('click',()=>{speed=speed===1?2:speed===2?3:1;$('speed').textContent=`${speed}배속`});
 $('pause').addEventListener('click',()=>{if(g.state==='story'||g.over)return;g.paused=!g.paused;hud()});
 $('restart').addEventListener('click',()=>{if(g.state==='story'||g.over){newGame();intro();return}
-  g.paused=true;hud();const end=g.stage>=STAGES.length;card(`<h2>${end?'무한수련 끝내기':'새 모험'}</h2><p>${end?'여기서 끝내고 지금까지의 기록을 남길까요?':'지금 모험을 버리고 프롤로그부터 다시 시작할까요?'}</p><div class="row"><button class="primary" id="yes">${end?'끝내고 기록하기':'새로 시작'}</button><button id="no">계속하기</button></div>`)});
+  g.paused=true;hud();const end=g.stage>=STAGES.length&&!g.practice;card(`<h2>${end?'무한수련 끝내기':g.practice?'연습 끝내기':'새 모험'}</h2><p>${end?'여기서 끝내고 지금까지의 기록을 남길까요?':g.practice?'연습 판을 끝내고 처음 화면으로 갈까요? 저장된 모험은 그대로예요.':'지금 모험을 버리고 프롤로그부터 다시 시작할까요?'}</p><div class="row"><button class="primary" id="yes">${end?'끝내고 기록하기':g.practice?'끝내기':'새로 시작'}</button><button id="no">계속하기</button></div>`)});
 /* upgrade sheet: floats over the lower screen while the battle keeps running above it */
 function openUps(){if(g.state==='story'||g.over||document.body.classList.contains('upopen'))return;
   document.body.classList.add('upopen');$('upSheet').scrollTop=0;hud(true);
-  const st=$('stage'),r=st.getBoundingClientRect(),room=innerHeight-$('upSheet').offsetHeight;
-  if(r.top<0||r.bottom>room)scrollTo({top:scrollY+r.top-Math.max(0,Math.min(8,room-r.height))})}
+  const st=$('stage'),r=st.getBoundingClientRect(),h=$('top').offsetHeight,room=innerHeight-$('upSheet').offsetHeight;
+  if(r.top<h||r.bottom>room)scrollTo({top:scrollY+r.top-h-Math.max(0,Math.min(8,room-h-r.height))})}
 function closeUps(){if(!document.body.classList.contains('upopen'))return;document.body.classList.remove('upopen');$('upOpen').focus()}
 function sndBtn(){const b=$('snd');b.textContent=SFX.on?'🔊':'🔇';b.setAttribute('aria-pressed',SFX.on);b.setAttribute('aria-label',SFX.on?'효과음 끄기':'효과음 켜기')}
 $('snd').addEventListener('click',()=>{SFX.toggle();sndBtn();toast(SFX.on?'효과음 켜짐':'효과음 꺼짐')});sndBtn();
 ['speed','pause','restart','upOpen','upClose'].forEach(id=>$(id).addEventListener('click',()=>SFX.play('tap')));
 $('upOpen').addEventListener('click',openUps);
 $('upClose').addEventListener('click',closeUps);
+$('coachSkip').addEventListener('click',()=>{SFX.play('tap');tutDone(false)});
+$('coachNext').addEventListener('click',()=>{SFX.play('tap');tutNext()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')return closeUps();if(e.target.tagName==='INPUT')return;
   if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;if(e.key===' '){e.preventDefault();summon()}});
 
@@ -1461,7 +1549,7 @@ function loop(now){
   const real=(now-last)/1000;let dt=Math.min(.05,real)*speed;last=now;
   if(g.state!=='story'&&!g.paused&&!g.over)g.pt+=Math.min(1,real); // real seconds played, whatever the game speed
   while(dt>0){const h=Math.min(dt,1/120);update(h);dt-=h}
-  draw();hud();requestAnimationFrame(loop);
+  draw();hud();if(tut)placeCoach();requestAnimationFrame(loop);
 }
 newGame();resize();intro();syncRank();requestAnimationFrame(loop);
 })();
