@@ -136,6 +136,7 @@ body:not(.upopen) .up{display:none}
 .recs li.mine{border-color:#f2c14e88}.recs .rk{font:400 24px var(--disp);color:var(--gold);text-align:center}
 .card .recs p{margin:0;word-break:keep-all;font-size:13.5px;line-height:1.5}.card .recs .rn{display:flex;align-items:baseline;gap:6px;color:var(--ink)}.recs time{margin-left:auto;font-size:12.5px;color:var(--mute)}.card .recs .rm{color:var(--ink);font-weight:700}
 .card-in>.back{display:flex;align-items:center;width:fit-content;min-height:38px;margin:-6px 0 6px -4px;padding:0 12px;font-size:14px;background:transparent;color:var(--mute)}
+.linkbtn{background:transparent;border:0;min-height:36px;color:var(--mute);font-size:13px;text-decoration:underline;font-weight:400}
 .rws{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
 .rw{display:grid;gap:4px;align-content:center;justify-items:center;padding:14px 8px;min-height:92px;font-weight:400;border-width:2px}
 .rw b{font:400 22px/1.15 var(--disp);color:var(--gold)}.rw small{font-size:12.5px;line-height:1.4;color:var(--mute);word-break:keep-all}
@@ -1309,7 +1310,7 @@ function intro(){
   ${sv?`<button class="primary big" id="cont">이어하기</button><p class="best">${saveLabel(sv)}</p>
   <button id="toPro">처음부터 새 모험</button><p class="best">${sv.g.stage>=STAGES.length?'처음부터 하면 진행 중인 무한수련은 기록으로 남고 끝나요':'처음부터 하면 저장된 모험은 덮어써져요'}</p>`
   :'<button class="primary big" id="toPro">모험 떠나기</button>'}${bt?`<p class="best">${bt}</p>`:''}<p class="best" id="champ"></p>
-  <div class="row" style="margin-top:14px"><button id="tutYes">튜토리얼</button><button id="recs">${netOn?'랭킹 보기':'기록 보기'}</button>${me?'<button id="rename">닉네임 변경</button>':''}</div>`);
+  <div class="row" style="margin-top:14px"><button id="tutYes">튜토리얼</button><button id="recs">${netOn?'랭킹 보기':'기록 보기'}</button>${me?'<button id="rename">닉네임 변경</button>':''}</div>${me?'<p style="margin-top:10px"><button class="linkbtn" id="wipe">내 데이터 삭제</button></p>':''}`);
   $('titleBox').appendChild(titleScene());champLine();atTitle=true;
 }
 function prologue(){
@@ -1476,6 +1477,23 @@ async function champLine(){
   const el=$('champ');if(!netOn||!el)return;
   try{const x=(await loadRank())[0];if(x&&el.isConnected)el.innerHTML=`전체 1위 · ${who(x)} · ${x.stage}장 ${x.waves}웨이브`}catch(e){}
 }
+/* deletes this player completely: ranking row and anonymous account on the server first, then everything on this device */
+const wipeAll=()=>queue(async()=>{
+  if(netOn&&net.refresh){
+    const id=await login();
+    if(net.uid)await call(`${NET.db}/rank/${net.uid}.json?auth=${id}`,{method:'DELETE'});
+    await call(NET.signUp.replace('accounts:signUp','accounts:delete')+'?key='+NET.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:id})});
+  }
+  for(const k of[ME_KEY,REC_KEY,NET_KEY,SAVE_KEY,TUT_KEY,'zodiac_adv'])try{localStorage.removeItem(k)}catch(e){}
+});
+function askWipe(){
+  card(`<h2>내 데이터 삭제</h2><p class="story" id="wipeMsg">닉네임, 플레이어 번호, 저장된 모험, 이 기기의 기록, <b>전체 랭킹의 내 기록</b>이 모두 지워져요.<br><b>되돌릴 수 없어요.</b></p>
+    <div class="row"><button class="primary" id="wipeYes">모두 삭제</button><button id="back2">취소</button></div>`);
+  setBack(()=>intro());
+}
+async function doWipe(b){b.disabled=true;$('wipeMsg').textContent='지우는 중이에요…';
+  try{await wipeAll();me=null;records=[];net={};tok=null;rankCache=null;newGame();toast('모든 데이터를 지웠어요');intro()}
+  catch(e){if(b.isConnected){b.disabled=false;$('wipeMsg').textContent='서버의 기록을 지우지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요. (이 기기의 데이터도 아직 그대로예요)'}}}
 function askLeave(){card('<h2>랭킹에서 내 기록 지우기</h2><p id="leaveMsg">전체 랭킹에서 내 닉네임과 기록을 지울까요? 이 기기의 기록은 그대로 남고, 나중에 다시 참여할 수 있어요.</p><div class="row"><button class="primary" id="leaveYes">지우기</button><button id="recs">취소</button></div>')}
 async function doLeave(b){b.disabled=true;try{await leaveRank();if(b.isConnected)showRecords()}catch(e){if(b.isConnected){b.disabled=false;$('leaveMsg').textContent='지우지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}}}
 addEventListener('online',()=>syncRank());
@@ -1528,6 +1546,9 @@ $('cardIn').addEventListener('click',e=>{
   if(id==='join'){me={...me,pub:true};writeLS(ME_KEY,me);showRecords('all')}
   if(id==='leave')askLeave();
   if(id==='leaveYes')doLeave(e.target);
+  if(id==='wipe')askWipe();
+  if(id==='wipeYes')doWipe(e.target);
+  if(id==='back2'&&cardBack)return cardBack();
   if(id==='home'){if(g.over)newGame();intro()}
   if(id==='toSt')pickStart();
   if(id==='cont')me?continueGame():askName('cont');
