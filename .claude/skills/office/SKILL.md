@@ -17,6 +17,7 @@ description: 사용자의 "프로젝트 사무실"(역할별 직원 방이 있�
 ## 데이터 구조
 
 - `projects/{id}`: `{name, order, repo}`. `repo`는 연결된 GitHub 저장소 `owner/name`
+  - `artifacts`: 연결된 claude.ai 아티팩트 `[{slug, title, url}]` (저장소 없이 아티팩트로 만든 게임 등)
 - `roles/{id}`: 직원(방). `{project, name, staff, desc, prop, order, status}`
   - `status`: `active` | `proposed`(Claude의 채용 제안) | `requested`(사용자의 채용 요청) | `declined`(닫힘)
   - `prop`: `board` | `code` | `art` | `bug` | `ship`
@@ -38,7 +39,10 @@ description: 사용자의 "프로젝트 사무실"(역할별 직원 방이 있�
    - 맞는 프로젝트가 없으면 이름이 비슷한 프로젝트가 있는지 본다. 있으면 그 프로젝트에 `repo`를 적어 연결하고, 사용자에게 한 줄로 알린다.
    - 비슷한 것도 없으면 저장소 이름으로 새 프로젝트를 만든다: `{name, repo, order}`와 기본 직원 5명
      (기획실·개발실·디자인실·테스트실·출시실, `project`에 새 id). 이름은 사무실 원장실에서 바꿀 수 있다고 알린다.
-4. 저장소가 없으면 프로젝트 이름 목록을 보여 주고 한 줄로 묻는다.
+4. 저장소 없이 아티팩트를 다루는 일이면, 그 아티팩트의 slug나 링크가 `artifacts`에 들어 있는 프로젝트.
+   (예: "별빛 정거장" → 우주선 퍼즐, "조조전 황건적 토벌"·"연주성 방어전" → 조조전)
+   새로 만든 아티팩트는 맞는 프로젝트의 `artifacts`에 추가한다.
+5. 그래도 모르면 프로젝트 이름 목록을 보여 주고 한 줄로 묻는다.
 
 ## 2. 사무실 먼저 확인
 
