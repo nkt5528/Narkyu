@@ -17,6 +17,11 @@
   - `report`는 직원(Claude)의 보고, `feedback`은 사용자의 메모
   - `files`: 사용자가 첨부한 이미지·파일 `[{id, name, type, size}]`. 지시를 처리하기 전에 `read_asset`으로 열어 본다.
 
+## 채팅으로 지시받기
+
+메시지가 `/office`로 시작하거나 "지시:"로 시작하거나 "사무실 확인해"이면 `office` 스킬(`.claude/skills/office/SKILL.md`)대로 처리한다.
+붙여넣은 이미지는 사무실에 올려 할 일에 첨부한다.
+
 ## 매 작업의 순서
 
 1. 시작할 때 `db_list`로 `tasks`와 `roles`를 읽는다.
