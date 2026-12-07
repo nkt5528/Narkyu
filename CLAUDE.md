@@ -7,7 +7,7 @@
 
 ## 데이터 구조 (db)
 
-- `projects/{id}`: `{name, order}`
+- `projects/{id}`: `{name, order, repo}`. 이 저장소는 `repo: "nkt5528/Narkyu"`
 - `roles/{id}`: 직원(방). `{project, name, staff, desc, prop, order, status}`
   - `status`: `active` | `proposed`(Claude의 채용 제안) | `requested`(사용자의 채용 요청) | `declined`
   - `prop`: `board` | `code` | `art` | `bug` | `ship`
