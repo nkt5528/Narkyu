@@ -15,6 +15,7 @@
   - `status`: `todo` → `doing` → `review` → `done`
   - `role: "inbox"`는 원장실에 들어온, 아직 배정 전인 지시
   - `report`는 직원(Claude)의 보고, `feedback`은 사용자의 메모
+  - `files`: 사용자가 첨부한 이미지·파일 `[{id, name, type, size}]`. 지시를 처리하기 전에 `read_asset`으로 열어 본다.
 
 ## 매 작업의 순서
 
