@@ -55,6 +55,8 @@ body.storymode .hud,body.storymode .status,body.storymode .syn,body.storymode .c
 .card p.tag{color:var(--ink);font-size:16px;line-height:1.6;margin:0 0 18px}
 .primary.big{font:400 24px var(--disp);min-height:56px;padding:0 34px}
 .card p.best{margin:14px 0 0;font-size:13px}
+.card p.ver{margin:6px 0 0;font-size:12px;color:var(--mute)}.card p.ver .linkbtn{font-size:12px;min-height:30px}
+.news{text-align:left;margin:10px auto 16px;max-width:340px;padding-left:20px}.news li{margin:8px 0;line-height:1.5}
 .stick{position:sticky;bottom:10px;padding-top:4px}
 .stick button{box-shadow:0 6px 18px #000a}
 .stage.cardmode .card{position:relative;inset:auto;display:block;overflow:visible;padding:20px 14px 22px;background:none;backdrop-filter:none;border-radius:16px}
@@ -93,6 +95,10 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 .summon{flex:1 1 220px;background:linear-gradient(180deg,#d84a3f,#9c2a22);color:#fff;border:1px solid #f2c14e66;font:400 24px/1 var(--disp);min-height:58px;display:flex;align-items:center;justify-content:center;gap:10px}
 .summon small{font:700 14px var(--body);background:#0003;border-radius:99px;padding:2px 10px;color:#ffe9a8}
 .side{display:flex;gap:8px;flex:0 1 auto}
+.amerge{flex:0 1 120px;background:linear-gradient(180deg,#2f4a6e,#1d2f4a);border-color:#8fb4e888;color:#dbe9ff;font:400 20px/1.1 var(--disp);min-height:58px}
+#bgm.off,#snd.off{opacity:.5}
+.mini{min-height:28px;padding:0 9px;font-size:12.5px;font-weight:700;border-radius:8px;flex:0 0 auto}
+.recs li.hid{opacity:.65}.recs li.hid i{color:var(--mute);font-style:normal}
 .primary{background:var(--gold);color:#2a1a00;border:0;min-width:140px}
 /* upgrades live in a bottom sheet opened from the 띠 강화 button; the battle pauses while it is open */
 .upbtn{position:relative;flex:1 1 100%;background:linear-gradient(180deg,#3a2a14,#2a1d0e);border-color:#f2c14e88;color:var(--gold);font:400 20px var(--disp)}
@@ -161,9 +167,10 @@ body:not(.upopen) .up{display:none}
   .stage:not(.cardmode){width:auto;max-width:none;margin-inline:-10px;border-radius:0;border-inline:0}
   .controls{order:1;margin-top:8px}
   .side{flex:1 1 100%}.side button{flex:1 1 auto;padding:0 8px}
-  .summon{flex:1 1 58%;min-height:56px}
-  .upbtn{flex:1 1 34%;order:-1;padding:0 8px}
-  .summon{order:-2}
+  .summon{flex:1 1 44%;min-height:56px}
+  .amerge{flex:1 1 18%;min-height:56px;font-size:17px;padding:0 6px}
+  .upbtn{flex:1 1 28%;order:-1;padding:0 8px}
+  .summon,.amerge{order:-2}
   .status{order:2}.syn{order:3}.help{order:4}
   .status,.syn{max-width:none;margin-inline:0}
 }
@@ -214,11 +221,13 @@ body.storymode .wrap{padding-top:max(14px,env(safe-area-inset-top,0px))}
 
   <div class="controls">
     <button class="summon" id="summon">띠 소환 <small id="cost">10냥</small></button>
+    <button class="amerge" id="amerge" aria-label="같은 띠·같은 등급끼리 자동 합성">자동<br>합성</button>
     <div class="side">
       <button id="speed" aria-label="게임 속도">1배속</button>
       <button id="pause">일시정지</button>
       <button id="restart">새 모험</button>
       <button id="snd" aria-label="효과음 끄기" aria-pressed="true">🔊</button>
+      <button id="bgm" aria-label="음악 끄기" aria-pressed="true">🎵</button>
     </div>
     <button class="upbtn" id="upOpen" aria-haspopup="dialog">⬆ 띠 강화 <span class="upn" id="upN"></span></button>
   </div>
@@ -237,6 +246,10 @@ body.storymode .wrap{padding-top:max(14px,env(safe-area-inset-top,0px))}
 </div>
 
 <script>
+/* app version: tools/release.ps1 keeps this in step with the Play versionName */
+const APP_VER='1.4';
+/* what changed in this version, shown once to returning players and from the title's 새 소식 link */
+const NEWS=['<b>자동 합성</b> 버튼: 같은 띠·같은 등급끼리 한 번에 합쳐요','장마다 분위기가 다른 <b>배경음악</b>이 생겼어요 (🎵 버튼으로 끄기)','랭킹에서 불쾌한 닉네임을 <b>숨기고 신고</b>할 수 있어요 (⋯ 버튼)','시작 엽전이 <b>100냥 → 120냥</b>으로 늘었어요','1장 개구리 연못의 <b>첫 세 웨이브</b> 적이 조금 약해졌어요'];
 (()=>{
 const $=id=>document.getElementById(id);
 const cv=$('c'),ctx=cv.getContext('2d');
@@ -473,12 +486,75 @@ const SFX=(()=>{
   return{
     play(n,...a){if(!on)return;const now=performance.now();if(GAP[n]&&now-(last[n]||0)<GAP[n])return;last[n]=now;if(!ctx())return;try{S[n](...a)}catch(e){}},
     unlock(){if(on)ctx()},
+    audio(){const a=ctx();return a?{ac:a,out}:null},
     get on(){return on},
     toggle(){on=!on;try{localStorage.setItem('zodiac_snd',on?'on':'off')}catch(e){}if(on)this.play('tap');return on}
   };
 })();
+/* ---------- background music: a looping four-bar tune per mood, synthesized like the effects (no files) ----------
+   plucked gayageum-like melody on a five-note scale, a soft bass, and janggu-like drums; quieter than the effects */
+const BGM=(()=>{
+  let on=true,ready=false,mood=null,pat=null,step=0,next=0,bus=null,nb=null;
+  try{on=localStorage.getItem('zodiac_bgm')!=='off'}catch(e){}
+  const MAJ=[0,2,4,7,9],MIN=[0,3,5,7,10];
+  const M={title:{r:62,sc:MAJ,bpm:76,seed:11,dr:0},s0:{r:60,sc:MAJ,bpm:92,seed:21,dr:1},s1:{r:62,sc:[0,2,5,7,9],bpm:96,seed:31,dr:1},
+    s2:{r:57,sc:MAJ,bpm:88,seed:41,dr:1},s3:{r:64,sc:MIN,bpm:100,seed:51,dr:1},s4:{r:57,sc:MIN,bpm:108,seed:61,dr:2},
+    endless:{r:59,sc:MIN,bpm:104,seed:71,dr:2},boss:{r:57,sc:[0,1,5,7,8],bpm:124,seed:81,dr:2}};
+  const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const note=(m,d)=>{const n=m.sc.length,o=Math.floor(d/n);return m.r+12*o+m.sc[((d%n)+n)%n]};
+  const hz=k=>440*Math.pow(2,(k-69)/12);
+  /* 64 sixteenth steps = 4 bars; the melody walks the scale and lands home at the end of each phrase */
+  function make(m){const r=rng(m.seed),mel=Array(64).fill(null);let d=5,hold=0;
+    for(let i=0;i<64;i+=2){if(hold>0){hold-=2;continue}
+      if(i%16===14){d=i===62?5:7;mel[i]={d,len:4};hold=2;continue}
+      if(r()<.62){d=Math.max(2,Math.min(10,d+[-2,-1,-1,1,1,2,0][Math.floor(r()*7)]));const len=r()<.3?4:2;mel[i]={d,len};hold=len-2}}
+    return{m,mel,prog:[0,0,3,4]}}
+  function pluck(ac,t,f,dur,v){const o=ac.createOscillator(),o2=ac.createOscillator(),gn=ac.createGain();
+    o.type='triangle';o.frequency.setValueAtTime(f*1.012,t);o.frequency.exponentialRampToValueAtTime(f,t+.08);
+    o2.type='sine';o2.frequency.value=f*2;const g2=ac.createGain();g2.gain.value=.25;
+    gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v,t+.008);gn.gain.exponentialRampToValueAtTime(.0005,t+dur);
+    o.connect(gn);o2.connect(g2).connect(gn);gn.connect(bus);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05)}
+  function bass(ac,t,f,dur){const o=ac.createOscillator(),gn=ac.createGain();o.type='sine';o.frequency.value=f;
+    gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(.11,t+.04);gn.gain.exponentialRampToValueAtTime(.0005,t+dur);o.connect(gn).connect(bus);o.start(t);o.stop(t+dur+.05)}
+  function drum(ac,t,k){
+    if(k==='gi'){const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),gn=ac.createGain();s.buffer=nb;fl.type='bandpass';fl.frequency.value=2600;fl.Q.value=1.2;
+      gn.gain.setValueAtTime(.09,t);gn.gain.exponentialRampToValueAtTime(.0005,t+.06);s.connect(fl).connect(gn).connect(bus);s.start(t);s.stop(t+.08);return}
+    const o=ac.createOscillator(),gn=ac.createGain(),lo=k==='deong';o.frequency.setValueAtTime(lo?120:180,t);o.frequency.exponentialRampToValueAtTime(lo?55:95,t+.2);
+    gn.gain.setValueAtTime(lo?.22:.12,t);gn.gain.exponentialRampToValueAtTime(.0005,t+(lo?.35:.18));o.connect(gn).connect(bus);o.start(t);o.stop(t+.4)}
+  const DR=[{},{0:'deong',6:'gi',8:'kung',12:'gi'},{0:'deong',4:'gi',6:'gi',8:'kung',10:'gi',12:'deong',14:'gi'}];
+  function play(ac,t,i){const m=pat.m,sx=60/m.bpm/4,x=pat.mel[i];
+    if(x)pluck(ac,t,hz(note(m,x.d)),sx*x.len*1.6,.075);
+    if(i%16===0){const b=pat.prog[i/16|0];bass(ac,t,hz(note(m,b)-24),sx*15)}
+    if(i%16===8&&m.dr)bass(ac,t,hz(note(m,pat.prog[i/16|0]+2)-24),sx*7);
+    const d=DR[m.dr][i%16];if(d)drum(ac,t,d)}
+  function tick(){
+    if(!ready)return;
+    const want=typeof bgmMood==='function'?bgmMood():null;
+    if(want!==mood){mood=want;pat=want?make(M[want]):null;step=0;next=0}
+    if(!on||!pat||document.hidden)return;
+    const A=SFX.audio();if(!A)return;const ac=A.ac;
+    if(!bus){bus=ac.createGain();bus.gain.value=.55;bus.connect(A.out);nb=ac.createBuffer(1,ac.sampleRate*.1,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+    if(next<ac.currentTime)next=ac.currentTime+.05;
+    while(next<ac.currentTime+.3){try{play(ac,next,step)}catch(e){}next+=60/pat.m.bpm/4;step=(step+1)%64}
+  }
+  setInterval(tick,90);
+  return{
+    unlock(){ready=true},
+    get on(){return on},
+    toggle(){on=!on;try{localStorage.setItem('zodiac_bgm',on?'on':'off')}catch(e){}if(bus&&!on){const t=bus.context.currentTime;bus.gain.cancelScheduledValues(t);bus.gain.setValueAtTime(0,t)}else if(bus)bus.gain.setValueAtTime(.55,bus.context.currentTime);return on}
+  };
+})();
+/* which tune fits the current screen */
+function bgmMood(){
+  if(!g)return 'title';
+  if(!$('card').hidden)return 'title';
+  if(g.over)return null;
+  if(g.stage>=STAGES.length)return g.state==='wave'&&g.sw===WPS?'boss':'endless';
+  if(g.state==='wave'&&g.sw===WPS)return 'boss';
+  return 's'+Math.min(g.stage,4);
+}
 /* browsers only allow audio after a touch or click */
-addEventListener('pointerdown',()=>SFX.unlock(),{capture:true});
+addEventListener('pointerdown',()=>{SFX.unlock();BGM.unlock()},{capture:true});
 const mult=u=>Math.pow(1.95,u.g-1)*(1+0.2*(g.lv[u.t]-1));
 const dmgOf=(u,i)=>TYPES[u.t].dmg*mult(u)*(i>=0&&g.sd?g.sd[i]:1);
 const intOf=(u,i)=>TYPES[u.t].int*Math.pow(0.93,u.g-1)/(1+(g.buf[i]||0))/(g.ss?g.ss[i]:1);
@@ -514,7 +590,7 @@ const upCost=t=>50*g.lv[t];
 
 function newGame(){
   tut=null;if(typeof coach==='function')coach();
-  g={rid:newId(),pt:0,gold:100,lives:20,wave:0,sw:0,stage:0,state:'story',timer:0,queue:[],spawnT:0,enemies:[],proj:[],fx:[],buf:Array(NC).fill(0),
+  g={rid:newId(),pt:0,gold:120,lives:20,wave:0,sw:0,stage:0,state:'story',timer:0,queue:[],spawnT:0,enemies:[],proj:[],fx:[],buf:Array(NC).fill(0),
      board:Array(NC).fill(null),summons:0,lv:Array(12).fill(1),unlocked:[],paused:false,over:false,kills:0,t:0,shake:0,
      sd:Array(NC).fill(1),ss:Array(NC).fill(1),hp:Array(NC).fill(false),cl:Array(NC).fill(false),tri:[false,false,false,false],links:[]};
   enterStage();drag=null;sel=-1;renderUps();hud(true);
@@ -530,7 +606,7 @@ function pickKind(){
 }
 function bossKey(){const s=stg();if(s.boss)return s.boss;return ['toad','raccoonK','tortoise','fox','catK'][Math.floor(g.wave/WPS)%5]}
 function buildWave(n){
-  const base=40*Math.pow(1.19,n-1),sp=(1+0.012*n)*Math.min(1.2,Math.max(.8,route.L/1500)),rew=3+Math.floor(n/2),q=[];
+  const base=40*Math.pow(1.19,n-1)*(g.stage===0&&g.sw<=3?.85:1),sp=(1+0.012*n)*Math.min(1.2,Math.max(.8,route.L/1500)),rew=3+Math.floor(n/2),q=[];
   const mk=k=>{const KD=KIND[k];const hp=base*KD.hp;
     return{kind:k,d:0,hp,max:hp,spd:KD.spd*sp,r:KD.r,leak:KD.leak,gap:KD.gap,reward:rew*KD.rw,slow:0,slowT:0,psn:0,psnT:0,flash:0,dead:false,wob:Math.random()*6}};
   if(g.sw===WPS){
@@ -561,6 +637,21 @@ function summon(){
   const p=cellXY(i);addFx({k:'ring',x:p.x,y:p.y,c:TYPES[t].c,life:.45,r0:10,r1:46});
   if(gr>1)toast(`행운! ${TYPES[t].n} 꼬마가 나왔어요`);
   hud();tutEvent('summon');
+}
+/* auto merge: every same-animal, same-grade pair merges once per press (no chain), the result stays in the first cell */
+function autoMerge(){
+  if(g.state==='story'||g.over)return;
+  if(tut){SFX.play('no');return toast('튜토리얼에서는 직접 끌어다 겹쳐 보세요')}
+  const groups={};g.board.forEach((u,i)=>{if(u&&u.g<MAXG)(groups[u.t+'_'+u.g]=groups[u.t+'_'+u.g]||[]).push(i)});
+  let n=0,top=0,topT=0;drag=null;sel=-1;
+  for(const k in groups){const c=groups[k];
+    for(let p=0;p+1<c.length;p+=2){const a=c[p],b=c[p+1],u=g.board[a],ng=u.g+1;
+      g.board[a]={t:u.t,g:ng,cd:.2,pulse:0,pop:1,ph:u.ph};g.board[b]=null;n++;if(ng>top){top=ng;topT=u.t}
+      const q=cellXY(b),pc=cellXY(a);addFx({k:'ring',x:q.x,y:q.y,c:GCOL[ng],life:.35,r0:30,r1:10});addFx({k:'merge',x:pc.x,y:pc.y,life:.45});addFx({k:'ring',x:pc.x,y:pc.y,c:GCOL[ng],life:.5,r0:20,r1:70})}}
+  if(!n){SFX.play('no');return toast('합성할 짝이 없어요')}
+  SFX.play('merge',top);SFX.play('voice',topT,top);
+  if(top>=5)banner(`${TYPES[topT].n} ${GRADE[top]} 등장!`);else toast(`${n}쌍 합성했어요`);
+  hud();
 }
 function damage(e,a){if(e.dead)return;e.hp-=a;e.flash=.08;if(e.hp<=0)kill(e)}
 function kill(e){
@@ -1240,7 +1331,7 @@ function hud(force){
   if(force)hudCache={};
   const end=g.stage>=STAGES.length;
   set('hStage',`${stageNo(g)}장`);set('hWave',`${g.sw}/${WPS}`);set('hLives',g.lives);set('hGold',Math.floor(g.gold));
-  const c=costOf(),blocked=g.state==='story'||g.over;set('cost',`${c}냥`);set('summon',blocked||g.gold<c,'disabled');
+  const c=costOf(),blocked=g.state==='story'||g.over;set('cost',`${c}냥`);set('summon',blocked||g.gold<c,'disabled');set('amerge',blocked,'disabled');
   g.unlocked.forEach(t=>{const mx=g.lv[t]>=10;set('lv'+t,`Lv.${g.lv[t]}`);set('ub'+t,mx?'최대':`강화 ${upCost(t)}냥`);set('ub'+t,blocked||mx||g.gold<upCost(t),'disabled')});
   set('pause',g.paused?'계속':'일시정지');
   set('upGold',Math.floor(g.gold));set('upN',blocked?'':String(g.unlocked.filter(t=>g.lv[t]<10&&g.gold>=upCost(t)).length||''));
@@ -1310,9 +1401,13 @@ function intro(){
   ${sv?`<button class="primary big" id="cont">이어하기</button><p class="best">${saveLabel(sv)}</p>
   <button id="toPro">처음부터 새 모험</button><p class="best">${sv.g.stage>=STAGES.length?'처음부터 하면 진행 중인 무한수련은 기록으로 남고 끝나요':'처음부터 하면 저장된 모험은 덮어써져요'}</p>`
   :'<button class="primary big" id="toPro">모험 떠나기</button>'}${bt?`<p class="best">${bt}</p>`:''}<p class="best" id="champ"></p>
-  <div class="row" style="margin-top:14px"><button id="tutYes">튜토리얼</button><button id="recs">${netOn?'랭킹 보기':'기록 보기'}</button>${me?'<button id="rename">닉네임 변경</button>':''}</div>${me?'<p style="margin-top:10px"><button class="linkbtn" id="wipe">내 데이터 삭제</button></p>':''}`);
-  $('titleBox').appendChild(titleScene());champLine();atTitle=true;
+  <div class="row" style="margin-top:14px"><button id="tutYes">튜토리얼</button><button id="recs">${netOn?'랭킹 보기':'기록 보기'}</button>${me?'<button id="rename">닉네임 변경</button>':''}</div>${me?'<p style="margin-top:10px"><button class="linkbtn" id="wipe">내 데이터 삭제</button></p>':''}<p class="ver">v${APP_VER} · <button class="linkbtn" id="news">새 소식</button></p>`);
+  $('titleBox').appendChild(titleScene());champLine();atTitle=true;newsAuto();
 }
+const NEWS_KEY='zodiac_news';
+/* returning players see what's new once per version; a first-time player has nothing to compare, so it is only marked seen */
+function newsAuto(){if(readLS(NEWS_KEY,'')===APP_VER)return;writeLS(NEWS_KEY,APP_VER);if(me||tutSeen())showNews()}
+function showNews(){card(`<div class="ch">v${APP_VER} 업데이트</div><h2>새 소식</h2><ul class="news">${NEWS.map(n=>'<li>'+n+'</li>').join('')}</ul><button class="primary" id="newsOk">확인</button>`)}
 function prologue(){
   card(`<div class="ch">프롤로그</div><h2>천 년 묵은 원한</h2><p class="story">${PROLOGUE}</p><div id="bossBox"></div>
   <button class="primary" id="toSt">함께 떠날 띠 고르기</button>`);
@@ -1386,7 +1481,7 @@ function endRun(how){
     <div class="row"><button class="primary" id="again">새 모험</button><button id="recs">${netOn?'랭킹 보기':'기록 보기'}</button></div>`);
   rankLine();hud();SFX.play(how==='fall'?'over':'clear');
 }
-const recRow=(x,i,mine)=>`<li${mine?' class="mine"':''}><span class="rk">${i+1}</span><div><p class="rn">${who(x)}<time>${dateText(x.at)}</time></p>
+const recRow=(x,i,mine,extra='')=>`<li${mine?' class="mine"':''}><span class="rk">${i+1}</span><div><p class="rn">${who(x)}<time>${dateText(x.at)}</time>${extra}</p>
       <p class="rm">${x.stage}장 · ${x.waves}웨이브 방어</p><p>처치 ${won(x.kills)}마리 · ${timeText(x.sec)} · 최강 ${topText(x)}</p></div></li>`;
 function showRecords(tab=netOn?'all':'mine'){
   const all=tab==='all';
@@ -1461,7 +1556,7 @@ async function fillRanking(box){
     const pub=me&&me.pub,at=rows.findIndex(x=>pub&&x.uid===net.uid),mine=pub&&myEntry();
     const status=!me?'':!pub?joinBox():at>0?`<p>내 순위 <b>${at+1}위</b> · 바로 위: ${esc(rows[at-1].name)} ${rows[at-1].waves}웨이브</p>`:at===0?'<p><b>지금 1위예요!</b> 자리를 지켜 보세요</p>'
       :!mine?'<p>5장을 깨고 무한수련을 끝내면 랭킹에 올라가요</p>':synced?`<p>아직 ${RANK_MAX}위 밖이에요. 다시 도전해 보세요!</p>`:'<p>내 기록은 아직 올라가지 않았어요. 잠시 뒤 다시 시도할게요.</p>';
-    box.innerHTML=`<div class="rline">${status}</div>${rows.length?`<ol class="recs">${rows.map((x,i)=>recRow(x,i,i===at)).join('')}</ol>`:'<p>아직 아무도 없어요. 첫 번째 1위가 되어 보세요!</p>'}
+    box.innerHTML=`<div class="rline">${status}</div>${rows.length?`<ol class="recs">${rows.map((x,i)=>rankRow(x,i,i===at)).join('')}</ol>`:'<p>아직 아무도 없어요. 첫 번째 1위가 되어 보세요!</p>'}
       <p class="best">한 사람당 최고 기록 하나 · 막아낸 웨이브, 처치 수 순서로 ${RANK_MAX}위까지</p>${pub&&net.sent?'<button id="leave">랭킹에서 내 기록 지우기</button>':''}`;
   }catch(e){if(box.isConnected)box.innerHTML=`<p>${OFFLINE}</p><button id="tabAll">다시 불러오기</button>`}
 }
@@ -1472,19 +1567,44 @@ async function rankLine(){
     if(box.isConnected)box.innerHTML=i<0?`<p>내 최고 기록은 아직 전체 ${RANK_MAX}위 밖이에요</p>`:`<p>내 최고 기록은 <b>전체 랭킹 ${i+1}위</b>${i?'':' · 지금 1위예요!'}</p>`}
   catch(e){if(box.isConnected)box.innerHTML=`<p>${OFFLINE}</p>`}
 }
+/* ---------- hide / report a nickname ----------
+   hiding is only on this device; a report also stores {name, time} under report/<their id>/<my id> for the developer to check */
+const HIDE_KEY='zodiac_hide';let hidden=readLS(HIDE_KEY,{}),flagUid=null;
+const rankRow=(x,i,mine)=>hidden[x.uid]&&!mine
+  ?`<li class="hid"><span class="rk">${i+1}</span><div><p class="rn"><i>숨긴 닉네임</i><button class="mini" id="un_${x.uid}" style="margin-left:auto">보이기</button></p><p class="rm">${x.stage}장 · ${x.waves}웨이브 방어</p></div></li>`
+  :recRow(x,i,mine,mine||!me?'':`<button class="mini" id="fl_${x.uid}" aria-label="${esc(x.name)} 닉네임 숨기기·신고">⋯</button>`);
+function askFlag(uid){
+  const x=rankCache&&rankCache.rows.find(r=>r.uid===uid);if(!x)return showRecords('all');flagUid=uid;
+  card(`<h2>닉네임 숨기기·신고</h2><p class="story">${who(x)}</p>
+    <p id="flagMsg">숨기면 이 기기에서만 닉네임이 가려져요.<br>신고하면 개발자가 확인하고, 부적절한 닉네임은 랭킹에서 지워요.</p>
+    <div class="row"><button id="hideOnly">숨기기만</button><button class="primary" id="hideRep">숨기고 신고하기</button></div>`);
+}
+const reportName=x=>queue(async()=>{const id=await login();
+  await call(`${NET.db}/report/${x.uid}/${net.uid}.json?auth=${id}`,{method:'PUT',body:JSON.stringify({name:x.name,at:{'.sv':'timestamp'}})})});
+async function doFlag(report,b){
+  const x=rankCache&&rankCache.rows.find(r=>r.uid===flagUid);if(!x)return showRecords('all');
+  hidden={...hidden,[x.uid]:{name:x.name,rep:false}};writeLS(HIDE_KEY,hidden);
+  if(report){b.disabled=true;$('flagMsg').textContent='신고를 보내는 중이에요…';
+    try{await reportName(x);hidden={...hidden,[x.uid]:{name:x.name,rep:true}};writeLS(HIDE_KEY,hidden);toast('신고했어요. 알려 줘서 고마워요!')}
+    catch(e){toast('신고를 보내지 못했어요. 닉네임은 숨겼어요')}}
+  else toast('닉네임을 숨겼어요');
+  if($('flagMsg'))showRecords('all');
+}
+function unhide(uid){const h={...hidden};delete h[uid];hidden=h;writeLS(HIDE_KEY,hidden);showRecords('all')}
 /* title screen: the score to beat */
 async function champLine(){
   const el=$('champ');if(!netOn||!el)return;
-  try{const x=(await loadRank())[0];if(x&&el.isConnected)el.innerHTML=`전체 1위 · ${who(x)} · ${x.stage}장 ${x.waves}웨이브`}catch(e){}
+  try{const x=(await loadRank())[0];if(x&&el.isConnected)el.innerHTML=`전체 1위 · ${hidden[x.uid]?'숨긴 닉네임':who(x)} · ${x.stage}장 ${x.waves}웨이브`}catch(e){}
 }
 /* deletes this player completely: ranking row and anonymous account on the server first, then everything on this device */
 const wipeAll=()=>queue(async()=>{
   if(netOn&&net.refresh){
     const id=await login();
     if(net.uid)await call(`${NET.db}/rank/${net.uid}.json?auth=${id}`,{method:'DELETE'});
+    if(net.uid)for(const u of Object.keys(hidden))if(hidden[u].rep)await call(`${NET.db}/report/${u}/${net.uid}.json?auth=${id}`,{method:'DELETE'}).catch(()=>{});
     await call(NET.signUp.replace('accounts:signUp','accounts:delete')+'?key='+NET.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:id})});
   }
-  for(const k of[ME_KEY,REC_KEY,NET_KEY,SAVE_KEY,TUT_KEY,'zodiac_adv'])try{localStorage.removeItem(k)}catch(e){}
+  hidden={};for(const k of[ME_KEY,REC_KEY,NET_KEY,SAVE_KEY,TUT_KEY,HIDE_KEY,'zodiac_adv'])try{localStorage.removeItem(k)}catch(e){}
 });
 function askWipe(){
   card(`<h2>내 데이터 삭제</h2><p class="story" id="wipeMsg">닉네임, 플레이어 번호, 저장된 모험, 이 기기의 기록, <b>전체 랭킹의 내 기록</b>이 모두 지워져요.<br><b>되돌릴 수 없어요.</b></p>
@@ -1546,7 +1666,13 @@ $('cardIn').addEventListener('click',e=>{
   if(id==='join'){me={...me,pub:true};writeLS(ME_KEY,me);showRecords('all')}
   if(id==='leave')askLeave();
   if(id==='leaveYes')doLeave(e.target);
+  if(id.startsWith('fl_'))askFlag(id.slice(3));
+  if(id.startsWith('un_'))unhide(id.slice(3));
+  if(id==='hideOnly')doFlag(false,e.target);
+  if(id==='hideRep')doFlag(true,e.target);
   if(id==='wipe')askWipe();
+  if(id==='news')showNews();
+  if(id==='newsOk')intro();
   if(id==='wipeYes')doWipe(e.target);
   if(id==='back2'&&cardBack)return cardBack();
   if(id==='home'){if(g.over)newGame();intro()}
@@ -1562,6 +1688,7 @@ $('cardIn').addEventListener('click',e=>{
 });
 $('cardIn').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='nameForm')submitName()});
 $('summon').addEventListener('click',summon);
+$('amerge').addEventListener('click',autoMerge);
 $('speed').addEventListener('click',()=>{speed=speed===1?2:speed===2?3:1;$('speed').textContent=`${speed}배속`});
 $('pause').addEventListener('click',()=>{if(g.state==='story'||g.over)return;g.paused=!g.paused;hud()});
 $('restart').addEventListener('click',()=>{if(g.state==='story'||g.over){newGame();intro();return}
@@ -1588,6 +1715,8 @@ function openUps(){if(g.state==='story'||g.over||document.body.classList.contain
   const st=$('stage'),r=st.getBoundingClientRect(),h=$('top').offsetHeight,room=innerHeight-$('upSheet').offsetHeight;
   if(r.top<h||r.bottom>room)scrollTo({top:scrollY+r.top-h-Math.max(0,Math.min(8,room-h-r.height))})}
 function closeUps(){if(!document.body.classList.contains('upopen'))return;document.body.classList.remove('upopen');$('upOpen').focus()}
+function bgmBtn(){const b=$('bgm');b.classList.toggle('off',!BGM.on);b.setAttribute('aria-pressed',BGM.on);b.setAttribute('aria-label',BGM.on?'음악 끄기':'음악 켜기')}
+$('bgm').addEventListener('click',()=>{BGM.toggle();bgmBtn();toast(BGM.on?'음악 켜짐':'음악 꺼짐')});bgmBtn();
 function sndBtn(){const b=$('snd');b.textContent=SFX.on?'🔊':'🔇';b.setAttribute('aria-pressed',SFX.on);b.setAttribute('aria-label',SFX.on?'효과음 끄기':'효과음 켜기')}
 $('snd').addEventListener('click',()=>{SFX.toggle();sndBtn();toast(SFX.on?'효과음 켜짐':'효과음 꺼짐')});sndBtn();
 ['speed','pause','restart','upOpen','upClose'].forEach(id=>$(id).addEventListener('click',()=>SFX.play('tap')));
@@ -1607,7 +1736,7 @@ function loop(now){
 }
 const withBack=(fn,back)=>function(...a){const out=fn.apply(this,a);setBack(back);return out};
 tutOffer=withBack(tutOffer,()=>intro());prologue=withBack(prologue,()=>intro());pickStart=withBack(pickStart,()=>prologue());
-stageIntro=withBack(stageIntro,()=>intro());askName=withBack(askName,()=>intro());showRecords=withBack(showRecords,()=>intro());askLeave=withBack(askLeave,()=>showRecords('all'));
+stageIntro=withBack(stageIntro,()=>intro());askName=withBack(askName,()=>intro());showRecords=withBack(showRecords,()=>intro());showNews=withBack(showNews,()=>intro());askLeave=withBack(askLeave,()=>showRecords('all'));askFlag=withBack(askFlag,()=>showRecords('all'));
 newGame();resize();intro();syncRank();requestAnimationFrame(loop);
 })();
 </script>
