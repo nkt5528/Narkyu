@@ -100,6 +100,7 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 .side{display:flex;gap:8px;flex:0 1 auto}
 .amerge{flex:0 1 120px;background:linear-gradient(180deg,#2f4a6e,#1d2f4a);border-color:#8fb4e888;color:#dbe9ff;font:400 20px/1.1 var(--disp);min-height:58px}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px;margin:16px auto 0}
+#relM{grid-column:1/-1}
 .mgrid button{min-height:60px;padding:6px 8px;line-height:1.3}.mgrid small{display:block;font:700 12.5px var(--body);color:var(--gold)}
 .mgrid .off small{color:var(--mute)}.mgrid .mh{grid-column:1/-1;margin:6px 0 -4px;text-align:left;font-size:13px;color:var(--mute)}
 .achs .ah{grid-column:1/-1;opacity:1;background:none;border:0;padding:6px 2px 0;font-weight:700;color:var(--gold)}.achs li.todo{opacity:.85}
@@ -118,6 +119,23 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 .mini{min-height:28px;padding:0 9px;font-size:12.5px;font-weight:700;border-radius:8px;flex:0 0 auto}
 .recs li.hid{opacity:.65}.recs li.hid i{color:var(--mute);font-style:normal}
 .primary{background:var(--gold);color:#2a1a00;border:0;min-width:140px}
+.zpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.zp{display:grid;justify-items:center;gap:1px;padding:8px 4px;border-top:3px solid var(--c);font:400 20px/1.2 var(--disp)}
+.zp canvas{width:52px;height:52px}.zp small{font:400 12px/1.35 var(--body);color:var(--mute)}
+.zp.on{border-color:var(--gold);background:#3a2a14}
+.gbtn{background:linear-gradient(180deg,#7a2f52,#4d1c35);border-color:#ff9ab8aa;color:#ffe1ea;font:400 21px/1.2 var(--disp);min-width:240px;min-height:52px;padding:6px 18px}
+.zsw{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:400px;margin:0 auto 12px}.zsw.one{grid-template-columns:1fr;max-width:280px}
+.zsw button{display:grid;grid-template-columns:44px 1fr;align-items:center;column-gap:8px;min-height:60px;padding:6px 10px;text-align:left;font:400 20px/1.2 var(--disp);border:2px solid var(--c)}
+.zsw canvas{grid-row:span 2;width:44px;height:44px}.zsw small{font:700 12.5px/1.3 var(--body);color:var(--gold);white-space:nowrap}
+@media(max-width:374px){.zsw button{grid-template-columns:34px 1fr;column-gap:6px;padding:6px}.zsw canvas{width:34px;height:34px}.zsw small{font-size:12px}}
+.bd{border:1px solid var(--line);border-radius:14px;margin:0 auto 12px;padding:6px 12px 10px;max-width:400px;text-align:left}.bd legend{font:400 19px var(--disp);color:var(--gold);padding:0 6px}.bd div{display:flex;gap:8px}
+.bd input,.bd select{min-width:0;min-height:52px;border-radius:12px;border:2px solid var(--line);background:#150f1e;color:var(--ink);font:400 21px var(--disp)}.bd input{flex:1;width:100%;padding:0 12px}.bd select{font-size:18px;padding:0 6px}
+.card .bd p{margin:6px 2px 0;font-size:13px;line-height:1.4;min-height:18px;color:var(--ink)}.card .bd p.err{color:#ff9a8f}
+.sjs{max-width:400px;margin:6px auto 12px;text-align:left}.sr{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:10px 0;border-top:1px solid var(--line)}.sr b{font:400 20px/1.2 var(--disp)}.sr b small{font:400 12.5px var(--body);color:var(--mute);margin-left:8px}.sr em{font:400 20px/1.2 var(--disp);color:var(--gold)}
+.sr .bar{grid-column:1/-1;height:8px;border-radius:4px;background:#0006;overflow:hidden}.sr .bar i{display:block;height:100%;border-radius:4px}.card .sr p{grid-column:1/-1;margin:2px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:400px;margin:0 auto 12px}.sj{border:1px solid var(--line);border-radius:12px;padding:10px 6px}.sj>b{font:400 17px/1.25 var(--disp);color:var(--gold)}.pil{display:flex;justify-content:center;gap:8px;margin:8px 0}.pil span{display:grid;justify-items:center}.pil i{font:700 24px/1.2 serif}.pil small{font-size:11.5px;color:var(--mute);white-space:nowrap}.card .sj p{margin:0;font-size:13px;line-height:1.45}
+.gbtn small{display:block;font:700 12.5px var(--body);color:#f3b3c8}
+.ghimg{width:100%;max-width:400px;height:auto;display:block;margin:0 auto 14px;border-radius:16px;border:1px solid var(--line)}
 /* upgrades live in a bottom sheet opened from the 띠 강화 button; the battle pauses while it is open */
 .upbtn{position:relative;flex:1 1 100%;background:linear-gradient(180deg,#3a2a14,#2a1d0e);border-color:#f2c14e88;color:var(--gold);font:400 20px var(--disp)}
 .upn{position:absolute;top:-7px;right:-4px;min-width:22px;height:22px;border-radius:99px;background:#e0453a;color:#fff;font:700 12.5px/22px var(--body);padding:0 6px;box-shadow:0 0 0 2px var(--bg)}
@@ -169,6 +187,18 @@ body:not(.upopen) .up{display:none}
 .psyn span,.syn span{font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--c,var(--line));color:var(--mute);background:#0004}
 .psyn b,.syn b{color:var(--c,var(--ink))}
 .syn{display:flex;flex-wrap:wrap;gap:5px;margin:8px auto 0;max-width:min(100%,max(340px,calc(72vh * 16 / 19)));justify-content:center}
+.syn{align-items:center}.syn button{min-height:40px;padding:4px 16px;font-size:14px;border-color:var(--gold);color:var(--gold)}.syn u{color:var(--ink);font-weight:700;text-decoration:none}
+.rtab{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:360px;margin:10px auto}.rtab button{min-height:44px;padding:4px 6px;font-size:15px}.rtab .on{border-color:var(--gold);color:var(--gold);background:#3a2a14}
+.wheel{position:relative;width:100%;max-width:380px;aspect-ratio:1;margin:0 auto}.wheel svg{position:absolute;inset:0;width:100%;height:100%}
+#whTop{z-index:1;pointer-events:none}
+.wh{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;width:50px;min-height:54px;padding:2px 0;border-radius:14px;border:2px solid var(--line);background:#1b1426;font:400 13px/1.1 var(--disp);transition:opacity .15s}
+.wh:active{transform:translate(-50%,-50%) scale(.96)}.wh *{pointer-events:none}.wh canvas{width:36px;height:36px}.wh.own{border-color:var(--gold)}.wh.dim{opacity:.28}.wh.me,.wh.hap,.wh.chung,.wh.sam{z-index:2}.wh.sam{background:#2c2838}
+.wh em{position:absolute;top:-11px;left:50%;transform:translateX(-50%);padding:2px 6px;border-radius:9px;background:#fff6dc;color:#1b1020;font:700 11.5px/1.2 var(--body);white-space:nowrap}.wh.hap em{background:#ff6f9a}.wh.chung em{background:#ff5a4a;color:#fff}
+.wh.me{background:#4a3818;box-shadow:0 0 0 2px #fff6dc}.wh.hap{background:#5a2340;box-shadow:0 0 0 2px #ff6f9a}.wh.chung{background:#4a1a18;box-shadow:0 0 0 2px #ff5a4a}
+@media(max-width:374px){.wh{width:44px;min-height:46px;font-size:12px;padding:1px 0}.wh canvas{width:29px;height:29px}}
+.rmsg{display:grid;gap:4px;min-height:78px;align-content:center;margin:8px 0;font:400 17px/1.35 var(--disp)}.rmsg h3{margin:0 0 2px;font:400 21px/1.2 var(--disp);color:var(--gold)}.rr{display:flex;align-items:center;gap:10px;width:100%;max-width:360px;margin:0 auto;padding:6px 8px;text-align:left;border:2px solid var(--c);border-radius:12px;background:color-mix(in srgb,var(--c) 14%,transparent)}.ra{display:flex;flex:none;width:68px;justify-content:center}.ra canvas{width:34px;height:34px;display:block}
+.card .rr p{margin:0;font:400 13.5px/1.4 var(--body);color:var(--ink)}.rr b{display:block;font:400 18px/1.25 var(--disp);color:var(--c)}
+.rmsg small{font:400 13px var(--body);color:var(--mute)}
 .syn span.off{opacity:.42;border-style:dashed}
 .syn span.on{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink)}
 .help{color:var(--mute);font-size:13.5px;margin:12px 2px 0}
@@ -257,7 +287,7 @@ body.storymode .wrap{padding-top:max(14px,env(safe-area-inset-top,0px))}
     <button class="upbtn" id="upOpen" aria-haspopup="dialog">⬆ 띠 강화 <span class="upn" id="upN"></span></button>
   </div>
 
-  <div class="finger" id="finger" aria-hidden="true" hidden>👆</div><div class="coach" id="coach" role="dialog" aria-live="polite" hidden><small id="coachN"></small><p id="coachTx"></p><div class="row"><button id="coachSkip">튜토리얼 건너뛰기</button><button id="coachNext" hidden></button></div></div>
+  <div class="finger" id="finger" aria-hidden="true" hidden>👆</div><div class="coach" id="coach" role="dialog" aria-live="polite" hidden><small id="coachN"></small><p id="coachTx"></p><div class="row"><button id="coachSkip">건너뛰기</button><button id="coachNext" hidden></button></div></div>
   <section class="up" id="upSheet" role="dialog" aria-label="띠 강화">
     <div class="uphead">
       <h3>열두간지 · 강화</h3>
@@ -272,9 +302,9 @@ body.storymode .wrap{padding-top:max(14px,env(safe-area-inset-top,0px))}
 
 <script>
 /* app version: tools/release.ps1 keeps this in step with the Play versionName */
-const APP_VER='1.5';
+const APP_VER='1.6';
 /* what changed in this version, shown once to returning players and from the title's 새 소식 link */
-const NEWS=['<b>오늘의 도전</b>: 매일 바뀌는 띠 넷과 규칙으로 모두가 같은 판을 겨루고, <b>오늘의 랭킹</b>에서 순위를 봐요','<b>도전 과제</b> 19개와 배지, 만난 띠를 모아 보는 <b>띠 도감</b>이 생겼어요','띠와 신단이 <b>입체 그림</b>으로 바뀌고, 띠마다 <b>공격 동작</b>이 생겼어요','합성하거나 보스를 잡을 때 <b>화면 효과</b>가 더 시원해졌어요','새 모험과 소리 설정은 게임 화면의 <b>☰ 메뉴</b>로 모았어요. 휴대폰이 느려지면 메뉴에서 그림을 ‘단순’으로 바꿔 보세요'];
+const NEWS=['난이도를 다시 맞췄어요. 2~3장은 더 팽팽하고 5장과 무한수련은 덜 막혀요. 장 보상으로 <b>새 띠</b>를 고르면 엽전 절반도 함께 받아요','<b>내 띠</b>를 고르면 그 동물이 맨 먼저 달려와요','<b>사주 궁합 보기</b>: 생년월일로 친구와 나의 궁합을 보고 카드로 공유해요','시작이 훨씬 빨라졌어요. 긴 설명 없이 <b>바로 모험</b>을 떠나고, 닉네임은 랭킹에 오를 때만 물어봐요'];
 (()=>{
 const $=id=>document.getElementById(id);
 const cv=$('c'),MAIN=cv.getContext('2d',{alpha:false});let ctx=MAIN; // ctx points at an offscreen canvas only while a sprite or the background is being baked
@@ -409,7 +439,7 @@ const STAGES=[
   {n:'개구리 연못',boss:'toad',T:[24,32],
    floor:[22,40,42],path:['#0b0f10','#4d4332','#5e523d'],decor:['lily','reed','lily','rock'],
    text:'연못의 주인 <b>두꺼비 대왕</b>이 신패를 깔고 앉아 있어요.',tip:'처음엔 소환하고 합성만 잘해도 충분해요',
-   win:'두꺼비 대왕이 연못으로 도망치며 신패를 떨어뜨렸어요!'},
+   win:'두꺼비 대왕이 신패를 떨어뜨리고 도망치며 외쳤어요. “흑묘 대왕님은 천 년 전 달리기 경주에서 쥐에게 속은 그 고양이라고!”'},
   {n:'대나무 숲',boss:'raccoonK',T:[21,30],
    floor:[20,34,26],path:['#0b0f0b','#5a4a32','#6c5a3e'],decor:['bamboo','bamboo','lantern','rock'],
    text:'<b>너구리 둔갑왕</b>이 대나무 숲에 신패를 숨겼어요.',tip:'너구리는 느려지지도, 독에 걸리지도 않아요',
@@ -427,7 +457,6 @@ const STAGES=[
    text:'드디어 <b>흑묘 대왕</b>의 성이에요! 마지막 신패를 되찾아요.',tip:'흑묘 대왕이 신단에 닿으면 결계가 한 번에 크게 깎여요',
    win:''}];
 const ENDLESS={n:'무한수련',boss:null,T:[19,30],floor:[30,22,40],path:['#0d0a12','#4e4458','#605470'],decor:['pillar','lantern','pine','rock']};
-const PROLOGUE='천 년 전 달리기 경주에서 쥐에게 속은 고양이가 <b>흑묘 대왕</b>이 되어 돌아왔어요.<br>열두 띠의 <b>신패</b>를 훔쳐 가 버렸죠.<br><br>띠 넷을 깨워 신패를 되찾으러 가요!';
 /* ---------- 오늘의 도전: one run a day (Korean time) with the same team, rule and road for everyone ---------- */
 const DAILY_W=12,DAILY_MID=400,DAILY_HP=4,DAY_MS=864e5,KST=9*36e5,BKEYS=['toad','raccoonK','tortoise','fox','catK'];
 const dayNo=(t=Date.now())=>Math.floor((t+KST)/DAY_MS);
@@ -618,6 +647,7 @@ const P_UP=1.25,C_DN=.8;
 const mateIn=(L,a,b)=>L.find(p=>(p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));
 const partner=(L,t)=>{const p=L.find(p=>p[0]===t||p[1]===t);return p[0]===t?p[1]:p[0]};
 const trioOf=t=>TRIO.findIndex(T=>T.m.includes(t));
+const pairKey=(a,b)=>a<b?a+'-'+b:b+'-'+a;
 const names=l=>l.map(t=>TYPES[t].n).join('·');
 let synG=null,synKey='';
 function synergy(){
@@ -653,8 +683,10 @@ function pickKind(){
   return r<.3?'cat':r<.45?'raccoon':r<.6?'turtle':'frog';
 }
 function bossKey(){if(g.daily)return dBoss(g.daily,g.wave>WPS);const s=stg();if(s.boss)return s.boss;return ['toad','raccoonK','tortoise','fox','catK'][Math.floor(g.wave/WPS)%5]}
+/* enemy toughness per chapter (index 5 = 무한수련), tuned with play bots on 2026-12-21: chapters 1-3 were far too easy, chapter 5 a wall. 오늘의 도전 keeps its own DAILY_HP */
+const CH_HP=[1.15,2.4,2.8,1.6,.7,.7];
 function buildWave(n){
-  const R=g.daily?g.daily.rule:{},base=40*Math.pow(1.19,n-1)*(!g.daily&&g.stage===0&&g.sw<=3?.85:1)*(R.hp||1)*(g.daily?DAILY_HP:1),sp=(1+0.012*n)*Math.min(1.2,Math.max(.8,route.L/1500))*(R.spd||1),rew=Math.round((3+Math.floor(n/2))*(R.rw||1)),q=[];
+  const R=g.daily?g.daily.rule:{},base=40*Math.pow(1.19,n-1)*(!g.daily&&g.stage===0&&g.sw<=3?.85:1)*(R.hp||1)*(g.daily?DAILY_HP:CH_HP[Math.min(g.stage,5)]),sp=(1+0.012*n)*Math.min(1.2,Math.max(.8,route.L/1500))*(R.spd||1),rew=Math.round((3+Math.floor(n/2))*(R.rw||1)),q=[];
   const mk=k=>{const KD=KIND[k];const hp=base*KD.hp;
     return{kind:k,d:0,hp,max:hp,spd:KD.spd*sp,r:KD.r,leak:KD.leak,gap:KD.gap,reward:rew*KD.rw,slow:0,slowT:0,psn:0,psnT:0,flash:0,dead:false,wob:Math.random()*6}};
   if(g.sw===WPS){
@@ -697,7 +729,8 @@ function summon(){
   const empty=g.board.map((u,i)=>u?-1:i).filter(i=>i>=0);
   if(!empty.length){SFX.play('no');return toast('제단이 가득 찼어요. 합성하거나 판매하세요')}
   const i=empty[Math.floor(Math.random()*empty.length)];let t=g.unlocked[Math.floor(Math.random()*g.unlocked.length)],gr=Math.random()<(g.daily&&g.daily.rule.luck||.06)?2:1;
-  if(tut){gr=1;const first=g.board.find(Boolean);if(first&&TUT[tut.i].k==='summon2')t=first.t}
+  if(!g.summons&&!g.daily&&!g.practice&&g.unlocked.includes(myT()))t=myT(); // your own animal always comes first; looks only, never stronger
+  if(tut){gr=1;const first=g.board.find(Boolean);if(first&&['summon2','merge'].includes(TL()[tut.i].k))t=first.t}
   SFX.play('summon',t,gr);
   g.board[i]={t,g:gr,cd:rnd(.1,.5),pulse:0,pop:1,ph:Math.random()*6};g.gold-=c;g.summons++;dexG(g.board[i]);if(gr>1)checkAch();
   const p=cellXY(i);addFx({k:'ring',x:p.x,y:p.y,c:TYPES[t].c,life:.45,r0:10,r1:46});
@@ -805,7 +838,7 @@ function waveCleared(){
   if(g.sw>=WPS){
     if(g.stage<STAGES.length)return stageClear();
     g.sw=0;route=genRoute(ENDLESS.T[0],ENDLESS.T[1]);toast(`${Math.floor(g.wave/WPS)}장 방어 완료! 새 길이 열렸어요`);
-  }else{toast(`웨이브 ${g.sw} 방어 성공! +${b}냥`);SFX.play('ok')}
+  }else{toast(g.first&&g.wave===1?'막았어요! 계속 소환하고 합쳐 보세요':g.first&&g.wave===2?'엽전이 남으면 «띠 강화»로 더 강해져요':`웨이브 ${g.sw} 방어 성공! +${b}냥`);SFX.play('ok')}
   tutEvent('wave');
   g.state='wait';g.timer=7;saveGame('play');
 }
@@ -826,7 +859,7 @@ function clearCard(){
     <p>결계 회복 +${heal} · 기본 보상 +${bonus}냥 · 제단의 동물과 강화는 그대로 이어져요</p>
     <p style="margin-bottom:6px"><b>보상을 하나 고르세요</b></p>
     <div class="rws"><button class="rw" data-rw="gold" aria-pressed="false"><b>엽전 ${won(stageGold())}냥</b><small>소환과 강화에 바로 쓸 수 있어요</small></button>
-    <button class="rw" data-rw="pick" aria-pressed="false"><b>새 띠 1종</b><small>잠든 띠 하나가 동료로 합류해요</small></button></div>
+    <button class="rw" data-rw="pick" aria-pressed="false"><b>새 띠 1종<br>+ 엽전 ${won(pickGold())}냥</b><small>잠든 띠 하나가 동료로 합류해요</small></button></div>
     <div id="rwPick" hidden><p style="margin-bottom:6px"><b>깨울 띠 하나를 고르세요</b> · 분홍 테두리는 지금 동료와 궁합이 맞는 띠예요</p><div id="pickBox"></div><div class="psyn" id="pickSyn"></div></div>
     <div class="stick"><button class="primary" id="nextSt" disabled>보상을 골라 주세요</button></div>`);
   openPick(1,'reward');
@@ -842,26 +875,31 @@ const TUT=[
   {k:'fight',at:'hLives',ptr:'coachNext',tx:'적이 길을 따라 <b>신단</b>으로 와요. 동물들이 알아서 공격해요. <b>결계</b>가 0이 되면 져요!',next:'전투 시작!'},
   {k:'wave',at:'stage',pos:'low',tx:'<b>이번엔 누를 곳이 없어요!</b> 동물들이 알아서 싸워요. 적이 모두 사라질 때까지 지켜보세요 👀'},
   {k:'up',at:'upOpen',ptr:'coachNext',tx:'잘했어요! 엽전으로 <b>띠 강화</b>를 하면 그 띠가 모두 강해져요. 동물을 <b>위쪽 판매 칸</b>에 끌어다 놓으면 엽전으로 바꿀 수도 있어요',next:'알겠어요'}];
-function tutOffer(){
-  card(`<div class="ch">${esc(me.name)}님, 환영해요!</div><h2>처음이세요?</h2>
-    <p class="story">1분 튜토리얼로 <b>소환 · 합성 · 방어</b>를 배워 보세요.<br>연습 판이라 저장된 모험은 그대로예요.</p>
-    <div class="row"><button class="primary big" id="tutYes">튜토리얼 하기</button></div><p style="margin-top:12px"><button id="tutNo">건너뛰고 바로 모험</button></p>`);
+const TUT1=[
+  {k:'summon',at:'summon',ptr:'summon',tx:'<b>띠 소환</b>을 눌러요. 내 띠가 제일 먼저 와요!'},
+  {k:'summon2',at:'summon',ptr:'summon',tx:'<b>한 번 더!</b>'},
+  {k:'merge',at:'stage',pos:'low',tx:'같은 동물을 <b>끌어서 겹치면</b> 강해져요'}];
+const TL=()=>tut.real?TUT1:TUT;
+/* the very first game starts right in chapter 1 with the player's own animal, its 삼합 and its 단짝 (or the friend from a shared link) */
+function firstRun(friend=-1){
+  newGame();g.first=true;g.unlocked=myTeam(myT(),friend);dex(g.unlocked);renderUps();closeCard();takeSnap();g.leaked=false;
+  g.state='wait';g.timer=99;tut={i:0,hold:true,real:true};hud(true);banner(`${TYPES[myT()].n} 수호대!`);coach();
 }
 function startTutorial(){
   newGame();g.practice=true;g.unlocked=[0,1,4,8];dex(g.unlocked);renderUps();closeCard();
   g.state='wait';g.timer=99;tut={i:0,hold:true};hud(true);banner('튜토리얼');coach();
 }
-function coachTarget(){const S=TUT[tut.i];return S.at==='hLives'?$('hLives').parentElement:$(S.at)}
+function coachTarget(){const S=TL()[tut.i];return S.at==='hLives'?$('hLives').parentElement:$(S.at)}
 function coach(){
   document.querySelectorAll('.coachT').forEach(e=>e.classList.remove('coachT'));
   const box=$('coach');if(!tut){box.hidden=true;$('finger').hidden=true;return}
-  const S=TUT[tut.i];$('coachN').textContent=`튜토리얼 ${tut.i+1}/${TUT.length}`;$('coachTx').innerHTML=S.tx;
+  const S=TL()[tut.i];$('coachN').textContent=`${tut.i+1}/${TL().length}`;$('coachTx').innerHTML=S.tx;
   const nx=$('coachNext');nx.hidden=!S.next;nx.textContent=S.next||'';box.hidden=false;
   if(S.at!=='stage')coachTarget().classList.add('coachT');
   placeCoach();
 }
 function placeCoach(){
-  if(!tut)return;const box=$('coach'),S=TUT[tut.i],r=coachTarget().getBoundingClientRect(),h=box.offsetHeight;
+  if(!tut)return;const box=$('coach'),S=TL()[tut.i],r=coachTarget().getBoundingClientRect(),h=box.offsetHeight;
   let top=S.pos==='low'?r.bottom+8:r.top>innerHeight/2?r.top-h-12:r.bottom+12;
   box.style.top=Math.max(8,Math.min(innerHeight-h-8,top))+'px';
   /* the finger points at what to press; it sits under the target, or above it when there is no room below */
@@ -873,46 +911,48 @@ function placeCoach(){
 }
 /* game events move the tutorial forward */
 function tutEvent(k){
-  if(!tut)return;const S=TUT[tut.i];
+  if(!tut)return;const S=TL()[tut.i];
   if(k==='summon'&&(S.k==='summon'||S.k==='summon2'))return tutStep();
   if(k==='merge'&&S.k==='merge')return tutStep();
   if(k==='wave'&&S.k==='wave')return tutStep();
 }
 function tutStep(){
-  tut.i++;if(TUT[tut.i]&&TUT[tut.i].k==='wave'&&!g.board.some(Boolean))tut.i--; // should not happen, but never fight with an empty altar
-  if(tut.i>=TUT.length)return tutDone(true);
+  tut.i++;if(TL()[tut.i]&&TL()[tut.i].k==='wave'&&!g.board.some(Boolean))tut.i--; // should not happen, but never fight with an empty altar
+  if(tut.i>=TL().length)return tutDone(true);
   SFX.play('ok');coach();
 }
 function tutNext(){
-  const S=TUT[tut.i];
+  const S=TL()[tut.i];
   if(S.k==='fight'){tut.hold=false;g.timer=3;return tutStep()}
   tutStep();
 }
 function tutDone(finished){
+  if(tut.real){tut=null;coach();writeLS(TUT_KEY,finished?'done':'skip');g.timer=finished?4:8;banner('적이 와요!',true);setTimeout(()=>{if(g.wave<=1)toast('동물들이 알아서 싸워요. 아래 신단을 지켜 주세요!')},3300);hud(true);return saveGame('play')}
   tut=null;coach();writeLS(TUT_KEY,finished?'done':'skip');g.paused=true;
   card(`<div class="ch">${finished?'튜토리얼 완료':'튜토리얼 건너뛰기'}</div><h2>${finished?'참 잘했어요!':'언제든 다시 볼 수 있어요'}</h2>
     <p class="story">${finished?'이제 진짜 모험을 떠나 볼까요?':'처음 화면의 <b>튜토리얼</b> 버튼으로 다시 할 수 있어요.'}</p>
     <div class="row"><button class="primary big" id="tutGo">모험 떠나기</button></div><p style="margin-top:12px"><button id="tutStay">연습 판 계속하기</button></p>`);
 }
-/* chapter reward: gold (1000 x chapter number) or one new animal, never both */
+/* chapter reward: gold (1000 x chapter number), or one new animal plus half that gold */
 const lastStage=()=>g.stage===STAGES.length-1,nextName=()=>lastStage()?'무한수련으로':'다음 장으로';
-const stageGold=()=>1000*(g.stage+1),won=n=>n.toLocaleString('ko-KR');
+const stageGold=()=>1000*(g.stage+1),pickGold=()=>stageGold()/2,won=n=>n.toLocaleString('ko-KR');
 function chooseReward(k){
   picking.rw=k;document.querySelectorAll('.rw').forEach(b=>{const on=b.dataset.rw===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $('rwPick').hidden=k!=='pick';if(k==='gold')SFX.play('coin');rewardBtn();
 }
 const rewardReady=()=>picking.rw==='gold'||(picking.rw==='pick'&&picking.sel.length===1);
 function rewardBtn(){const b=$('nextSt');b.disabled=!rewardReady();
-  b.textContent=picking.rw==='gold'?`${won(stageGold())}냥 받고 ${nextName()}`:picking.rw!=='pick'?'보상을 골라 주세요':picking.sel.length?`${TYPES[picking.sel[0]].n} 깨우고 ${nextName()}`:'띠를 골라 주세요'}
+  b.textContent=picking.rw==='gold'?`${won(stageGold())}냥 받고 ${nextName()}`:picking.rw!=='pick'?'보상을 골라 주세요':picking.sel.length?`${TYPES[picking.sel[0]].n} 깨우고 ${won(pickGold())}냥 받기`:'띠를 골라 주세요'}
 /* animal picker: 4 at the start, 1 after each boss — each card shows its 궁합 */
 const START_PICK=4;
 let picking=null;
-function gunghap(t){const k=trioOf(t),o=TRIO[k].m.filter(x=>x!==t);
+function gunghap(t,short){const k=trioOf(t),o=TRIO[k].m.filter(x=>x!==t);
+  if(short)return`<small class="gh"><i class="h">♥</i> ${TYPES[partner(PAIR,t)].n} · <i style="color:${TRIO[k].c}">${TRIO[k].h}</i> ${names(o)}</small>`;
   return`<small class="gh"><i class="h">♥ 육합</i> ${TYPES[partner(PAIR,t)].n} · <i style="color:${TRIO[k].c}">${TRIO[k].h} 삼합</i> ${names(o)} · <i class="x">⚡ 상충</i> ${TYPES[partner(CLASH,t)].n}</small>`}
 function openPick(max,mode){
   picking={max,mode,sel:[]};const box=$('pickBox');box.className='pick';box.innerHTML='';
   TYPES.forEach((T,t)=>{if(g.unlocked.includes(t))return;const b=document.createElement('button');b.className='pk';b.dataset.t=t;b.style.setProperty('--c',T.c);
-    b.innerHTML=`<span class="pn"></span><b>${T.n}<em class="mt"></em></b><small>${T.d}</small><small class="p7">최종: ${ANIM[T.k].names[6]}</small>${gunghap(t)}`;b.querySelector('.pn').appendChild(animalCanvas(t,40));box.appendChild(b)});
+    b.innerHTML=`<span class="pn"></span><b>${T.n}<em class="mt"></em></b><small>${T.d}</small>${gunghap(t,true)}`;b.querySelector('.pn').appendChild(animalCanvas(t,40));box.appendChild(b)});
   pickHints();
 }
 /* live hints: which cards complete a 삼합 or 육합 with the team so far, and what the team already has */
@@ -935,17 +975,17 @@ function togglePick(t){
   btn.textContent=ok?'이 넷으로 모험 떠나기':`${p.sel.length}/${START_PICK} 골랐어요`;
 }
 function startEndless(){g.stage=STAGES.length;g.sw=0;g.clr=null;enterStage();closeCard();g.state='wait';g.timer=8;banner('무한수련');hud(true);saveGame('play')}
-function commitPick(){if(picking.rw==='gold'){g.gold+=stageGold();picking.sel=[]}picking.sel.forEach(t=>{if(!g.unlocked.includes(t))g.unlocked.push(t)});g.unlocked.sort((a,b)=>a-b);picking=null;dex(g.unlocked);renderUps()}
+function commitPick(){if(picking.rw==='gold'){g.gold+=stageGold();picking.sel=[]}else if(picking.rw==='pick'&&picking.sel.length)g.gold+=pickGold();picking.sel.forEach(t=>{if(!g.unlocked.includes(t))g.unlocked.push(t)});g.unlocked.sort((a,b)=>a-b);picking=null;dex(g.unlocked);renderUps()}
 function pickStart(){
-  card(`<div class="ch">출정 준비</div><h2>함께 떠날 띠 넷</h2>
-    <ol class="how"><li><b>소환</b><span>엽전으로 동물을 불러요</span></li><li><b>합성</b><span>같은 동물을 겹치면 성장</span></li><li><b>방어</b><span>동물이 알아서 싸워요</span></li></ol>
-    <div id="evoBox" style="margin:0 0 12px;text-align:center"></div>
-    <button class="primary" id="pickRec">고민되면 추천 넷으로!</button>
-    <p style="margin:12px 0 6px"><b>또는 직접 넷을 골라요</b> · 분홍 테두리는 궁합이 좋은 띠</p>
+  const m=myT(),T=myTeam(m);
+  card(`<div class="ch">출정 준비</div><h2>함께 떠날 띠 넷</h2><div id="recTeam"></div>
+    <button class="primary big" id="pickRec">내 띠 팀으로 출발!</button>
+    <p style="margin:18px 0 6px"><b>또는 직접 골라요</b> · 분홍 테두리는 좋은 궁합</p>
     <div id="pickBox"></div><div class="psyn" id="pickSyn"></div><div class="stick"><button class="primary" id="pickGo" disabled>0/${START_PICK} 골랐어요</button></div>`);
-  $('evoBox').appendChild(evoCanvas(2));
+  $('recTeam').appendChild(chips(T));
   openPick(START_PICK,'start');
 }
+function goPicked(){const old=loadSave();if(old&&old.g.stage>=STAGES.length)addRecord(old.g,false,'quit');commitPick();stageIntro();saveGame('intro')}
 function stageIntro(){
   const s=STAGES[g.stage];
   card(`<div class="ch">${g.stage+1}장 / ${STAGES.length}장</div><h2>${s.n}</h2><div class="map">${STAGES.map((x,i)=>`<span class="${i<g.stage?'done':i===g.stage?'now':''}">${x.n}</span>`).join('')}</div>
@@ -1226,6 +1266,7 @@ function unitDraw(x,y,u,a,sc){
   ctx.translate(x+m.x,y-4+bob+m.y+18*z*(1-sy*m.sy));ctx.rotate(m.r);ctx.scale(z*sx*m.sx,z*sy*m.sy);drawAnimal(ctx,u,T.k,g.t+(u.ph||0));
   ctx.restore();ctx.save();ctx.globalAlpha=a;
   stamp(ctx,baked('star'+u.g,56,10,o=>{const n=u.g,sp=6.6,x0=-(n-1)*sp/2;o.fillStyle=col;o.strokeStyle='#000a';o.lineWidth=1;for(let i=0;i<n;i++){star(x0+i*sp,0,3.2);o.stroke()}}),x,y+33);
+  if(u.t===myT())stamp(ctx,baked('mine',22,22,o=>{o.fillStyle='#c8372f';o.strokeStyle='#f2c14e';o.lineWidth=1.8;rrect(o,-9,-9,18,18,5);o.fill();o.stroke();o.fillStyle='#fff6dc';o.font='400 13px "Do Hyeon",sans-serif';o.textAlign='center';o.textBaseline='middle';o.fillText('나',0,.5)}),x-27,y+16);
   ctx.restore();
 }
 function enemyArt(c,e,x,y,r){
@@ -1384,6 +1425,10 @@ function draw(){
     ctx.save();ctx.translate(mx,my);const s=good?1+.12*Math.sin(pt*5):1;ctx.scale(s,s);
     ctx.fillStyle=good?'#ff6f9a':'#3a1218';ctx.strokeStyle=good?'#ffd0de':'#ff5a4a';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.fill();ctx.stroke();
     ctx.fillStyle=good?'#fff':'#ffd24a';ctx.font='700 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(good?'♥':'⚡',0,1);ctx.restore()}
+  /* the picked animal's 육합 and 상충 partners anywhere on the board */
+  {const s0=dragging?drag.i:sel,su=s0>=0&&g.board[s0];if(su)for(let n=0;n<NC;n++){const v=g.board[n];if(!v||n===s0)continue;const good=mateIn(PAIR,su.t,v.t);if(!good&&!mateIn(CLASH,su.t,v.t))continue;const c=cellXY(n);
+    ctx.strokeStyle=good?'#ff6f9a':'#ff5a4a';ctx.lineWidth=2.5;ctx.setLineDash(good?[]:[5,4]);ctx.beginPath();ctx.arc(c.x,c.y,34,0,7);ctx.stroke();ctx.setLineDash([]);
+    if(!dragging){ctx.font='400 19px "Do Hyeon",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=5;ctx.strokeStyle='#120c1a';const t=good?'♥ 육합':'⚡ 상충';ctx.strokeText(t,c.x,c.y+32);ctx.fillStyle=good?'#ff9ab8':'#ff7a70';ctx.fillText(t,c.x,c.y+32)}}}
   /* while dragging, preview what the dragged animal would pair with */
   if(dragging){const j=cellAt(drag.x,drag.y);if(j>=0&&j!==drag.i){const c0=j%COLS;
     for(const n of[j-COLS,j+COLS,c0>0?j-1:-1,c0<COLS-1?j+1:-1]){if(n<0||n>=NC||n===drag.i)continue;const v=g.board[n];if(!v)continue;
@@ -1421,7 +1466,7 @@ function draw(){
     ctx.fillStyle='#ffd0cb';ctx.font='400 21px "Do Hyeon",sans-serif';ctx.fillText(`여기에 놓으면 판매 +${sellOf(du)}냥`,LW/2,SELL.y+SELL.h/2);
     unitDraw(drag.x,drag.y,du,.95,1.1);
   }
-  if(tut&&TUT[tut.i].k==='merge'&&!dragging){let a=-1,b=-1;
+  if(tut&&TL()[tut.i].k==='merge'&&!dragging){let a=-1,b=-1;
     for(let i=0;i<NC&&b<0;i++)for(let j=i+1;j<NC;j++){const u=g.board[i],v=g.board[j];if(u&&v&&u.t===v.t&&u.g===v.g&&u.g<MAXG){a=i;b=j;break}}
     if(b>=0){const p=cellXY(a),q=cellXY(b),k=(performance.now()/1600)%1,m=Math.min(1,k*1.4),e=m<.5?2*m*m:1-Math.pow(-2*m+2,2)/2,x=p.x+(q.x-p.x)*e,y=p.y+(q.y-p.y)*e;
       for(const c of[p,q]){ctx.strokeStyle='#f2c14e';ctx.lineWidth=3;ctx.setLineDash([6,5]);ctx.beginPath();ctx.arc(c.x,c.y,38,0,7);ctx.stroke();ctx.setLineDash([])}
@@ -1487,17 +1532,18 @@ function hud(force){
   set('pause',g.paused?'계속':'일시정지');set('menu',!!tut,'disabled');
   set('upGold',Math.floor(g.gold));set('upN',blocked?'':String(g.unlocked.filter(t=>g.lv[t]<10&&g.gold>=upCost(t)).length||''));
   const s=stg(),nb=g.sw+1===WPS&&(!end||!!g.daily);
-  set('sMain',g.over?'신단 함락':g.state==='story'?`${s.n}`:g.state==='wait'&&tut&&tut.hold?'튜토리얼 · 천천히 따라 해 보세요':g.state==='wait'?`${s.n} · 다음 웨이브까지 ${Math.ceil(g.timer)}초${nb?` · ${BOSS[bossKey()].n} 출현 예정!`:''}`:`${s.n} · 웨이브 ${g.sw} · 남은 적 ${g.queue.length+g.enemies.length}`);
+  set('sMain',g.over?'신단 함락':g.state==='story'?`${s.n}`:g.state==='wait'&&tut&&tut.hold?'천천히 따라 해 보세요':g.state==='wait'?`${s.n} · 다음 웨이브까지 ${Math.ceil(g.timer)}초${nb?` · ${BOSS[bossKey()].n} 출현 예정!`:''}`:`${s.n} · 웨이브 ${g.sw} · 남은 적 ${g.queue.length+g.enemies.length}`);
   let info=`합류한 띠 ${g.unlocked.length}/12 · 이번 길 ${route.len}칸, 꺾임 ${route.turns}번`;
   if(sel>=0&&g.board[sel]){const u=g.board[sel],T=TYPES[u.t],k=trioOf(u.t),tags=[];
-    if(g.hp[sel])tags.push(`♥ ${mateIn(PAIR,u.t,partner(PAIR,u.t))[2]} +25%`);if(g.cl[sel])tags.push(`⚡ ${mateIn(CLASH,u.t,partner(CLASH,u.t))[2]} -20%`);if(g.tri[k])tags.push(`${TRIO[k].h} ${TRIO[k].n}`);
-    info=`${T.n} ${GRADE[u.g]}(${u.g}성) · ${ANIM[T.k].names[u.g-1]} · 피해 ${Math.round(dmgOf(u,sel))} · 초당 ${(1/intOf(u,sel)).toFixed(1)}회${tags.length?' · '+tags.join(' · '):''} · ${T.d}`}
+    const f=TYPES[partner(PAIR,u.t)].n,x=TYPES[partner(CLASH,u.t)].n;tags.push(g.hp[sel]?`♥ ${f} 옆, 육합 중 +25%`:`♥ 육합 ${f}: 옆에 두면 +25%`,g.cl[sel]?`⚡ ${x} 옆, 상충 중 -20%`:`⚡ 상충 ${x}: 옆이면 -20%`);if(g.tri[k])tags.push(`${TRIO[k].h} ${TRIO[k].n}`);
+    info=`${T.n} ${GRADE[u.g]}(${u.g}성) · ${tags.join(' · ')} · ${ANIM[T.k].names[u.g-1]} · 피해 ${Math.round(dmgOf(u,sel))} · 초당 ${(1/intOf(u,sel)).toFixed(1)}회 · ${T.d}`}
   set('sInfo',info);
-  const np=g.links.filter(l=>l.k>0).length,nc=g.links.length-np,on=new Set(g.board.filter(Boolean).map(u=>u.t));
-  const sk=g.tri.join()+np+'/'+nc+[...on].join();
+  const on=new Set(g.board.filter(Boolean).map(u=>u.t));
+  const lk=new Set(g.links.filter(l=>g.board[l.i]&&g.board[l.j]).map(l=>pairKey(g.board[l.i].t,g.board[l.j].t))),sk=g.tri.join()+[...lk]+'/'+[...on]+'/'+g.unlocked+!!tut;
   if(hudCache.syn!==sk){hudCache.syn=sk;
-    $('syn').innerHTML=TRIO.map((T,k)=>`<span class="${g.tri[k]?'on':'off'}" style="--c:${T.c}"><b>${T.h} ${T.n}</b> ${T.m.map(t=>on.has(t)?TYPES[t].n:`<s>${TYPES[t].n}</s>`).join('·')}${g.tri[k]?' · '+T.d:''}</span>`).join('')
-      +`<span style="--c:#ff6f9a"><b>♥ 육합</b> ${np}쌍 · 이웃하면 +25%</span><span style="--c:#ff5a4a"><b>⚡ 상충</b> ${nc}쌍 · 이웃하면 -20%</span>`}
+    const own=(L,e)=>{const l=L.filter(p=>g.unlocked.includes(p[0])&&g.unlocked.includes(p[1]));return l.length?l.map(p=>{const t=TYPES[p[0]].n+e+TYPES[p[1]].n;return lk.has(pairKey(p[0],p[1]))?`<u>${t}</u>`:t}).join(', '):'우리 팀엔 없어요'};
+    $('syn').innerHTML=`<button id="relOpen"${tut?' disabled':''}>💞 궁합표 보기</button><span style="--c:#ff6f9a"><b>♥ 육합</b> ${own(PAIR,'♥')} · 옆에 두면 +25%</span><span style="--c:#ff5a4a"><b>⚡ 상충</b> ${own(CLASH,'⚡')} · 옆이면 -20%</span>`
+      +TRIO.map((T,k)=>`<span class="${g.tri[k]?'on':'off'}" style="--c:${T.c}"><b>${T.h} ${T.n}</b> ${T.m.map(t=>on.has(t)?TYPES[t].n:`<s>${TYPES[t].n}</s>`).join('·')}${g.tri[k]?' · '+T.d:''}</span>`).join('')}
 }
 /* every card screen can name where "뒤로" goes; the title screen has none (the phone's back button leaves the app there) */
 let cardBack=null,atTitle=false;
@@ -1512,7 +1558,7 @@ function titleScene(){
   const x=c.getContext('2d'),stars=[...Array(70)].map(()=>({x:Math.random()*W,y:Math.random()*H*.62,p:Math.random()*6,r:Math.random()*1.2+.3}));
   const order=[0,1,2,3,4,5,6,7,8,9,10,11],t0=performance.now(),still=matchMedia('(prefers-reduced-motion: reduce)').matches,MX=262,MY=88;
   function fr(now){
-    if(!c.isConnected)return;const t=still?2:(now-t0)/1000;x.setTransform(d,0,0,d,0,0);
+    if(!c.isConnected)return;const t=still?2:Math.max(0,now-t0)/1000;x.setTransform(d,0,0,d,0,0);
     let gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#090616');gr.addColorStop(.6,'#2a1838');gr.addColorStop(1,'#3b1e2c');x.fillStyle=gr;x.fillRect(0,0,W,H);
     for(const s of stars){x.globalAlpha=.35+.65*Math.abs(Math.sin(t*1.3+s.p));x.fillStyle='#fff6dc';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}x.globalAlpha=1;
     // moon + glow
@@ -1547,26 +1593,23 @@ function titleScene(){
 function intro(){
   fromMenu=false;
   const sv=loadSave(),bt=best.st>=STAGES.length?'최고 기록 · 흑묘 대왕 격파':best.st||best.w?`최고 기록 · ${best.st+1}장 ${STAGES[best.st].n} 웨이브 ${best.w}`:'';
+  const m=myT(),rookie=!sv&&!tutSeen()&&!me;
   card(`<div class="tbox" id="titleBox"></div><h2 class="ttl">열두간지 <span>수호대</span></h2>
   <p class="tag">달밤에 사라진 십이지 신패.<br>열두 띠가 다시 달린다!</p>
-  ${me?`<p class="me">${who(me)}</p>`:''}
+  ${me||m>=0?`<p class="me">${me?who(me):''}${m>=0?` <button class="linkbtn" id="myCh">내 띠 · ${TYPES[m].n}</button>`:''}</p>`:''}
   ${sv?`<button class="primary big" id="cont">이어하기</button><p class="best">${saveLabel(sv)}</p>
   <button id="toPro">처음부터 새 모험</button><p class="best">${sv.g.stage>=STAGES.length?'처음부터 하면 진행 중인 무한수련은 기록으로 남고 끝나요':'처음부터 하면 저장된 모험은 덮어써져요'}</p>`
   :'<button class="primary big" id="toPro">모험 떠나기</button>'}${bt?`<p class="best">${bt}</p>`:''}<p class="best" id="champ"></p>
-  <div class="row" style="margin-top:16px"><button class="dbtn" id="daily">📅 오늘의 도전<small>${dTitle()}</small></button></div>
+  <div class="row" style="margin-top:16px"><button class="gbtn" id="gh">💞 사주 궁합 보기<small>생년월일로 보는 너와 나의 점수</small></button></div>
+  ${rookie?'':`<div class="row" style="margin-top:8px"><button class="dbtn" id="daily">📅 오늘의 도전<small>${dTitle()}</small></button></div>
   <div class="row tsub"><button id="dex">띠 도감<small>${dexN()}/12</small></button><button id="ach">도전 과제<small>${achN()}/${ACH.length}</small></button></div>
-  <div class="row" style="margin-top:8px"><button id="tutYes">튜토리얼</button><button id="recs">${netOn?'랭킹 보기':'기록 보기'}</button>${me?'<button id="rename">닉네임 변경</button>':''}</div>${me?'<p style="margin-top:10px"><button class="linkbtn" id="wipe">내 데이터 삭제</button></p>':''}<p class="ver">v${APP_VER} · <button class="linkbtn" id="news">새 소식</button></p>`);
+  <div class="row" style="margin-top:8px"><button id="tutYes">튜토리얼</button><button id="recs">${netOn?'랭킹 보기':'기록 보기'}</button>${me?'<button id="rename">닉네임 변경</button>':''}</div>`}${me||m>=0?'<p style="margin-top:10px"><button class="linkbtn" id="wipe">내 데이터 삭제</button></p>':''}<p class="ver">v${APP_VER} · <button class="linkbtn" id="news">새 소식</button></p>`);
   $('titleBox').appendChild(titleScene());champLine();atTitle=true;newsAuto();
 }
 const NEWS_KEY='zodiac_news';
 /* returning players see what's new once per version; a first-time player has nothing to compare, so it is only marked seen */
-function newsAuto(){if(readLS(NEWS_KEY,'')===APP_VER)return;writeLS(NEWS_KEY,APP_VER);if(me||tutSeen())showNews()}
+function newsAuto(){if(readLS(NEWS_KEY,'')===APP_VER)return;writeLS(NEWS_KEY,APP_VER);if(me||tutSeen()||loadSave())showNews()}
 function showNews(){card(`<div class="ch">v${APP_VER} 업데이트</div><h2>새 소식</h2><ul class="news">${NEWS.map(n=>'<li>'+n+'</li>').join('')}</ul><button class="primary" id="newsOk">확인</button>`)}
-function prologue(){
-  card(`<div class="ch">프롤로그</div><h2>천 년 묵은 원한</h2><p class="story">${PROLOGUE}</p><div id="bossBox"></div>
-  <button class="primary" id="toSt">함께 떠날 띠 고르기</button>`);
-  const bb=document.createElement('div');bb.className='boss';bb.appendChild(bossCanvas('catK'));bb.append('최종 보스 · 흑묘 대왕');$('bossBox').appendChild(bb);
-}
 function gameOver(){
   if(g.daily)return dailyEnd('fall');
   saveBest();if(g.stage>=STAGES.length&&!g.practice)return endRun('fall');
@@ -1595,6 +1638,212 @@ let me=readLS(ME_KEY,null),records=readLS(REC_KEY,[]),afterName='home';
 if(!me||!me.pid||!me.name)me=null;
 if(!Array.isArray(records))records=[];
 const tagOf=pid=>'#'+String(pid).slice(0,4).toUpperCase(),who=p=>`<b>${esc(p.name)}</b> <span class="tagid">${esc(tagOf(p.pid))}</span>`;
+/* ---------- 내 띠 and 띠 궁합 ----------
+   the chosen animal stays on this device; a shared link carries only the sharer's animal number (?f=0..11) */
+const MY_KEY='zodiac_my',SITE='https://nkt5528.github.io/Narkyu/';
+let my=readLS(MY_KEY,null),zNext='home',zFriend=-1,ghNow=null;
+const myT=()=>my&&Number.isInteger(my.t)&&my.t>=0&&my.t<12?my.t:-1;
+/* own animal + its two 삼합 friends + its 단짝; a friend from a link takes the 단짝 seat */
+function myTeam(t,friend=-1){if(t<0)return[0,1,4,8];const T=TRIO[trioOf(t)].m;return[...T,friend>=0&&!T.includes(friend)?friend:partner(PAIR,t)].sort((a,b)=>a-b)}
+const yearsOf=t=>{const o=[];for(let y=1978;y<2014;y++)if((y-4)%12===t)o.push(y);return o.join(' ')};
+function zGrid(on){const b=$('zBox');TYPES.forEach((T,t)=>{const e=document.createElement('button');e.className='zp'+(t===on?' on':'');e.dataset.z=t;e.style.setProperty('--c',T.c);
+  e.appendChild(animalCanvas(t,52));e.append(T.n);const y=document.createElement('small');y.textContent=yearsOf(t);e.appendChild(y);b.appendChild(e)})}
+const YNOTE='<p class="best">1~2월생은 앞 해의 띠일 수 있어요 · 고른 띠는 이 기기에만 저장돼요</p>';
+/* animal switch buttons: own animal (and the other one) with a clear "바꾸기" */
+function zSwap(list){const b=$('zSw');for(const [id,who,t] of list){const e=document.createElement('button');e.id=id;e.style.setProperty('--c',TYPES[t].c);e.setAttribute('aria-label',`${who} ${TYPES[t].n}, 바꾸기`);
+  e.appendChild(animalCanvas(t,44));e.append(TYPES[t].n);const m=document.createElement('small');m.textContent=who+' 바꾸기';e.appendChild(m);b.appendChild(e)}}
+const ghAgain=()=>zFriend>=0?showGh(myT(),zFriend):askFriend();
+function askMy(next){
+  zNext=next;const inv=next==='inv';
+  card(`<div class="ch">${inv?`${TYPES[zFriend].n}띠 친구가 궁금해해요`:'내 띠'}</div><h2>${inv?'우리 궁합은?':'당신의 띠는?'}</h2>
+    <p class="story">${inv?'내 띠를 고르면 바로 알려 드려요!':next==='go'?'흑묘 대왕이 열두 띠의 신패를 훔쳐 갔어요.<br><b>당신의 띠</b>와 함께 되찾으러 가요!':next==='me'?'고르면 궁합을 바로 다시 보여 드려요<br>모험에서 먼저 달려오는 동물도 함께 바뀌어요':'고른 동물이 모험에서 맨 먼저 달려와요'}</p>
+    <div id="zBox" class="zpick"></div>${YNOTE}`);
+  zGrid(myT());
+}
+function askFriend(){
+  zNext='friend';
+  card(`<div class="ch">띠 궁합</div><div id="zSw" class="zsw one"></div><h2>상대의 띠는?</h2><p class="story">친구, 가족, 연인… 누구든 좋아요</p><div id="zBox" class="zpick"></div>`);
+  zSwap([['ghMe','내 띠',myT()]]);zGrid(-1);
+}
+function zPicked(t){
+  SFX.play('voice',t,1);
+  if(zNext==='friend')return showGh(myT(),t);
+  my={t};writeLS(MY_KEY,my);
+  if(zNext==='go')firstRun();else if(zNext==='pro')pickStart();else if(zNext==='gh')askFriend();else if(zNext==='me')ghAgain();else if(zNext==='inv')showGh(t,zFriend);else intro();
+}
+function goAdventure(){
+  const first=!tutSeen()&&!loadSave();newGame();
+  if(myT()<0)askMy(first?'go':'pro');else first?firstRun():pickStart();
+}
+const TRAIT=['눈치 빠른','뚝심 있는','겁 없는','다정한','꿈이 큰','속 깊은','자유로운','포근한','재치 있는','부지런한','의리 있는','넉넉한'];
+const REL={
+  pair:{n:'천생 단짝',p:97,c:'#ff6f9a',d:'서로의 빈틈을 쏙쏙 채워 주는 사이.|붙어 있을수록 강해져요!',g:'나란히 놓으면 둘 다 피해 +25%'},
+  trio:{n:'환상의 한 팀',p:92,c:'#f2c14e',d:'목표만 생기면 손발이 척척!|',g:''},
+  same:{n:'말 안 해도 통해',p:86,c:'#7ee08a',d:'생각도 입맛도 비슷한 사이.|고집까지 똑같은 게 함정!',g:'같은 띠 둘을 합치면 더 강해져요'},
+  mild:{n:'편안한 동행',p:78,c:'#6ab8ff',d:'담백하고 편안한 사이.|알수록 좋은 점이 보여요!',g:'어디에 놓아도 서로 방해하지 않아요'},
+  clash:{n:'티격태격 케미',p:66,c:'#ff8a5a',d:'부딪혀도 심심할 틈이 없는 사이.|딱 한 칸 거리가 비결!',g:'한 칸만 떨어지면 둘 다 제 실력!'}};
+function relOf(a,b){
+  const k=a===b?'same':mateIn(PAIR,a,b)?'pair':trioOf(a)===trioOf(b)?'trio':mateIn(CLASH,a,b)?'clash':'mild',r={k,...REL[k]};
+  if(k==='trio'){const T=TRIO[trioOf(a)],c=T.m.find(x=>x!==a&&x!==b);r.d+=`${TYPES[c].n}띠까지 모이면 무적이에요!`;r.g=`${names(T.m)}, 셋이 모이면 힘이 깨어나요`}
+  return r;
+}
+/* the 1080 px square picture that gets shared */
+async function ghCanvas(a,b){
+  const R=relOf(a,b),W=1080,c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d'),A=TYPES[a],B=TYPES[b];
+  const l1=R.d.split('|'),sub=`${TRAIT[a]} ${A.n}  ×  ${TRAIT[b]} ${B.n}`,foot='열두간지 수호대 · 너의 띠는?';
+  try{await Promise.race([document.fonts.load('400 90px "Do Hyeon"',sub+l1.join('')+R.n+R.g+foot+'0123456789점재미로보는띠궁합게임에서는'),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  let gr=x.createLinearGradient(0,0,0,W);gr.addColorStop(0,'#0d081c');gr.addColorStop(.6,'#321b42');gr.addColorStop(1,'#4a2436');x.fillStyle=gr;x.fillRect(0,0,W,W);
+  const rs=seeded(a*12+b+5);for(let i=0;i<90;i++){x.globalAlpha=.25+rs()*.6;x.fillStyle='#fff6dc';x.beginPath();x.arc(rs()*W,rs()*620,1+rs()*2.6,0,7);x.fill()}x.globalAlpha=1;
+  gr=x.createRadialGradient(540,400,40,540,400,430);gr.addColorStop(0,R.c+'66');gr.addColorStop(1,R.c+'00');x.fillStyle=gr;x.fillRect(0,0,W,W);
+  x.strokeStyle='#f2c14e';x.lineWidth=6;rrect(x,28,28,W-56,W-56,44);x.stroke();
+  const tx=(t,y,px,col)=>{x.font=`400 ${px}px "Do Hyeon",sans-serif`;const w=x.measureText(t).width;if(w>940)x.font=`400 ${Math.floor(px*940/w)}px "Do Hyeon",sans-serif`;x.fillStyle=col;x.fillText(t,540,y)};
+  x.textAlign='center';x.textBaseline='middle';tx('띠 궁합',104,50,'#f2c14e');tx(sub,180,54,'#f3ede2');
+  for(const [t,px] of [[a,290],[b,790]]){x.fillStyle=TYPES[t].c+'55';x.beginPath();x.arc(px,400,165,0,7);x.fill();x.strokeStyle=TYPES[t].c;x.lineWidth=6;x.stroke();
+    x.save();x.translate(px,420);x.scale(t===b&&px>540?-5:5,5);animal(x,TYPES[t].k,0);x.restore()}
+  x.fillStyle='#1b1020';x.beginPath();x.arc(540,400,92,0,7);x.fill();x.strokeStyle=R.c;x.lineWidth=7;x.stroke();tx(String(R.p),388,92,R.c);tx('점',446,34,'#f3ede2');
+  tx(R.n,650,104,R.c);tx(l1[0],752,48,'#f3ede2');tx(l1[1],814,48,'#f3ede2');
+  x.fillStyle='#0005';rrect(x,110,866,860,66,33);x.fill();tx('게임에서는: '+R.g,900,34,'#e9c97a');
+  tx(foot,982,42,'#f2c14e');return c;
+}
+function showGh(a,b){
+  const R=relOf(a,b),rookie=!tutSeen()&&!loadSave();ghNow={a,b,file:null,png:''};const me1=ghNow;
+  card(`<div id="ghBox" role="img" aria-label="${TYPES[a].n}띠와 ${TYPES[b].n}띠의 궁합: ${R.n}, ${R.p}점"></div><div id="zSw" class="zsw"></div>
+    <div class="row"><button class="primary big" id="ghShare" disabled>카드 만드는 중…</button></div><p class="best" id="ghMsg" aria-live="polite"></p>
+    <div class="row" style="margin-top:8px">${rookie?'<button class="gbtn" id="ghGo">⚔️ 이 둘과 함께 게임 시작<small>설치 없이 바로 할 수 있어요</small></button>':''}</div>
+    <div class="row" style="margin-top:8px"><button id="ghB">🎂 생년월일로 사주 궁합 보기</button><button id="home">처음 화면으로</button></div>
+    <p class="best">전통 띠 궁합을 바탕으로 한 재미용 결과예요</p>`);
+  zSwap([['ghMe','내 띠',a],['ghMore','상대 띠',b]]);
+  ghReady(me1,ghCanvas(a,b));
+}
+/* sharing waits for the picture, so a quick tap never sends text alone */
+function ghReady(N,pic){
+  const ready=()=>{const b=$('ghShare');if(b&&ghNow===N){b.disabled=false;b.textContent='카드 공유하기'}};
+  pic.then(c=>{if(ghNow!==N)return;c.className='ghimg';const x=$('ghBox');if(x)x.appendChild(c);N.png=c.toDataURL('image/png');
+    c.toBlob(q=>{if(q)N.file=new File([q],'zodiac-match.png',{type:'image/png'});ready()},'image/png')}).catch(ready);
+}
+/* ---------- 사주 궁합 ----------
+   Fixed rules of traditional 명리, worked out on the device: year pillar from 입춘, month pillar from the sun's position, day pillar from the
+   60-day cycle. Birth hour is not asked, so six characters each. Birthdays live in memory only: never stored, sent or put in the shared picture/link. */
+const GAN='갑을병정무기경신임계',JI='자축인묘진사오미신유술해',GANH='甲乙丙丁戊己庚辛壬癸',JIH='子丑寅卯辰巳午未申酉戌亥',OH='목화토금수',OHC=['#7ee08a','#ff7a5c','#e0b45a','#dfe4ee','#6ab8ff'];
+const JIO=[4,2,0,0,2,1,1,2,3,3,2,4];
+const STEM=[['큰 나무','곧고 당당해요. 한번 정하면 쭉 밀고 나가요'],['꽃과 덩굴','부드럽지만 끈질겨요. 어디서든 잘 어울려요'],['한낮의 태양','밝고 시원시원해요. 있는 것만으로 분위기가 살아요'],['촛불','다정하고 섬세해요. 가까운 사람을 따뜻하게 비춰요'],['큰 산','듬직하고 믿음직해요. 쉽게 흔들리지 않아요'],['기름진 밭','포근하고 꼼꼼해요. 사람을 잘 챙기고 키워 줘요'],['단단한 바위','시원하고 의리 있어요. 맺고 끊음이 분명해요'],['반짝이는 보석','깔끔하고 눈이 높아요. 작은 것도 놓치지 않아요'],['넓은 바다','생각이 크고 자유로워요. 무엇이든 품어 줘요'],['맑은 봄비','차분하고 눈치가 빨라요. 조용히 마음을 적셔요']];
+const GENT=['나무가 불을 살리듯','불이 흙을 덥히듯','흙이 쇠를 품어 내듯','바위틈에서 샘이 솟듯','비가 나무를 키우듯'],CTLT=['나무가 흙에 뿌리내리듯','불이 쇠를 다듬듯','둑이 물길을 잡아 주듯','가위가 나무를 다듬듯','물이 불을 식히듯'];
+const WONJIN=[[0,7],[1,6],[2,9],[3,8],[4,11],[5,10]],HAE=[[0,7],[1,6],[2,5],[3,4],[8,11],[9,10]],HYEONG=[[2,5],[5,8],[2,8],[1,10],[10,7],[1,7],[0,3]];
+/* each branch relation: name, score, reading for the day (속마음) and for the year (첫인상) */
+const JIREL={hap:['육합',95,'말하지 않아도 마음이 먼저 닿아요. 함께 있으면 편안해지는 사이예요','처음부터 낯설지 않아요. 금세 가까워져요'],
+  sam:['삼합',90,'바라보는 곳이 같아요. 함께 무언가를 해낼 때 가장 빛나요','손발이 잘 맞아요. 같이 다니면 일이 술술 풀려요'],
+  same:['같은 글자',80,'속마음이 닮아서 서로를 잘 알아요. 고집도 닮았으니 한 걸음씩 양보해요','닮은 점이 많아 금방 통해요'],
+  mild:['무난',75,'서로를 흔들지 않는 잔잔한 사이예요. 추억이 쌓일수록 깊어져요','부담 없이 편안하게 시작해요'],
+  hae:['해',66,'작은 서운함이 쌓이기 쉬워요. 그때그때 말하면 금방 풀려요','서로를 알기까지 시간이 조금 걸려요'],
+  hyeong:['형',64,'서로에게 바라는 게 많아질 수 있어요. 잔소리보다 칭찬이 먼저예요','은근히 신경 쓰이는 사이예요. 농담은 살살 해요'],
+  won:['원진',61,'끌리는데 가끔 이해가 안 돼요. 다름을 인정하면 오히려 오래가요','묘하게 신경 쓰이고, 그래서 더 궁금해요'],
+  chung:['충',58,'생각의 방향이 반대예요. 부딪히는 만큼 서로의 세상이 넓어져요','첫 만남부터 불꽃이 튀어요. 심심할 틈이 없어요']};
+function jiRel(a,b){return JIREL[a===b?'same':mateIn(PAIR,a,b)?'hap':mateIn(CLASH,a,b)?'chung':trioOf(a)===trioOf(b)?'sam':mateIn(WONJIN,a,b)?'won':mateIn(HYEONG,a,b)?'hyeong':mateIn(HAE,a,b)?'hae':'mild']}
+/* the sun's ecliptic longitude at noon in Korea (about 0.01 degree) */
+function sunLon(y,m,d){const T=(Date.UTC(y,m-1,d,3)/864e5+2440587.5-2451545)/36525,R=Math.PI/180,M=(357.52911+35999.05029*T)*R;
+  return(((280.46646+36000.76983*T+(1.914602-.004817*T)*Math.sin(M)+(.019993-.0001*T)*Math.sin(2*M)+.00029*Math.sin(3*M)-.00569-.00478*Math.sin((125.04-1934.136*T)*R))%360)+360)%360}
+function pillars(y,m,d){
+  const L=sunLon(y,m,d),sy=m<3&&L<315&&L>180?y-1:y,yg=((sy-4)%10+10)%10,yj=((sy-4)%12+12)%12,mi=Math.floor(((L-315+360)%360)/30);
+  const k=((Math.round(Date.UTC(y,m-1,d)/864e5)+2440588+49)%60+60)%60,p=[[yg,yj],[(yg*2+2+mi)%10,(2+mi)%12],[k%10,k%12]],el=[0,0,0,0,0];
+  for(const [g0,j] of p){el[g0>>1]++;el[JIO[j]]++}
+  return{p,el,t:yj,ds:k%10,dj:k%12};
+}
+const LUNF=(()=>{try{const f=new Intl.DateTimeFormat('en-u-ca-dangi',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});return f.resolvedOptions().calendar==='dangi'?f:null}catch(e){return null}})();
+function lunToSol(y,m,d,leap){
+  if(!LUNF)return null;
+  for(let i=15;i<420;i++){const D=new Date(Date.UTC(y,0,i)),o={};for(const q of LUNF.formatToParts(D))o[q.type]=q.value;
+    if(+(o.relatedYear||o.year)===y&&o.month===m+(leap?'bis':'')&&+o.day===d)return[D.getUTCFullYear(),D.getUTCMonth()+1,D.getUTCDate()]}
+  return null;
+}
+/* '19900515' + sol/lun/leap -> solar [y,m,d], or a message */
+function readBirth(v,cal){
+  const s=v.replace(/\D/g,'');if(s.length!==8)return{e:'생년월일 8자리를 입력해 주세요 (예: 19900515)'};
+  const y=+s.slice(0,4),m=+s.slice(4,6),d=+s.slice(6);let r=[y,m,d];
+  if(y<1900)return{e:'1900년 이후 날짜를 입력해 주세요'};
+  if(cal!=='sol'){r=lunToSol(y,m,d,cal==='leap');if(!r)return{e:cal==='leap'?'그해에는 그 윤달 날짜가 없어요':'달력에 없는 음력 날짜예요'}}
+  else{const D=new Date(Date.UTC(y,m-1,d));if(D.getUTCMonth()!==m-1||D.getUTCDate()!==d)return{e:'달력에 없는 날짜예요'}}
+  if(Date.UTC(r[0],r[1]-1,r[2])>Date.now()+9*36e5)return{e:'아직 오지 않은 날짜예요'};
+  return{r};
+}
+function sajuOf(A,B){
+  const a=A.ds,b=B.ds,ea=a>>1,eb=b>>1,df=(eb-ea+5)%5;let st;
+  if(Math.abs(a-b)===5)st=['천간합',96,'자석처럼 끌리는 사이예요. 서로 다른데도 이상하게 잘 맞아요'];
+  else if(a===b)st=['같은 기운',80,'거울을 보는 것처럼 닮았어요. 말이 잘 통해요'];
+  else if(ea===eb)st=['같은 오행',78,'결이 비슷해서 편해요. 친구처럼 오래가요'];
+  else if(df===1)st=['상생',89,`${GENT[ea]} 내가 상대에게 힘을 주는 사이예요`];
+  else if(df===4)st=['상생',89,`${GENT[eb]} 상대가 나에게 힘을 주는 사이예요`];
+  else{const c=Math.abs(a-b)===6&&Math.min(a,b)<4;st=[c?'천간충':'상극',c?61:69,`${CTLT[df===2?ea:eb]} ${df===2?'내가 상대를':'상대가 나를'} 이끄는 사이예요.${c?' 말은 조금 부드럽게!':' 서로 맞춰 가며 자라요'}`]}
+  const dj=jiRel(A.dj,B.dj),yj=jiRel(A.t,B.t),fa=[],fb=[],no=[];
+  for(let i=0;i<5;i++){if(!A.el[i]&&B.el[i])fa.push(OH[i]);else if(!B.el[i]&&A.el[i])fb.push(OH[i]);else if(!A.el[i]&&!B.el[i])no.push(OH[i])}
+  const n=fa.length+fb.length,ep=Math.min(97,(no.length?66:72)+n*8),et=[fa.length?`나에게 없는 ${fa.join('·')} 기운을 상대가 채워 줘요`:'',fb.length?`상대에게 없는 ${fb.join('·')} 기운을 내가 채워 줘요`:'',!n?(no.length?`둘 다 ${no.join('·')} 기운이 없어요. 새로운 일을 함께해 보면 좋아요`:'둘 다 고르게 갖췄어요. 각자 서 있어도 든든해요'):''].filter(Boolean).join('. ');
+  const rows=[['끌림','타고난 기운',st[0],st[1],st[2]],['속마음','태어난 날',dj[0],dj[1],dj[2]],['첫인상','태어난 해',yj[0],yj[1],yj[3]],['채워 줌','다섯 기운',n?'보완':no.length?'닮은 빈칸':'균형',ep,et]];
+  const p=Math.round(st[1]*.3+dj[1]*.3+yj[1]*.2+ep*.2),lo=rows.reduce((m,r)=>r[3]<m[3]?r:m)[0];
+  const T=p>=89?['하늘이 맺은 인연','#ff6f9a']:p>=83?['환상의 짝꿍','#f2c14e']:p>=77?['마음이 통하는 사이','#7ee08a']:p>=70?['알수록 좋은 사이','#6ab8ff']:['밀고 당기는 사이','#ff8a5a'];
+  return{p,n:T[0],c:T[1],rows,tip:{끌림:'의견이 갈리면 결론부터 내지 말고, 상대 이야기를 끝까지 들어 봐요',속마음:'서운한 마음은 묵히지 말고 그날 바로 이야기해요',첫인상:'첫인상으로 정하지 말고, 세 번은 더 만나 봐요','채워 줌':'둘 다 처음인 일을 하나 골라 함께 해 봐요'}[lo]};
+}
+let birth=[{v:'',c:'sol'},{v:'',c:'sol'}],sajuNow=null;
+function askBirth(){
+  const f=(i,who)=>`<fieldset class="bd"><legend>${who}</legend><div><input id="bd${i}" aria-label="${who} 생년월일 8자리" aria-describedby="bdm${i}" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="예: 19900515" value="${esc(birth[i].v)}">
+    ${LUNF?`<select id="bc${i}" aria-label="${who} 양력 음력">${[['sol','양력'],['lun','음력'],['leap','윤달']].map(([k,n])=>`<option value="${k}"${birth[i].c===k?' selected':''}>${n}</option>`).join('')}</select>`:''}</div><p id="bdm${i}" aria-live="polite"></p></fieldset>`;
+  card(`<div class="ch">사주 궁합</div><h2>생년월일을 알려 주세요</h2><form id="bdForm">${f(0,'나')}${f(1,'상대')}
+    <button class="primary big">궁합 보기</button></form><p style="margin:10px 0 0"><button class="linkbtn" id="ghQ">생일을 모르면 띠만으로 보기</button></p>
+    <p class="best">생년월일은 이 기기에서 계산에만 써요.<br>저장하거나 보내지 않고, 공유 카드에도 넣지 않아요</p>`);
+  birthEcho(0);birthEcho(1);
+}
+function birthEcho(i,strict){
+  const e=$('bd'+i),s=$('bc'+i),m=$('bdm'+i);birth[i]={v:e.value,c:s?s.value:'sol'};
+  const full=e.value.replace(/\D/g,'').length===8,r=full||strict?readBirth(e.value,birth[i].c):null;m.className=r&&r.e?'err':'';
+  if(!r){m.textContent='';return null}if(r.e){m.textContent=r.e;return null}
+  const [Y,M,D]=r.r,P=pillars(Y,M,D);m.textContent=`${birth[i].c==='sol'?'':'양력 '}${Y}년 ${M}월 ${D}일 · ${TYPES[P.t].n}띠${M<3?' (사주는 입춘부터 새 띠로 봐요)':''}`;return P;
+}
+function submitBirth(){const a=birthEcho(0,true),b=birthEcho(1,true);if(!a||!b){SFX.play('no');return $(a?'bd1':'bd0').focus()}document.activeElement&&document.activeElement.blur();SFX.play('voice',a.t,1);showSaju(a,b)}
+async function sajuCanvas(A,B,S){
+  const W=1080,c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d'),who=P=>`${STEM[P.ds][0]} 같은 ${TYPES[P.t].n}띠`,foot='열두간지 수호대 · 우리 사이는 몇 점?';
+  try{await Promise.race([document.fonts.load('400 90px "Do Hyeon"',who(A)+who(B)+S.n+foot+S.rows.map(r=>r[0]+r[2]).join('')+'0123456789점사주궁합'),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  let gr=x.createLinearGradient(0,0,0,W);gr.addColorStop(0,'#0d081c');gr.addColorStop(.6,'#321b42');gr.addColorStop(1,'#4a2436');x.fillStyle=gr;x.fillRect(0,0,W,W);
+  const rs=seeded(A.ds*60+B.ds+5);for(let i=0;i<90;i++){x.globalAlpha=.25+rs()*.6;x.fillStyle='#fff6dc';x.beginPath();x.arc(rs()*W,rs()*620,1+rs()*2.6,0,7);x.fill()}x.globalAlpha=1;
+  gr=x.createRadialGradient(540,330,40,540,330,430);gr.addColorStop(0,S.c+'66');gr.addColorStop(1,S.c+'00');x.fillStyle=gr;x.fillRect(0,0,W,W);
+  x.strokeStyle='#f2c14e';x.lineWidth=6;rrect(x,28,28,W-56,W-56,44);x.stroke();
+  const tx=(t,X,y,px,col,max=940)=>{x.font=`400 ${px}px "Do Hyeon",sans-serif`;const w=x.measureText(t).width;if(w>max)x.font=`400 ${Math.floor(px*max/w)}px "Do Hyeon",sans-serif`;x.fillStyle=col;x.fillText(t,X,y)};
+  x.textAlign='center';x.textBaseline='middle';tx('사주 궁합',540,96,50,'#f2c14e');
+  for(const [P,px] of [[A,280],[B,800]]){x.fillStyle=TYPES[P.t].c+'55';x.beginPath();x.arc(px,310,150,0,7);x.fill();x.strokeStyle=TYPES[P.t].c;x.lineWidth=6;x.stroke();
+    x.save();x.translate(px,328);x.scale(A.t===B.t&&px>540?-4.6:4.6,4.6);animal(x,TYPES[P.t].k,0);x.restore();tx(who(P),px,504,44,'#f3ede2',440)}
+  x.fillStyle='#1b1020';x.beginPath();x.arc(540,310,96,0,7);x.fill();x.strokeStyle=S.c;x.lineWidth=7;x.stroke();tx(String(S.p),540,298,96,S.c);tx('점',540,358,34,'#f3ede2');
+  tx(S.n,540,610,96,S.c);
+  S.rows.forEach((r,i)=>{const y=716+i*60;x.textAlign='left';tx(r[0],130,y,40,'#f3ede2');x.fillStyle='#0006';rrect(x,290,y-13,520,26,13);x.fill();x.fillStyle=S.c;rrect(x,290,y-13,520*r[3]/100,26,13);x.fill();x.textAlign='right';tx(r[2],950,y,36,'#e9c97a',130)});
+  x.textAlign='center';tx(foot,540,984,42,'#f2c14e');return c;
+}
+function showSaju(A,B){
+  const S=sajuOf(A,B),rookie=!tutSeen()&&!loadSave();sajuNow=[A,B];
+  const N=ghNow={a:A.t,b:B.t,file:null,png:'',text:`우리 사주 궁합은 ${S.p}점, ${S.n}! 너랑 나는?`};
+  const who=(P,w)=>`<div class="sj"><b>${w} · ${STEM[P.ds][0]}</b><div class="pil">${P.p.map(([a,b],i)=>`<span><small>${['태어난 해','달','날'][i]}</small><i style="color:${OHC[a>>1]}">${GANH[a]}</i><i style="color:${OHC[JIO[b]]}">${JIH[b]}</i><small>${GAN[a]}${JI[b]}</small></span>`).join('')}</div><p>${STEM[P.ds][1]}</p></div>`;
+  card(`<div id="ghBox" role="img" aria-label="사주 궁합: ${S.n}, ${S.p}점"></div>
+    <div class="row"><button class="primary big" id="ghShare" disabled>카드 만드는 중…</button></div><p class="best" id="ghMsg" aria-live="polite"></p>
+    <div class="sjs">${S.rows.map(r=>`<div class="sr"><b>${r[0]}<small>${r[1]} · ${r[2]}</small></b><em>${r[3]}</em><div class="bar"><i style="width:${r[3]}%;background:${S.c}"></i></div><p>${r[4]}</p></div>`).join('')}</div>
+    <p class="story">💡 ${S.tip}</p><div class="two">${who(A,'나')}${who(B,'상대')}</div>
+    ${rookie?`<div class="row" style="margin-top:8px"><button class="gbtn" id="ghGo">⚔️ ${A.t===B.t?TYPES[A.t].n:names([A.t,B.t])}와 게임 시작<small>설치 없이 바로 할 수 있어요</small></button></div>`:''}
+    <div class="row" style="margin-top:8px"><button id="bdAgain">생년월일 바꾸기</button><button id="home">처음 화면으로</button></div>
+    <p class="best">전통 사주 이론의 합·충·오행을 바탕으로 한 재미용 풀이예요. 태어난 시각은 넣지 않았고, 절기가 바뀌는 날 태어났다면 조금 다를 수 있어요</p>`);
+  ghReady(N,sajuCanvas(A,B,S));
+}
+/* the app uses the phone's share sheet through Capacitor; browsers use Web Share, then plain copy */
+async function shareGh(btn){
+  const N=ghNow;if(!N||btn.disabled)return;const R=relOf(N.a,N.b),url=SITE+'?f='+N.a,text=(N.text||`${TYPES[N.a].n}띠 × ${TYPES[N.b].n}띠 궁합은 ${R.p}점, ${R.n}! 너랑 나는?`)+' '+url,msg=t=>{const e=$('ghMsg');if(e)e.textContent=t};
+  const P=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.Plugins;btn.disabled=true;
+  try{
+    if(P&&P.Share){let files;
+      if(P.Filesystem&&N.png)try{files=[(await P.Filesystem.writeFile({path:'zodiac-match.png',data:N.png.split(',')[1],directory:'CACHE'})).uri]}catch(e){}
+      await P.Share.share(files?{text,files}:{text});return}
+    if(navigator.share){const f=N.file&&{text,files:[N.file]};await navigator.share(f&&navigator.canShare&&navigator.canShare(f)?f:{text});return}
+    await navigator.clipboard.writeText(text);msg('링크를 복사했어요. 친구에게 붙여 넣어 보내 주세요!');
+  }catch(e){if(!(e&&(e.name==='AbortError'||/cancel/i.test(e.message||''))))msg('공유하지 못했어요. 이 주소를 보내 주세요: '+url)}
+  finally{btn.disabled=false}
+}
+function openInvite(){
+  const f=new URLSearchParams(location.search).get('f');if(!/^(\d|1[01])$/.test(f||''))return;
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  zFriend=+f;myT()<0?askMy('inv'):showGh(myT(),zFriend);
+}
 function askName(next){
   afterName=next;
   card(`<div class="ch">${me?'닉네임 변경':'수호대 등록'}</div><h2>${me?'새 닉네임을 알려 주세요':'이름을 알려 주세요'}</h2>
@@ -1606,10 +1855,13 @@ function askName(next){
 function submitName(){
   const n=$('nick').value.normalize('NFC').trim().replace(/\s+/g,' ');
   if(!/^[가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9 ]{2,10}$/.test(n)){SFX.play('no');$('nickErr').textContent='한글, 영문, 숫자로 2~10자를 입력해 주세요';return $('nick').focus()}
-  me=me?{...me,name:n}:{pid:newId(),name:n,at:Date.now(),pub:netOn};writeLS(ME_KEY,me);syncRank();
+  const fresh=!me;me=me?{...me,name:n}:{pid:newId(),name:n,at:Date.now(),pub:netOn};writeLS(ME_KEY,me);
+  /* runs finished before registering belong to this player */
+  if(fresh){records=records.map(r=>r.pid==='0000'?{...r,pid:me.pid,name:n}:r);writeLS(REC_KEY,records)}
+  syncRank();
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   SFX.play('ok');
-  if(afterName==='pro')tutSeen()?prologue():tutOffer();else if(afterName==='tut')startTutorial();else if(afterName==='cont')continueGame();else if(afterName==='daily')dailyIntro();else intro();
+  if(afterName==='daily')dailyIntro();else if(afterName==='rank')showRecords('all');else intro();
 }
 /* chapter number that keeps counting in the endless ending (6, 7, 8 ...) */
 const stageNo=G=>G.stage<STAGES.length?G.stage+1:Math.floor((G.wave-G.sw)/WPS)+1;
@@ -1703,6 +1955,7 @@ async function loadRank(){
   const j=await call(`${NET.db}/rank.json?orderBy=%22score%22&limitToLast=${RANK_MAX}`);
   const rows=Object.entries(j||{}).map(([u,x])=>cleanRow(u,x)).filter(Boolean).sort(better);rankCache={t:Date.now(),rows};return rows;
 }
+const NAMEBOX='<p><button class="primary" id="nameRank">닉네임 정하고 랭킹에 오르기</button></p>';
 const joinBox=()=>'<p>랭킹에 참여하면 닉네임, 플레이어 번호, 무한수련 최고 기록과 오늘의 도전 기록이 모두에게 보여요.</p><button id="join">랭킹 참여하기</button>';
 const OFFLINE='랭킹 서버에 연결하지 못했어요. 인터넷에 연결되면 기록이 자동으로 올라가요.';
 async function fillRanking(box){
@@ -1716,7 +1969,7 @@ async function fillRanking(box){
   }catch(e){if(box.isConnected)box.innerHTML=`<p>${OFFLINE}</p><button id="tabAll">다시 불러오기</button>`}
 }
 async function rankLine(){
-  const box=$('rankLine');if(!netOn||!box||!me)return;if(!me.pub){box.innerHTML=joinBox();return}
+  const box=$('rankLine');if(!netOn||!box)return;if(!me){box.innerHTML=NAMEBOX;return}if(!me.pub){box.innerHTML=joinBox();return}
   box.innerHTML='<p>전체 랭킹에 올리는 중이에요…</p>';
   try{if(!await syncRank())throw 0;const i=(await loadRank()).findIndex(x=>x.uid===net.uid);
     if(box.isConnected)box.innerHTML=i<0?`<p>내 최고 기록은 아직 전체 ${RANK_MAX}위 밖이에요</p>`:`<p>내 최고 기록은 <b>전체 랭킹 ${i+1}위</b>${i?'':' · 지금 1위예요!'}</p>`}
@@ -1762,7 +2015,7 @@ const wipeAll=()=>queue(async()=>{
     if(net.uid)for(const u of Object.keys(hidden))if(hidden[u].rep)await call(`${NET.db}/report/${u}/${net.uid}.json?auth=${id}`,{method:'DELETE'}).catch(()=>{});
     await call(NET.signUp.replace('accounts:signUp','accounts:delete')+'?key='+NET.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:id})});
   }
-  hidden={};achv={};dexv={};dl=freshDaily();for(const k of[ME_KEY,REC_KEY,NET_KEY,SAVE_KEY,TUT_KEY,HIDE_KEY,ACH_KEY,DEX_KEY,DAILY_KEY,NEWS_KEY,'zodiac_adv'])try{localStorage.removeItem(k)}catch(e){}
+  hidden={};achv={};dexv={};dl=freshDaily();for(const k of[ME_KEY,REC_KEY,NET_KEY,SAVE_KEY,TUT_KEY,HIDE_KEY,ACH_KEY,DEX_KEY,DAILY_KEY,NEWS_KEY,MY_KEY,'zodiac_adv'])try{localStorage.removeItem(k)}catch(e){}
 });
 function askWipe(){
   card(`<h2>내 데이터 삭제</h2><p class="story" id="wipeMsg">닉네임, 플레이어 번호, 저장된 모험, 이 기기의 기록·도전 과제·도감, <b>전체 랭킹과 오늘의 랭킹의 내 기록</b>이 모두 지워져요.<br><b>되돌릴 수 없어요.</b></p>
@@ -1770,7 +2023,7 @@ function askWipe(){
   setBack(()=>intro());
 }
 async function doWipe(b){b.disabled=true;$('wipeMsg').textContent='지우는 중이에요…';
-  try{await wipeAll();me=null;records=[];net={};tok=null;rankCache=null;dCache=null;newGame();toast('모든 데이터를 지웠어요');intro()}
+  try{await wipeAll();me=null;my=null;records=[];net={};tok=null;rankCache=null;dCache=null;newGame();toast('모든 데이터를 지웠어요');intro()}
   catch(e){if(b.isConnected){b.disabled=false;$('wipeMsg').textContent='서버의 기록을 지우지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요. (이 기기의 데이터도 아직 그대로예요)'}}}
 function askLeave(){card('<h2>랭킹에서 내 기록 지우기</h2><p id="leaveMsg">전체 랭킹에서 내 닉네임과 기록을 지울까요? 이 기기의 기록은 그대로 남고, 나중에 다시 참여할 수 있어요.</p><div class="row"><button class="primary" id="leaveYes">지우기</button><button id="recs">취소</button></div>')}
 async function doLeave(b){b.disabled=true;try{await leaveRank();if(b.isConnected)showRecords()}catch(e){if(b.isConnected){b.disabled=false;$('leaveMsg').textContent='지우지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}}}
@@ -1866,7 +2119,7 @@ async function fillDaily(box){
   }catch(e){if(box.isConnected)box.innerHTML=`<p>${OFFLINE}</p><button id="dRank">다시 불러오기</button>`}
 }
 async function dRankLine(){
-  const box=$('rankLine');if(!netOn||!box||!me)return;if(!me.pub){box.innerHTML=joinBox();return}
+  const box=$('rankLine');if(!netOn||!box)return;if(!me){box.innerHTML=NAMEBOX;return}if(!me.pub){box.innerHTML=joinBox();return}
   box.innerHTML='<p>오늘의 랭킹에 올리는 중이에요…</p>';
   try{if(!await syncDaily())throw 0;const i=(await loadDaily()).findIndex(x=>x.uid===net.uid);
     if(box.isConnected)box.innerHTML=i<0?`<p>오늘 내 최고 기록은 아직 ${RANK_MAX}위 밖이에요</p>`:`<p>오늘의 랭킹 <b>${i+1}위</b>${i?'':' · 지금 1위예요!'}</p>`}
@@ -1928,6 +2181,41 @@ function showDex(){
     else{b.innerHTML='<span class="pn">?</span><b>???</b><small>아직 만나지 못했어요</small>';b.disabled=true}
     $('dexBox').appendChild(b)});
 }
+/* the 궁합 wheel: twelve animals in a clock circle, so 상충 pairs face each other, 육합 pairs are parallel lines and 삼합 teams are triangles.
+   opened from the chip under the board (pauses the game) or from the menu */
+let relT=-1,relTri=false;
+function showRel(direct){
+  if(direct){g.paused=true;hud();$('toast').className='toast'}
+  relT=direct&&sel>=0&&g.board[sel]?g.board[sel].t:-1;relTri=false;
+  card(`<h2>띠 궁합표</h2><div class="rtab" role="group" aria-label="볼 궁합"><button id="rtPair">♥ 육합 · ⚡ 상충</button><button id="rtTri">삼합</button></div>
+    <div class="wheel" id="wheel"><svg viewBox="0 0 100 100" aria-hidden="true" id="whLines"></svg><svg viewBox="0 0 100 100" aria-hidden="true" id="whTop"></svg></div>
+    <div id="relMsg" class="rmsg" aria-live="polite"></div>
+    <p class="best">금색 테두리는 지금 우리 팀이에요 · 바로 옆은 위·아래·왼쪽·오른쪽, 대각선은 괜찮아요</p>
+    <div class="row"><button class="primary" id="${direct?'no':'toMenu'}">${direct?'계속하기':'메뉴로'}</button></div>`);
+  TYPES.forEach((T,t)=>{const b=document.createElement('button'),[x,y]=whXY(t);b.className='wh'+(g.unlocked.includes(t)?' own':'');b.dataset.w=t;b.style.left=x+'%';b.style.top=y+'%';b.append(animalCanvas(t,36),T.n);$('wheel').appendChild(b)});
+  drawRel();setBack(direct?resume:()=>pauseMenu());
+}
+const whXY=t=>{const a=(t*30-90)*Math.PI/180;return[50+41*Math.cos(a),50+41*Math.sin(a)]};
+function drawRel(){
+  const t=relT,P=t>=0?partner(PAIR,t):-1,X=t>=0?partner(CLASH,t):-1,K=t>=0?trioOf(t):-1,out=[],top=[];
+  const ln=(a,b,c,w,dash)=>{const p=whXY(a),q=whXY(b);out.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}"${dash?' stroke-dasharray="2.4 1.8"':''}/>`)};
+  const tx=(a,b,s,c)=>{const p=whXY(a),q=whXY(b),x=(p[0]+q[0])/2,y=(p[1]+q[1])/2,R=t<0?3.6:4.6;top.push(`<circle cx="${x}" cy="${y}" r="${R}" fill="#1b1020" stroke="${c}" stroke-width=".6"/><text x="${x}" y="${y+R*.42}" font-size="${R*1.22}" text-anchor="middle" fill="${c}">${s}</text>`)};
+  const tri=(k,f,w)=>out.push(`<polygon points="${TRIO[k].m.map(m=>whXY(m).join()).join(' ')}" fill="${TRIO[k].c}" fill-opacity="${f}" stroke="${TRIO[k].c}" stroke-width="${w}"/>`);
+  if(t>=0){tri(K,.14,1);ln(t,X,'#ff5a4a',2.2,true);ln(t,P,'#ff6f9a',2.6);tx(t,X,'⚡','#ffb03a');tx(t,P,'♥','#ff9ab8')} // one animal: only its own three relations
+  else if(relTri)TRIO.forEach((T,k)=>tri(k,.05,1));
+  else{for(const [a,b] of CLASH)ln(a,b,'#b8453c',.8,true);for(const [a,b] of PAIR){ln(a,b,'#ff6f9a',1.1);tx(a,b,'♥','#ff9ab8')}tx(0,6,'⚡','#ffb03a')}
+  $('whLines').innerHTML=out.join('');$('whTop').innerHTML=top.join('');
+  $('wheel').querySelectorAll('.wh').forEach(b=>{const n=+b.dataset.w,k=t<0?'':n===t?'me':n===P?'hap':n===X?'chung':trioOf(n)===K?'sam':'dim',o=b.querySelector('em');if(o)o.remove();
+    b.className='wh'+(g.unlocked.includes(n)?' own':'')+(k?' '+k:'');b.setAttribute('aria-pressed',n===t);
+    if(k&&k!=='dim'){const e=document.createElement('em');e.textContent={me:'선택',hap:'♥ 육합',chung:'⚡ 상충',sam:'삼합'}[k];if(k==='sam')e.style.background=TRIO[K].c;b.appendChild(e)}});
+  for(const [id,v] of [['rtPair',!relTri],['rtTri',relTri]]){$(id).classList.toggle('on',v&&t<0);$(id).setAttribute('aria-pressed',v&&t<0)}
+  const box=$('relMsg');
+  if(t<0){box.innerHTML=relTri?'<span>세모로 이어진 셋이 모이면 힘이 깨어나요</span><small>전장 어디에 있어도 괜찮아요</small>'
+    :'<span style="color:#ff9ab8">♥ 분홍 선 = 육합 · 옆에 두면 피해 +25%</span><span style="color:#ff8a7c">⚡ 마주 보면 = 상충 · 옆이면 피해 -20%</span>';box.innerHTML+='<small>👆 동물을 누르면 누구와 잘 맞는지 나와요</small>';return}
+  const T=TRIO[K],o=T.m.filter(x=>x!==t),row=(c,ks,tag,txt)=>`<div class="rr" style="--c:${c}"><span class="ra">${ks.map(x=>`<i data-a="${x}"></i>`).join('')}</span><p><b>${tag} ${names(ks)}</b>${txt}</p></div>`;
+  box.innerHTML=`<h3>${TYPES[t].n}의 궁합</h3>`+row('#ff6f9a',[P],'♥ 육합','바로 옆에 두면 둘 다 피해 +25%')+row('#ff5a4a',[X],'⚡ 상충','바로 옆이면 둘 다 피해 -20%')+row(T.c,o,`${T.h} 삼합`,`셋이 모이면 ${T.d}`);
+  box.querySelectorAll('[data-a]').forEach(e=>e.appendChild(animalCanvas(+e.dataset.a,38)));
+}
 function showDexOne(t){
   const T=TYPES[t],A=ANIM[T.k],m=dexv[t]||1;
   card(`<div class="ch">띠 도감 · 최고 등급 ${GRADE[m]}</div><h2>${T.n}</h2><div id="evoBox" style="margin:0 0 10px;text-align:center"></div>
@@ -1973,12 +2261,22 @@ $('cardIn').addEventListener('click',e=>{
   const rw=e.target.closest('.rw');if(rw&&picking)return chooseReward(rw.dataset.rw);
   if(id==='back'&&cardBack)return cardBack();
   if(id==='toHome'){saveNow();newGame();intro();return}
-  if(id==='toPro'){if(!me)askName('pro');else if(!tutSeen())tutOffer();else prologue()}
-  if(id==='tutYes'){if(me)startTutorial();else askName('tut')}
-  if(id==='tutNo'){writeLS(TUT_KEY,'skip');prologue()}
-  if(id==='tutGo'){newGame();prologue()}
+  const zp=e.target.closest('.zp');if(zp)return zPicked(+zp.dataset.z);
+  if(id==='toPro'||id==='tutGo')return goAdventure();
+  if(id==='tutYes')startTutorial();
+  if(id==='gh'||id==='ghB'||id==='bdAgain')return askBirth();
+  if(id==='relM')return showRel(false);
+  const wh=e.target.closest('.wh');if(wh){const t=+wh.dataset.w;relT=relT===t?-1:t;if(relT>=0)SFX.play('voice',t,1);return drawRel()}
+  if(id==='rtPair'||id==='rtTri'){relTri=id==='rtTri';relT=-1;return drawRel()}
+  if(id==='ghQ')return myT()<0?askMy('gh'):askFriend();
+  if(id==='myCh')askMy('home');
+  if(id==='ghShare')return shareGh(e.target);
+  if(id==='ghMore')askFriend();
+  if(id==='ghMe'){zFriend=zNext==='friend'&&$('zBox')?-1:ghNow.b;askMy('me')}
+  if(id==='ghGo'){if(ghNow.text){my={t:ghNow.a};writeLS(MY_KEY,my)}return firstRun(ghNow.b)}
+  if(id==='nameRank')askName('rank');
   if(id==='tutStay'){closeCard();g.paused=false;hud()}
-  if(id==='pickRec'&&picking){picking.sel=[0,1,4,8].filter(t=>!g.unlocked.includes(t)).slice(0,START_PICK);pickHints();const b=$('pickGo');b.disabled=picking.sel.length!==START_PICK;b.textContent='이 넷으로 모험 떠나기';SFX.play('ok');b.scrollIntoView({block:'nearest'})}
+  if(id==='pickRec'&&picking){picking.sel=myTeam(myT());return goPicked()}
   if(id==='rename')askName('home');
   if(id==='recs')showRecords();
   if(id==='tabAll')showRecords('all');
@@ -2005,9 +2303,8 @@ $('cardIn').addEventListener('click',e=>{
   if(id==='wipeYes')doWipe(e.target);
   if(id==='back2'&&cardBack)return cardBack();
   if(id==='home'){if(g.over)newGame();intro()}
-  if(id==='toSt')pickStart();
-  if(id==='cont')me?continueGame():askName('cont');
-  if(id==='pickGo'){const old=loadSave();if(old&&old.g.stage>=STAGES.length)addRecord(old.g,false,'quit');commitPick();stageIntro();saveGame('intro')}
+  if(id==='cont')continueGame();
+  if(id==='pickGo')return goPicked();
   if(id==='goSt'){closeCard();takeSnap();g.leaked=false;g.state='wait';g.timer=g.stage===0?10:8;banner(`${g.stage+1}장 · ${STAGES[g.stage].n}`);if(g.stage===0)toast('띠 소환 버튼(또는 스페이스바)으로 첫 동물을 뽑아 보세요');hud(true);saveGame('play')}
   if(id==='nextSt'){if(!picking||!rewardReady())return;commitPick();if(lastStage())return startEndless();g.stage++;g.sw=0;g.clr=null;enterStage();stageIntro();saveGame('intro')}
   if(id==='retry')retry();
@@ -2016,21 +2313,22 @@ $('cardIn').addEventListener('click',e=>{
   if(id==='again'||id==='yes'){if(!g.practice)clearSave();newGame();intro()}
   if(id==='no'){closeCard();g.paused=false;hud()}
 });
-$('cardIn').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='nameForm')submitName()});
+$('cardIn').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='nameForm')submitName();if(e.target.id==='bdForm')submitBirth()});
+$('cardIn').addEventListener('input',e=>{const m=/^b[dc]([01])$/.exec(e.target.id);if(m)birthEcho(+m[1])});
 $('summon').addEventListener('click',summon);
 $('amerge').addEventListener('click',autoMerge);
 $('speed').addEventListener('click',()=>{speed=speed===1?2:speed===2?3:1;$('speed').textContent=`${speed}배속`});
 $('pause').addEventListener('click',()=>{if(g.state==='story'||g.over)return;g.paused=!g.paused;hud()});
 $('menu').addEventListener('click',()=>{if(g.state!=='story'&&!g.over&&!tut)pauseMenu()});
 function askRestart(){
-  const end=g.stage>=STAGES.length&&!g.practice,dy=!!g.daily;card(`<h2>${dy?'오늘의 도전 그만하기':end?'무한수련 끝내기':g.practice?'연습 끝내기':'새 모험'}</h2><p>${dy?'여기서 멈추고 지금까지 막은 웨이브를 기록할까요?':end?'여기서 끝내고 지금까지의 기록을 남길까요?':g.practice?'연습 판을 끝내고 처음 화면으로 갈까요? 저장된 모험은 그대로예요.':'지금 모험을 버리고 프롤로그부터 다시 시작할까요?'}</p><div class="row"><button class="primary" id="yes">${dy?'멈추고 기록하기':end?'끝내고 기록하기':g.practice?'끝내기':'새로 시작'}</button><button id="no">계속하기</button></div>`);setBack(pauseMenu)}
+  const end=g.stage>=STAGES.length&&!g.practice,dy=!!g.daily;card(`<h2>${dy?'오늘의 도전 그만하기':end?'무한수련 끝내기':g.practice?'연습 끝내기':'새 모험'}</h2><p>${dy?'여기서 멈추고 지금까지 막은 웨이브를 기록할까요?':end?'여기서 끝내고 지금까지의 기록을 남길까요?':g.practice?'연습 판을 끝내고 처음 화면으로 갈까요? 저장된 모험은 그대로예요.':'지금 모험을 버리고 처음부터 다시 시작할까요?'}</p><div class="row"><button class="primary" id="yes">${dy?'멈추고 기록하기':end?'끝내고 기록하기':g.practice?'끝내기':'새로 시작'}</button><button id="no">계속하기</button></div>`);setBack(pauseMenu)}
 const resume=()=>{fromMenu=false;closeCard();g.paused=false;hud()};
 /* in-game menu: the ☰ button, the phone's back button, or Esc. The battle is paused while it is open */
 function pauseMenu(){
   g.paused=true;fromMenu=true;hud();$('toast').className='toast';
   const end=g.stage>=STAGES.length&&!g.practice,b=(id,t,v,off)=>`<button id="${id}"${off?' class="off"':''}>${t}${v?`<small>${v}</small>`:''}</button>`;
   card(`<h2>메뉴</h2><div class="row"><button class="primary big" id="no">계속하기</button></div>
-    <div class="mgrid">${b('ach','🏅 도전 과제',`${achN()}/${ACH.length} 달성`)}${b('dex','📖 띠 도감',`${dexN()}/12 만남`)}
+    <div class="mgrid">${b('ach','🏅 도전 과제',`${achN()}/${ACH.length} 달성`)}${b('dex','📖 띠 도감',`${dexN()}/12 만남`)}${b('relM','💞 띠 궁합표','육합 · 상충 · 삼합')}
       <p class="mh">소리와 화면</p>${b('sndM','효과음','-')}${b('bgmM','음악','-')}${b('feelBtn','화면 효과','-')}${b('gfxBtn','그림','-')}
       <p class="mh">모험</p>${b('mNew',g.daily?'오늘의 도전 그만하기':end?'무한수련 끝내기':g.practice?'연습 끝내기':'새 모험')}${b('toHome','처음 화면으로')}</div>
     <p class="best">${g.daily?'오늘의 도전은 저장되지 않아요. 처음 화면으로 가면 이번 도전은 끝나요':g.practice?'연습 판은 저장되지 않아요':'처음 화면으로 가도 마지막으로 막아낸 웨이브까지 저장돼 있어요'}</p>`);
@@ -2059,9 +2357,10 @@ function closeUps(){if(!document.body.classList.contains('upopen'))return;docume
 ['speed','pause','menu','upOpen','upClose'].forEach(id=>$(id).addEventListener('click',()=>SFX.play('tap')));
 $('upOpen').addEventListener('click',openUps);
 $('upClose').addEventListener('click',closeUps);
+$('syn').addEventListener('click',e=>{if(e.target.closest('#relOpen')&&!tut&&!g.over&&g.state!=='story'){SFX.play('tap');showRel(true)}});
 $('coachSkip').addEventListener('click',()=>{SFX.play('tap');tutDone(false)});
 $('coachNext').addEventListener('click',()=>{SFX.play('tap');tutNext()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')return hwBack();if(e.target.tagName==='INPUT')return;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')return hwBack();if(/^(INPUT|SELECT)$/.test(e.target.tagName))return;
   if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;if(e.key===' '){e.preventDefault();summon()}});
 
 let last=performance.now(),hudAt=0;
@@ -2072,11 +2371,12 @@ function loop(now){
   draw();if(now-hudAt>120){hudAt=now;hud()}if(tut)placeCoach();requestAnimationFrame(loop);
 }
 const withBack=(fn,back)=>function(...a){const out=fn.apply(this,a);setBack(back);return out};
-tutOffer=withBack(tutOffer,()=>intro());prologue=withBack(prologue,()=>intro());pickStart=withBack(pickStart,()=>prologue());
+askMy=withBack(askMy,()=>zNext==='me'?ghAgain():intro());askFriend=withBack(askFriend,()=>intro());showGh=withBack(showGh,()=>intro());askBirth=withBack(askBirth,()=>intro());showSaju=withBack(showSaju,()=>askBirth());pickStart=withBack(pickStart,()=>intro());
 stageIntro=withBack(stageIntro,()=>intro());askName=withBack(askName,()=>intro());showRecords=withBack(showRecords,()=>intro());showNews=withBack(showNews,()=>intro());askLeave=withBack(askLeave,()=>showRecords('all'));askFlag=withBack(askFlag,()=>flagBack());
 dailyIntro=withBack(dailyIntro,()=>intro());showDaily=withBack(showDaily,()=>dailyIntro());showDex=withBack(showDex,()=>fromMenu?pauseMenu():intro());showDexOne=withBack(showDexOne,()=>showDex());showAch=withBack(showAch,()=>fromMenu?pauseMenu():intro());
 {const sv=loadSave();dex([...(sv?sv.g.unlocked:[]),...records.flatMap(r=>r.team||[])])}
 newGame();resize();intro();syncRank();syncDaily();requestAnimationFrame(loop);
+openInvite();
 })();
 </script>
 
