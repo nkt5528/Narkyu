@@ -48,26 +48,27 @@ canvas{display:block;touch-action:none}
 /* =========================================================
    꽉막힌 정류장 — 차 빼기 + 색 맞춰 태우기 퍼즐 프로토타입
    규칙
-   - 주차장의 차를 누르면 화살표 방향으로 나간다. 앞이 막히면 부딪히고 돌아온다.
+   - 주차장의 차는 아무 위치·아무 각도에나 놓일 수 있다 (격자 X, 회전된 사각형).
+   - 차를 누르면 화살표 방향으로 직진해 나간다. 앞에 무엇이 있으면 부딪히고 돌아온다.
    - 나간 차는 대기 칸으로 간다. 줄 맨 앞 손님은 같은 색 차에 탄다.
    - 차가 꽉 차면 떠나고 칸이 빈다. 칸이 다 찼는데 맨 앞 손님이 탈 차가 없으면 실패.
-   - 회색 '?' 차는 앞길이 뚫리기 전까지 색을 모른다.
+   - 연기에 덮인 차는 앞길이 뚫리기 전까지 색을 모른다(화살표는 보인다).
+   - 노란 핀은 길을 막는다. 고리를 누르면 뽑힌다.
    ========================================================= */
 const W = 420, H = 820;
-const CS = 50;                 // 주차장 한 칸 크기
-const COLS = 7, ROWS = 8;
-const GX = (W - COLS * CS) / 2, GY = 400;
+const BX0 = 12, BX1 = 408, BY0 = 392, BY1 = 808;          // 주차장 영역
+const BCX = (BX0 + BX1) / 2, BCY = (BY0 + BY1) / 2;
+let U = 26;                                                // 배치 단위 (차 폭 + 틈). 레벨이 오를수록 작아져 더 빽빽해진다
 const SLOT_Y = 315, SLOT_W = 50, SLOT_X0 = (W - 8 * SLOT_W) / 2 + SLOT_W / 2;
-const SLOT_LEN = 64, SLOT_WID = 32;
+const SLOT_LEN = 64, SLOT_WID = 30;
 const MAX_SLOTS = 7;           // 일반 칸 최대 (VIP 칸 제외)
 const PALETTE = [
   ['#ef4444','#b91c1c'], ['#3b82f6','#1d4ed8'], ['#22c55e','#15803d'], ['#facc15','#ca8a04'],
   ['#a855f7','#7e22ce'], ['#f97316','#c2410c'], ['#22d3ee','#0891b2'], ['#ec4899','#be185d'],
   ['#8b5a2b','#5c3a1a'], ['#0f766e','#064e46']
 ];
-const SIZES = [ {len:2, cap:4}, {len:3, cap:6}, {len:4, cap:10} ];
-const DIRS = { U:[0,-1], D:[0,1], L:[-1,0], R:[1,0] };
-const ANG  = { U:-Math.PI/2, D:Math.PI/2, L:Math.PI, R:0 };
+const SIZES = [ {k:2, cap:4}, {k:3, cap:6}, {k:4, cap:10} ];   // k = 길이(단위 수)
+const BIG = 1400;
 
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const $ = id => document.getElementById(id);
@@ -75,51 +76,123 @@ const $ = id => document.getElementById(id);
 // ---------- 난수 ----------
 function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
-// ---------- 손님 줄 경로 (위쪽 구불구불 길) ----------
+// ---------- 회전된 사각형(OBB) 충돌 ----------
+function obb(x, y, a, hl, hw){ return { x, y, c:Math.cos(a), s:Math.sin(a), hl, hw }; }
+function proj(o, ax, ay){ return [o.x*ax + o.y*ay, o.hl*Math.abs(o.c*ax + o.s*ay) + o.hw*Math.abs(-o.s*ax + o.c*ay)]; }
+function overlap(o1, o2){
+  for (const [ax, ay] of [[o1.c,o1.s],[-o1.s,o1.c],[o2.c,o2.s],[-o2.s,o2.c]]){
+    const [c1, r1] = proj(o1, ax, ay), [c2, r2] = proj(o2, ax, ay);
+    if (Math.abs(c1 - c2) >= r1 + r2) return false;
+  }
+  return true;
+}
+function inObb(px, py, o, pad){ const dx = px - o.x, dy = py - o.y; return Math.abs(dx*o.c + dy*o.s) <= o.hl + pad && Math.abs(-dx*o.s + dy*o.c) <= o.hw + pad; }
+const REGION = obb(BCX, BCY, 0, (BX1 - BX0) / 2, (BY1 - BY0) / 2);
+function insideRegion(o){ // 네 꼭짓점이 모두 영역 안
+  for (const [u, w] of [[1,1],[1,-1],[-1,1],[-1,-1]]){
+    const x = o.x + o.c*o.hl*u - o.s*o.hw*w, y = o.y + o.s*o.hl*u + o.c*o.hw*w;
+    if (x < BX0 || x > BX1 || y < BY0 || y > BY1) return false;
+  }
+  return true;
+}
+// 차 몸체 (pad: 양수면 여유, 음수면 살짝 줄여서 맞닿는 건 허용)
+function body(v, pad = -0.5, s = 0){ const c = Math.cos(v.a), sn = Math.sin(v.a); return obb(v.bx + c*s, v.by + sn*s, v.a, v.L/2 + pad, v.Wd/2 + pad); }
+// 앞으로 s만큼 쓸고 지나가는 영역
+function swept(v, s){ const c = Math.cos(v.a), sn = Math.sin(v.a); return obb(v.bx + c*s/2, v.by + sn*s/2, v.a, v.L/2 + s/2 - .5, v.Wd/2 - .5); }
+function pinBox(p){ return obb(p.x, p.y, p.a, p.len/2, 7); }
+
+// ---------- 손님 줄 경로 ----------
 const PATH = [[210,240],[40,240],[40,30],[380,30],[380,180],[110,180],[110,105],[310,105]];
 const SEG = []; let PATH_LEN = 0;
 for (let i = 0; i < PATH.length - 1; i++){ const [x1,y1]=PATH[i],[x2,y2]=PATH[i+1]; const l=Math.hypot(x2-x1,y2-y1); SEG.push({x1,y1,x2,y2,l,s:PATH_LEN}); PATH_LEN+=l; }
 function pathAt(d){ for (const s of SEG){ if (d <= s.s + s.l){ const t=(d-s.s)/s.l; return [s.x1+(s.x2-s.x1)*t, s.y1+(s.y2-s.y1)*t]; } } return null; }
 const SPACING = 13;
 
-// ---------- 상태 ----------
-let S;   // 현재 레벨 상태
-let level = +(localStorage.getItem('jamstop.level') || 1);
+// ---------- 레벨 모양 ----------
+// lattice: 회전 각도 theta인 보이지 않는 칸 위에 차를 놓되, mask 모양 안에만.  scatter: 완전히 자유 배치.
+const MASKS = {
+  full:   () => true,
+  ring:   (u, v) => Math.max(Math.abs(u), Math.abs(v)) > .4,
+  blocks: (u, v) => Math.abs(v) > .14 && Math.abs(u) < .98,
+  cross:  (u, v) => Math.abs(u) < .42 || Math.abs(v) < .42,
+  holes:  (u, v) => !(Math.abs(u) < .32 && Math.abs(v) < .32) && !(Math.abs(u) > .7 && Math.abs(v) > .7),
+};
+const STYLES = [
+  { name:'격자',       kind:'lattice', theta:0,          mask:'full' },
+  { name:'흩어진 주차', kind:'scatter' },
+  { name:'다이아몬드',  kind:'lattice', theta:Math.PI/4,  mask:'ring',   pins:true },
+  { name:'두 구역',     kind:'lattice', theta:0,          mask:'blocks', pins:true },
+  { name:'기울어진 판', kind:'lattice', theta:.27,        mask:'full' },
+  { name:'흩어진 주차', kind:'scatter', pins:true },
+  { name:'십자',        kind:'lattice', theta:0,          mask:'cross',  pins:true },
+  { name:'구멍 난 판',  kind:'lattice', theta:-Math.PI/4, mask:'holes' },
+];
+
+function makeSampler(st, r, bigChance){
+  const pickSize = () => { const x = r(); return x < bigChance ? SIZES[2] : x < .55 ? SIZES[1] : SIZES[0]; };
+  if (st.kind === 'scatter'){
+    return () => { const sz = pickSize(); return { ...sz, x: BX0 + r()*(BX1-BX0), y: BY0 + r()*(BY1-BY0), a: r()*Math.PI*2 }; };
+  }
+  const th = st.theta, ct = Math.cos(th), sn = Math.sin(th), f = Math.abs(ct) + Math.abs(sn);
+  const cols = Math.floor((BX1 - BX0) / (U * f)), rows = Math.floor((BY1 - BY0) / (U * f));
+  const mask = MASKS[st.mask];
+  return () => {
+    const sz = pickSize(), horiz = r() < .5;
+    const i = Math.floor(r() * (horiz ? cols - sz.k + 1 : cols)), j = Math.floor(r() * (horiz ? rows : rows - sz.k + 1));
+    for (let q = 0; q < sz.k; q++){ const ci = horiz ? i + q : i, cj = horiz ? j : j + q; if (!mask((ci + .5) / cols * 2 - 1, (cj + .5) / rows * 2 - 1)) return null; }
+    const lx = horiz ? (i + sz.k/2 - cols/2) * U : (i + .5 - cols/2) * U;
+    const ly = horiz ? (j + .5 - rows/2) * U : (j + sz.k/2 - rows/2) * U;
+    const a = th + (horiz ? (r() < .5 ? 0 : Math.PI) : (r() < .5 ? Math.PI/2 : -Math.PI/2));
+    return { ...sz, x: BCX + lx*ct - ly*sn, y: BCY + lx*sn + ly*ct, a };
+  };
+}
 
 function genLevel(n){
   const r = rng(n * 9973 + 17);
+  const st = STYLES[(n - 1) % STYLES.length];
   const nColors = Math.min(3 + Math.floor(n / 2), PALETTE.length);
-  const target = Math.min(7 + n * 2, 24);
-  const bigChance = Math.min(0.1 + n * 0.03, 0.35);
-  let best = null;
-  for (let tries = 0; tries < 30; tries++){
+  U = Math.max(24, 36 - n);
+  const target = Math.min(12 + n * 2, st.kind === 'scatter' ? 30 : 40);
+  const bigChance = Math.min(.1 + n * .03, .35);
+  const sample = makeSampler(st, r, bigChance);
+  let best = [];
+  for (let tries = 0; tries < 12 && best.length < target; tries++){
     const placed = [];
-    const occ = Array.from({length:ROWS}, () => Array(COLS).fill(null));
-    for (let a = 0; a < 3000 && placed.length < target; a++){
-      const roll = r();
-      const sz = roll < bigChance ? SIZES[2] : roll < 0.55 ? SIZES[1] : SIZES[0];
-      const horiz = r() < 0.5;
-      const dir = horiz ? (r() < 0.5 ? 'L' : 'R') : (r() < 0.5 ? 'U' : 'D');
-      const c = Math.floor(r() * (horiz ? COLS - sz.len + 1 : COLS));
-      const rr = Math.floor(r() * (horiz ? ROWS : ROWS - sz.len + 1));
-      const v = { len:sz.len, cap:sz.cap, dir, c, r:rr, horiz };
-      const cells = vCells(v);
-      if (cells.some(([x,y]) => occ[y][x])) continue;
-      // 나중에 놓는 차일수록 먼저 빠진다 → 지금 차의 나가는 길에 기존 차가 없어야 풀 수 있다
-      if (exitPath(v).some(([x,y]) => occ[y][x])) continue;
-      for (const [x,y] of cells) occ[y][x] = v;
+    for (let a = 0; a < 5000 && placed.length < target; a++){
+      const c = sample(); if (!c) continue;
+      const v = { k:c.k, cap:c.cap, bx:c.x, by:c.y, a:c.a, L:c.k*U - 5, Wd:U - 5 };
+      if (!insideRegion(body(v, 0))) continue;
+      const me = body(v, 1);
+      if (placed.some(o => overlap(me, body(o, 1)))) continue;
+      // 나중에 놓는 차일수록 먼저 빠진다 → 지금 차가 나가는 길에 기존 차가 없어야 풀 수 있다
+      const path = swept(v, BIG);
+      if (placed.some(o => overlap(path, body(o)))) continue;
       placed.push(v);
     }
-    if (!best || placed.length > best.length) best = placed;
-    if (placed.length >= target) break;
+    if (placed.length > best.length) best = placed;
   }
   const order = best.slice().reverse();    // 풀이가 보장되는 빼는 순서
   order.forEach((v, i) => {
     v.id = i; v.color = Math.floor(r() * nColors);
-    v.mystery = n >= 3 && r() < Math.min(0.15 + n * 0.02, 0.4);
+    v.mystery = n >= 3 && r() < Math.min(.15 + n * .02, .4);
     v.revealed = !v.mystery;
   });
-  // 손님 줄: 빼는 순서대로 최대 W대가 동시에 '열려' 있고, 그 차들 색이 덩어리로 섞여 나온다
+  // 핀: 차 사이 빈 곳에, 적어도 한 대의 길을 막도록. 언제든 뽑을 수 있으니 풀이에는 영향 없음
+  const pins = [];
+  if (st.pins){
+    const nPins = Math.min(1 + Math.floor(n / 6), 3);
+    for (let a = 0; a < 3000 && pins.length < nPins; a++){
+      const base = st.kind === 'lattice' ? st.theta : 0;
+      const p = { x: BX0 + r()*(BX1-BX0), y: BY0 + r()*(BY1-BY0), a: base + Math.floor(r()*4) * Math.PI/2, len: 80 + r()*70, state:'in', t:0 };
+      const box = pinBox(p);
+      if (!insideRegion(box)) continue;
+      const pad = obb(box.x, box.y, p.a, box.hl + 3, box.hw + 3);
+      if (order.some(v => overlap(pad, body(v, 1))) || pins.some(q => overlap(pad, pinBox(q)))) continue;
+      if (!order.some(v => overlap(box, swept(v, BIG)))) continue;
+      pins.push(p);
+    }
+  }
+  // 손님 줄: 빼는 순서대로 최대 Wn대가 동시에 '열려' 있고, 그 차들 색이 덩어리로 섞여 나온다
   const Wn = n < 3 ? 2 : 3;
   const rem = order.map(v => v.cap);
   let active = [], next = 0; const queue = [];
@@ -131,58 +204,69 @@ function genLevel(n){
     rem[id] -= chunk;
     if (!rem[id]){ active.splice(k, 1); if (next < order.length) active.push(next++); }
   }
-  return { vehicles: order, queue };
+  return { vehicles: order, pins, queue, style: st.name };
 }
 
-function vCells(v){ const out=[]; for (let i=0;i<v.len;i++) out.push(v.horiz ? [v.c+i, v.r] : [v.c, v.r+i]); return out; }
-function front(v){ return { U:[v.c,v.r], L:[v.c,v.r], R:[v.c+v.len-1,v.r], D:[v.c,v.r+v.len-1] }[v.dir]; }
-function exitPath(v){ const [dx,dy]=DIRS[v.dir]; let [x,y]=front(v); const out=[]; x+=dx; y+=dy; while (x>=0&&x<COLS&&y>=0&&y<ROWS){ out.push([x,y]); x+=dx; y+=dy; } return out; }
-function gridCenter(v){ return v.horiz ? [GX + (v.c + v.len/2) * CS, GY + (v.r + .5) * CS] : [GX + (v.c + .5) * CS, GY + (v.r + v.len/2) * CS]; }
 function slotPos(i){ return [SLOT_X0 + i * SLOT_W, SLOT_Y]; }
+
+// ---------- 상태 ----------
+let S;
+let level = +(localStorage.getItem('jamstop.level') || 1);
 
 function startLevel(n){
   level = n; localStorage.setItem('jamstop.level', n);
   const L = genLevel(n);
   S = {
-    vehicles: L.vehicles, queue: L.queue, total: L.queue.length,
-    occ: null, slots: Array(MAX_SLOTS + 1).fill(null), // 0번 = VIP 칸
+    vehicles: L.vehicles, pins: L.pins, queue: L.queue, total: L.queue.length, style: L.style,
+    slots: Array(MAX_SLOTS + 1).fill(null), // 0번 = VIP 칸
     open: 5, vip: 1, extra: 1, vipMode: false,
     flyers: [], shift: 0, boardTimer: 0, state: 'play', fx: []
   };
-  for (const v of S.vehicles){
-    const [x,y] = gridCenter(v);
-    Object.assign(v, { state:'grid', x, y, a:ANG[v.dir], plen:v.len*CS-8, pwid:CS-12, filled:0, reserved:0, slot:-1, anim:null, flash:0 });
-  }
-  rebuildOcc(); revealCheck(); hideOverlay(); syncUI();
+  for (const v of S.vehicles) Object.assign(v, { state:'grid', x:v.bx, y:v.by, plen:v.L, pwid:v.Wd, filled:0, reserved:0, slot:-1, anim:null, flash:0 });
+  revealCheck(); hideOverlay(); syncUI();
 }
 
-function rebuildOcc(){
-  S.occ = Array.from({length:ROWS}, () => Array(COLS).fill(null));
-  for (const v of S.vehicles) if (v.state === 'grid') for (const [x,y] of vCells(v)) S.occ[y][x] = v;
+function obstacles(except){
+  const out = [];
+  for (const v of S.vehicles) if (v !== except && v.state === 'grid') out.push({ who:v, box:body(v) });
+  for (const p of S.pins) if (p.state === 'in') out.push({ who:p, box:pinBox(p) });
+  return out;
+}
+// 앞길에서 처음 부딪히는 것과 그때까지 갈 수 있는 거리 (없으면 null)
+function firstHit(v){
+  const obs = obstacles(v).filter(o => overlap(swept(v, BIG), o.box));
+  if (!obs.length) return null;
+  let lo = 0, hi = BIG;
+  for (let i = 0; i < 22; i++){ const m = (lo + hi) / 2; if (obs.some(o => overlap(swept(v, m), o.box))) hi = m; else lo = m; }
+  const who = obs.find(o => overlap(swept(v, hi + .5), o.box)) || obs[0];
+  return { s: lo, who: who.who };
 }
 function revealCheck(){
-  for (const v of S.vehicles) if (v.state === 'grid' && !v.revealed && exitPath(v).every(([x,y]) => !S.occ[y][x])) { v.revealed = true; v.flash = 1; }
+  for (const v of S.vehicles) if (v.state === 'grid' && !v.revealed && !firstHit(v)){ v.revealed = true; v.flash = 1; }
 }
 
 // ---------- 입력 ----------
+function pick(px, py){
+  let best = null, bd = 1e9;
+  const consider = (who, box, pad) => { if (inObb(px, py, box, pad)){ const d = Math.hypot(px - box.x, py - box.y) - (inObb(px, py, box, 0) ? 1000 : 0); if (d < bd){ bd = d; best = who; } } };
+  for (const p of S.pins) if (p.state === 'in'){ const b = pinBox(p); consider(p, b, 8); }
+  for (const v of S.vehicles) if (v.state === 'grid') consider(v, body(v, 0), 5);
+  return best;
+}
 function tapAt(px, py){
   if (S.state !== 'play') return;
-  const c = Math.floor((px - GX) / CS), r = Math.floor((py - GY) / CS);
-  if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return;
-  const v = S.occ[r][c]; if (!v || v.anim) return;
-
+  const t = pick(px, py); if (!t || t.anim) return;
+  if (t.len) return pullPin(t);
+  const v = t;
   if (S.vipMode){ // 막혀 있어도 바로 VIP 칸으로
     if (S.slots[0]) return toast('VIP 칸이 차 있어요');
     S.vipMode = false; S.vip--; syncUI();
     v.revealed = true; sendToSlot(v, 0, true); return;
   }
-  const path = exitPath(v);
-  const hit = path.findIndex(([x,y]) => S.occ[y][x]);
-  if (hit >= 0){ // 막힘: 앞까지 갔다가 튕겨 돌아온다
-    const [bx,by] = path[hit]; const blocker = S.occ[by][bx];
-    const dist = hit * CS + 6; const [dx,dy] = DIRS[v.dir];
-    const ox = v.x, oy = v.y, dur = .14 + hit * .05;
-    v.anim = { t:0, dur:dur*2, step(t){ const k = Math.sin(Math.PI * t); v.x = ox + dx*dist*k; v.y = oy + dy*dist*k; if (t > .5 && !this.hitDone){ this.hitDone = true; blocker.flash = 1; shake(blocker, dx, dy); } }, done(){ v.x = ox; v.y = oy; } };
+  const h = firstHit(v);
+  if (h){ // 막힘: 앞까지 갔다가 튕겨 돌아온다
+    const dist = h.s + 4, c = Math.cos(v.a), sn = Math.sin(v.a), ox = v.x, oy = v.y, dur = .12 + Math.min(h.s, 400) / 900;
+    v.anim = { t:0, dur:dur*2, step(t){ const k = Math.sin(Math.PI * t); v.x = ox + c*dist*k; v.y = oy + sn*dist*k; if (t > .5 && !this.hitDone){ this.hitDone = true; if (!h.who.len){ h.who.flash = 1; shake(h.who, c, sn); } else h.who.t = 1; } }, done(){ v.x = ox; v.y = oy; } };
     return;
   }
   const slot = freeSlot();
@@ -191,19 +275,22 @@ function tapAt(px, py){
 }
 function freeSlot(){ for (let i = 1; i <= S.open; i++) if (!S.slots[i]) return i; return -1; }
 
+function pullPin(p){
+  p.state = 'out'; p.pull = 0; revealCheck();
+}
+
 function sendToSlot(v, slot, lift){
   S.slots[slot] = v; v.slot = slot; v.state = 'moving';
-  rebuildOcc(); revealCheck();
+  revealCheck();
   const [sx, sy] = slotPos(slot);
   const p0 = { x:v.x, y:v.y, a:v.a, plen:v.plen, pwid:v.pwid };
   let p1 = p0, d1 = 0;
   if (!lift){ // 1단계: 화살표 방향으로 주차장 밖까지 직진
-    const [dx,dy] = DIRS[v.dir];
-    const edge = dx>0 ? GX+COLS*CS - v.x : dx<0 ? v.x-GX : dy>0 ? GY+ROWS*CS - v.y : v.y-GY;
-    const dist = edge + v.plen/2 + 10;
-    p1 = { ...p0, x:v.x + dx*dist, y:v.y + dy*dist }; d1 = dist / 1100;
+    let s = 0; while (s < BIG && overlap(body(v, 0, s), REGION)) s += 6;
+    const c = Math.cos(v.a), sn = Math.sin(v.a);
+    p1 = { ...p0, x:v.x + c*s, y:v.y + sn*s }; d1 = Math.min(.5, s / 1100);
   }
-  // 2단계: 대기 칸으로 이동하며 세로로 서고 작아진다
+  // 2단계: 대기 칸으로 날아가며 세로로 서고 작아진다
   let a2 = -Math.PI/2; while (a2 - p1.a > Math.PI) a2 -= 2*Math.PI; while (p1.a - a2 > Math.PI) a2 += 2*Math.PI;
   const p2 = { x:sx, y:sy, a:a2, plen:SLOT_LEN, pwid:SLOT_WID }; const d2 = lift ? .45 : .38;
   v.anim = { t:0, dur:d1 + d2, step(t){
@@ -222,6 +309,7 @@ function update(dt){
     if (v.anim){ const A = v.anim; A.t = Math.min(1, A.t + dt / A.dur); A.step(A.t); if (A.t >= 1){ v.anim = null; A.done(); } }
     if (v.flash > 0) v.flash = Math.max(0, v.flash - dt * 2.5);
   }
+  for (const p of S.pins){ if (p.t > 0) p.t = Math.max(0, p.t - dt * 3); if (p.state === 'out' && p.pull < 1) p.pull = Math.min(1, p.pull + dt * 2.2); }
   S.shift = Math.max(0, S.shift - dt * 9);
 
   // 손님 탑승
@@ -270,54 +358,67 @@ function update(dt){
 // ---------- 그리기 ----------
 function roundRect(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 
+function drawArrow(s){
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(-9*s, -2.3*s); ctx.lineTo(3*s, -2.3*s); ctx.lineTo(3*s, -7*s); ctx.lineTo(11*s, 0); ctx.lineTo(3*s, 7*s); ctx.lineTo(3*s, 2.3*s); ctx.lineTo(-9*s, 2.3*s); ctx.closePath(); ctx.fill(); ctx.stroke();
+}
 function drawVehicle(v){
   const known = v.revealed;
-  const [body, dark] = known ? PALETTE[v.color] : ['#8d94a5', '#5d6475'];
-  const L = v.plen, Wd = v.pwid;
+  const [bodyC, dark] = known ? PALETTE[v.color] : ['#8d94a5', '#5d6475'];
+  const L = v.plen, Wd = v.pwid, rr = Math.min(8, Wd * .35);
   ctx.save(); ctx.translate(v.x, v.y); ctx.rotate(v.a);
-  ctx.fillStyle = 'rgba(0,0,0,.22)'; roundRect(-L/2+3, -Wd/2+4, L, Wd, 9); ctx.fill();   // 그림자
-  ctx.fillStyle = dark; roundRect(-L/2, -Wd/2, L, Wd, 9); ctx.fill();
-  ctx.fillStyle = body; roundRect(-L/2+2, -Wd/2+2, L-4, Wd-6, 8); ctx.fill();
-  // 앞 유리 (진행 방향 = +x)
-  ctx.fillStyle = 'rgba(30,42,68,.85)'; roundRect(L/2-11, -Wd/2+5, 7, Wd-12, 3); ctx.fill();
-  // 옆 창문
+  ctx.fillStyle = 'rgba(0,0,0,.22)'; roundRect(-L/2+2, -Wd/2+3, L, Wd, rr); ctx.fill();   // 그림자
+  ctx.fillStyle = dark; roundRect(-L/2, -Wd/2, L, Wd, rr); ctx.fill();
+  ctx.fillStyle = bodyC; roundRect(-L/2+1.5, -Wd/2+1.5, L-3, Wd-4.5, rr-1); ctx.fill();
+  ctx.fillStyle = 'rgba(30,42,68,.85)'; roundRect(L/2-9, -Wd/2+4, 5, Wd-9, 2); ctx.fill();   // 앞 유리 (+x 방향)
   ctx.fillStyle = 'rgba(255,255,255,.35)';
-  const nWin = Math.max(1, Math.round((L - 26) / 13));
-  for (let i = 0; i < nWin; i++){ const wx = -L/2 + 7 + i * ((L - 26) / nWin); ctx.fillRect(wx, -Wd/2+3, (L-26)/nWin - 3, 3); ctx.fillRect(wx, Wd/2-7, (L-26)/nWin - 3, 3); }
-  // 화살표 또는 ?
-  if (known){
-    ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 1;
-    const s = Math.min(1, Wd / 38);
-    ctx.beginPath(); ctx.moveTo(-9*s, -2.5*s); ctx.lineTo(3*s, -2.5*s); ctx.lineTo(3*s, -8*s); ctx.lineTo(12*s, 0); ctx.lineTo(3*s, 8*s); ctx.lineTo(3*s, 2.5*s); ctx.lineTo(-9*s, 2.5*s); ctx.closePath(); ctx.fill(); ctx.stroke();
+  const nWin = Math.max(1, Math.round((L - 22) / 12)), span = (L - 22) / nWin;
+  for (let i = 0; i < nWin; i++){ const wx = -L/2 + 6 + i * span; ctx.fillRect(wx, -Wd/2+2.5, span - 3, 2.5); ctx.fillRect(wx, Wd/2-6, span - 3, 2.5); }
+  if (!known){ // 연기: 색은 가리고 화살표만 보이게
+    ctx.fillStyle = '#9ca3af';
+    const n = Math.max(3, Math.round(L / 12));
+    for (let i = 0; i < n; i++){ const ox = -L/2 + (i + .5) * L / n; ctx.beginPath(); ctx.arc(ox, ((i * 7) % 5 - 2) * .8, Wd * .62, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#c3c8d1';
+    for (let i = 0; i < n; i += 2){ const ox = -L/2 + (i + .5) * L / n; ctx.beginPath(); ctx.arc(ox - 2, -2, Wd * .32, 0, 7); ctx.fill(); }
   }
-  if (v.flash > 0){ ctx.fillStyle = `rgba(255,255,255,${v.flash*.6})`; roundRect(-L/2, -Wd/2, L, Wd, 9); ctx.fill(); }
+  drawArrow(Math.min(1, Wd / 30));
+  if (v.flash > 0){ ctx.fillStyle = `rgba(255,255,255,${v.flash*.6})`; roundRect(-L/2, -Wd/2, L, Wd, rr); ctx.fill(); }
   ctx.restore();
-  if (!known){ ctx.fillStyle = '#fff'; ctx.font = 'bold 20px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', v.x, v.y + 1); }
-  else if (v.state === 'grid' && v.cap >= 6){ // 정원 표시 (작게)
-    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const [dx,dy] = DIRS[v.dir]; ctx.fillText(v.cap, v.x - dx*(L/2-12), v.y - dy*(L/2-12) + (v.horiz ? 0 : 0));
-  }
+}
+
+function drawPin(p){
+  const k = p.state === 'out' ? ease(p.pull) : 0;
+  if (k >= 1) return;
+  ctx.save(); ctx.globalAlpha = 1 - k;
+  ctx.translate(p.x + Math.cos(p.a) * k * 260, p.y + Math.sin(p.a) * k * 260); ctx.rotate(p.a);
+  const hl = p.len / 2, wob = p.t > 0 ? Math.sin(p.t * 30) * 2 * p.t : 0;
+  ctx.translate(0, wob);
+  ctx.fillStyle = 'rgba(0,0,0,.2)'; roundRect(-hl + 2, -3, p.len - 18, 9, 4); ctx.fill();
+  ctx.fillStyle = '#e8a90c'; roundRect(-hl, -4.5, p.len - 18, 9, 4.5); ctx.fill();
+  ctx.fillStyle = '#ffd23f'; roundRect(-hl + 1, -4, p.len - 20, 5, 3); ctx.fill();
+  ctx.fillStyle = '#ec4899'; ctx.fillRect(hl - 24, -5, 5, 10);
+  ctx.strokeStyle = '#e8a90c'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(hl - 9, 0, 7.5, 0, 7); ctx.stroke();
+  ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(hl - 9, 0, 8, Math.PI, Math.PI * 1.8); ctx.stroke();
+  ctx.restore();
 }
 
 function drawPerson(x, y, col, s = 1){
-  const [body, dark] = PALETTE[col];
+  const [b, dark] = PALETTE[col];
   ctx.fillStyle = dark; ctx.beginPath(); ctx.arc(x, y + 2*s, 6.2*s, 0, 7); ctx.fill();
-  ctx.fillStyle = body; ctx.beginPath(); ctx.arc(x, y + 1*s, 5.4*s, 0, 7); ctx.fill();
+  ctx.fillStyle = b; ctx.beginPath(); ctx.arc(x, y + 1*s, 5.4*s, 0, 7); ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.arc(x - 1.6*s, y - 1*s, 1.8*s, 0, 7); ctx.fill();
 }
 
 function draw(){
   ctx.clearRect(0, 0, W, H);
-  // 위쪽 광장
+  // 위쪽 광장과 손님 줄
   ctx.fillStyle = '#d9e2f2'; roundRect(8, 8, W-16, 252, 22); ctx.fill();
   ctx.strokeStyle = '#b8c5de'; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.beginPath(); PATH.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y)); ctx.stroke();
   ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
-  // 손님 줄 (뒤에서부터 그려 앞사람이 위에 오게)
   const vis = Math.min(S.queue.length, Math.floor(PATH_LEN / SPACING));
   for (let i = vis - 1; i >= 0; i--){ const p = pathAt((i + S.shift) * SPACING); if (p) drawPerson(p[0], p[1], S.queue[i]); }
   if (S.queue.length > vis){ const [ex, ey] = PATH[PATH.length-1]; ctx.fillStyle = '#1e2a44'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('+' + (S.queue.length - vis), ex + 12, ey); }
-  // 탑승구 표시
   const [gx, gy] = PATH[0]; ctx.fillStyle = '#ffcf3f'; ctx.beginPath(); ctx.moveTo(gx-7, gy+9); ctx.lineTo(gx+7, gy+9); ctx.lineTo(gx, gy+16); ctx.fill();
 
   // 대기 칸
@@ -328,20 +429,17 @@ function draw(){
     if (i <= S.open){ ctx.fillStyle = '#4b5d8a'; roundRect(x-20, y-36, 40, 72, 10); ctx.fill(); }
     else { ctx.strokeStyle = '#5f709a'; ctx.setLineDash([5,4]); ctx.lineWidth = 2; roundRect(x-19, y-35, 38, 70, 10); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#7fd36b'; ctx.font = 'bold 22px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('+', x, y); }
   }
-  // 주차장
-  ctx.fillStyle = '#c3cde0'; roundRect(GX - 10, GY - 10, COLS*CS + 20, ROWS*CS + 20, 16); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1;
-  for (let c = 0; c <= COLS; c++){ ctx.beginPath(); ctx.moveTo(GX + c*CS, GY); ctx.lineTo(GX + c*CS, GY + ROWS*CS); ctx.stroke(); }
-  for (let r = 0; r <= ROWS; r++){ ctx.beginPath(); ctx.moveTo(GX, GY + r*CS); ctx.lineTo(GX + COLS*CS, GY + r*CS); ctx.stroke(); }
-  if (S.vipMode){ ctx.fillStyle = 'rgba(255,207,63,.18)'; roundRect(GX - 10, GY - 10, COLS*CS + 20, ROWS*CS + 20, 16); ctx.fill(); }
+  // 주차장 (영역만 있고 칸은 없음)
+  ctx.fillStyle = '#c3cde0'; roundRect(BX0 - 4, BY0 - 4, BX1 - BX0 + 8, BY1 - BY0 + 8, 18); ctx.fill();
+  if (S.vipMode){ ctx.fillStyle = 'rgba(255,207,63,.22)'; roundRect(BX0 - 4, BY0 - 4, BX1 - BX0 + 8, BY1 - BY0 + 8, 18); ctx.fill(); }
+  ctx.fillStyle = 'rgba(30,42,68,.35)'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(S.style, BX0 + 6, BY0 + 4);
 
-  const order = ['grid', 'slot', 'moving', 'leaving'];
-  for (const st of order) for (const v of S.vehicles) if (v.state === st) drawVehicle(v);
-  // 대기 칸 차 아래 남은 자리 숫자
-  for (const v of S.vehicles) if (v.state === 'slot' || (v.state === 'moving' && !v.anim)){ const left = v.cap - v.filled; ctx.fillStyle = PALETTE[v.color][1]; roundRect(v.x - 15, SLOT_Y + 38, 30, 17, 8); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(left, v.x, SLOT_Y + 47); }
-  // 날아가는 손님
+  for (const v of S.vehicles) if (v.state === 'grid') drawVehicle(v);
+  for (const p of S.pins) drawPin(p);
+  for (const st of ['slot', 'moving', 'leaving']) for (const v of S.vehicles) if (v.state === st) drawVehicle(v);
+  for (const v of S.vehicles) if (v.state === 'slot'){ const left = v.cap - v.filled; ctx.fillStyle = PALETTE[v.color][1]; roundRect(v.x - 15, SLOT_Y + 38, 30, 17, 8); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(left, v.x, SLOT_Y + 47); }
   for (const f of S.flyers){ const k = ease(Math.min(1, f.t)); const x = f.x0 + (f.v.x - f.x0)*k, y = f.y0 + (f.v.y - f.y0)*k - Math.sin(Math.PI*k)*30; drawPerson(x, y, f.col, 1 - k*.3); }
-  for (const f of S.fx){ ctx.globalAlpha = 1 - f.t; ctx.fillStyle = '#fff'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center'; ctx.fillText(f.txt, f.x, f.y - f.t*20); ctx.globalAlpha = 1; }
+  for (const f of S.fx){ ctx.globalAlpha = 1 - f.t; ctx.fillStyle = '#fff'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(f.txt, f.x, f.y - f.t*20); ctx.globalAlpha = 1; }
 }
 
 // ---------- UI ----------
@@ -381,7 +479,7 @@ cv.addEventListener('pointerdown', e => { const b = cv.getBoundingClientRect(); 
 let last = performance.now();
 function loop(now){ const dt = Math.min(.05, (now - last) / 1000); last = now; update(dt); draw(); requestAnimationFrame(loop); }
 resize(); startLevel(level); requestAnimationFrame(loop);
-window.__game = { get S(){ return S; }, tapAt, startLevel, exitPath, gridCenter };
+window.__game = { get S(){ return S; }, tapAt, startLevel, firstHit };
 </script>
 </body>
 </html>
